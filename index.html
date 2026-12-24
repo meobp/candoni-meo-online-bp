@@ -193,8 +193,8 @@ th{background:#f1f5f9}
 </div>
 </div>
 <script>
-const SHEET_URL="ILAGAY_MO_DITO_YUNG_DEPLOY_URL_MO";
-const SECRET="ILAGAY_MO_DITO_YUNG_SECRET_MO";
+const SHEET_URL="PASTE_YOUR_DEPLOY_URL_HERE";
+const SECRET="PASTE_YOUR_SECRET_HERE";
 let currentUser=null,pendingFile=null,pendingFileName="",pendingFileMime="",pendingDriveUrl="",editIndex=-1;
 function isSuperAdmin(){return currentUser && currentUser.role==="superadmin";}
 async function doLogin(){const u=document.getElementById('loginUser').value.trim();const p=document.getElementById('loginPass').value;if(!u||!p){document.getElementById('loginError').textContent="Please enter username and password";return;}document.getElementById('loginError').textContent="Checking...";try{let res=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({action:"login",username:u,password:p})});let out=await res.json();if(!out.ok){document.getElementById('loginError').textContent=out.msg||"Incorrect username or password";return;}currentUser={username:u,name:out.name,role:out.role};try{sessionStorage.setItem("candoniUser",JSON.stringify(currentUser));}catch(e){}document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';document.getElementById('welcomeUser').textContent=currentUser.role==="superadmin"?"HEAD":"USER";syncFromSheet();}catch(e){document.getElementById('loginError').textContent="Login failed. Please check your connection.";}}
