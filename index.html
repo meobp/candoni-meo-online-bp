@@ -3,439 +3,358 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Candoni BPO - Business Permit</title>
+<title>Building Permit System - Candoni</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#eef2f5}
-header{background:#0b5a2e;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
-header h2{margin:0;font-size:20px}
+header{background:#1a3a6b;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
 .container{max-width:1100px;margin:20px auto;padding:0 15px}
 .card{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.1);margin-bottom:20px}
 input,select,textarea{width:100%;padding:10px;margin:5px 0 12px;border:1px solid #ccc;border-radius:6px}
-button{padding:10px 16px;border:0;border-radius:6px;cursor:pointer;background:#0b5a2e;color:#fff;font-weight:bold}
-button.gray{background:#6c757d} button.red{background:#c0392b} button.blue{background:#2471a3}
+button{padding:10px 16px;border:0;border-radius:6px;cursor:pointer;background:#1a3a6b;color:#fff;font-weight:bold}
+button.gray{background:#6c757d} button.red{background:#c0392b} button.blue{background:#2471a3} button.green{background:#1e8449}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 table{width:100%;border-collapse:collapse;background:#fff}
 th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left;font-size:14px}
-th{background:#0b5a2e;color:#fff}
+th{background:#1a3a6b;color:#fff}
 .topbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
 .topbar input{flex:1;min-width:180px}
-#loginScreen{max-width:400px;margin:80px auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.15);text-align:center}
-#loginScreen h2{color:#0b5a2e}
+#loginScreen{max-width:400px;margin:60px auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.15);text-align:center}
 #mainScreen{display:none}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);justify-content:center;align-items:center;z-index:99}
 .modal-content{background:#fff;padding:25px;border-radius:10px;width:95%;max-width:600px;max-height:90vh;overflow:auto}
-#printArea{border:1px dashed #999;padding:20px}
 #editForm{display:none}
-.stats{display:flex;gap:15px;margin-bottom:20px}
-.stat{flex:1;background:#fff;padding:15px;border-radius:10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.stat b{font-size:24px;color:#0b5a2e}
-@media(max-width:700px){.row{grid-template-columns:1fr}.stats{flex-direction:column}}
+@media(max-width:700px){.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
 <div id="loginScreen">
-  <h2>🏛️ LGU CANDONI</h2>
-  <p>Business Permit Office<br><b>Login</b></p>
-  <input id="username" placeholder="Username" autocomplete="username">
-  <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-  <button onclick="doLogin()" style="width:100%">LOGIN</button>
-  <p style="font-size:12px;color:#777;margin-top:15px">admin / candoni123<br>staff / staff123</p>
+  <h2>Building Permit System</h2>
+  <p>Municipal Government of Candoni<br>Engineering Office</p>
+  <div style="text-align:left"><label>Username</label><input id="username" placeholder="Username"></div>
+  <div style="text-align:left"><label>Password</label><input id="password" type="password" placeholder="Password"></div>
+  <button onclick="doLogin()" style="width:100%;margin-bottom:10px">Login</button>
+  <button class="green" onclick="showRegister()" style="width:100%">Register New Account</button>
+  <div id="registerBox" style="display:none;margin-top:15px;border-top:1px solid #ddd;padding-top:15px;text-align:left">
+    <label>New Username</label><input id="regUser" placeholder="New username">
+    <label>New Password</label><input id="regPass" type="password" placeholder="New password">
+    <button class="green" onclick="doRegister()" style="width:100%">Create Account</button>
+  </div>
+  <p style="font-size:12px;color:#777">Default: admin / candoni123</p>
 </div>
 
-<!-- MAIN -->
 <div id="mainScreen">
-<header>
-  <h2>Candoni BPO - Business Permit System</h2>
-  <div>
-    <span id="welcomeUser"></span>
-    <button class="gray" onclick="doLogout()">Logout</button>
-  </div>
-</header>
-
+<header><h2 style="margin:0">Candoni - Building Permit System</h2><div><span id="welcomeUser"></span> <button class="gray" onclick="doLogout()">Logout</button></div></header>
 <div class="container">
-
-  <div class="stats">
-    <div class="stat"><div>Total</div><b id="tTotal">0</b></div>
-    <div class="stat"><div>Approved</div><b id="tApproved">0</b></div>
-    <div class="stat"><div>Pending</div><b id="tPending">0</b></div>
-  </div>
-
-  <!-- FORM -->
   <div class="card">
-    <h3 style="margin-top:0">New Business Permit</h3>
+    <h3 style="margin-top:0">New Building Permit</h3>
     <div class="row">
       <div>
-        <label>Permit No.</label>
-        <input id="permitNo" readonly>
-        <label>Applicant Name</label>
-        <input id="applicant" placeholder="Juan Dela Cruz">
-        <label>Address</label>
-        <input id="address" placeholder="Brgy. Poblacion, Candoni">
+        <label>Permit No.</label><input id="permitNo" readonly>
+        <label>Applicant Name</label><input id="applicant" placeholder="Juan Dela Cruz">
+        <label>Address</label><input id="address" placeholder="Brgy. Poblacion, Candoni">
         <label>Barangay</label>
-        <select id="barangay">
-          <option value="">Select Barangay</option>
-          <option>Agboy</option><option>Banga</option><option>Cabadiangan</option>
-          <option>Caningay</option><option>Gatuslao</option><option>Haba</option>
-          <option>Payauan</option><option>Poblacion East</option><option>Poblacion West</option>
-        </select>
+        <select id="barangay"><option value="">Select Barangay</option><option>Agboy</option><option>Banga</option><option>Cabadiangan</option><option>Caningay</option><option>Gatuslao</option><option>Haba</option><option>Payauan</option><option>Poblacion East</option><option>Poblacion West</option></select>
       </div>
       <div>
-        <label>Date Applied</label>
-        <input id="dateApplied" type="date">
-        <label>Year</label>
-        <select id="ySel"></select>
-        <label>Month</label>
-        <select id="mSel"></select>
-        <label>Sequence</label>
-        <select id="sSel"></select>
-        <label>Business Type</label>
-        <select id="bType">
-          <option>Single Proprietorship</option><option>Partnership</option><option>Corporation</option><option>Cooperative</option>
-        </select>
-        <label>Status</label>
-        <select id="status"><option>Pending</option><option>Approved</option><option>Renewed</option><option>Rejected</option></select>
+        <label>Date Applied</label><input id="dateApplied" type="date">
+        <label>Year</label><select id="ySel"></select>
+        <label>Month</label><select id="mSel"></select>
+        <label>Sequence</label><select id="sSel"></select>
+        <label>Building Type</label><select id="bType"><option>Residential</option><option>Commercial</option><option>Industrial</option><option>Institutional</option></select>
+        <label>Status</label><select id="status"><option>Pending</option><option>Approved</option><option>Renewed</option><option>Rejected</option></select>
       </div>
     </div>
     <label>Inspector</label>
-    <select id="inspector" onchange="onInspectorChange()">
-      <option value="">Select Inspector</option>
-      <option>Engr. Santos</option><option>Ma'am Reyes</option><option>Sir Villanueva</option>
-      <option value="__ADD__">+ Add New Inspector...</option>
-    </select>
-    <div id="inspectorCustom" style="display:none">
-      <input id="inspectorCustomInput" placeholder="Enter new inspector name">
-      <button type="button" class="blue" onclick="confirmNewInspector()">Add Inspector</button>
-    </div>
-    <label>Remarks</label>
-    <textarea id="remarks" rows="2" placeholder="Remarks..."></textarea>
-    <button onclick="savePermit()">💾 Save Permit</button>
+    <select id="inspector" onchange="onInspectorChange()"><option value="">Select Inspector</option><option>Engr. Santos</option><option>Engr. Reyes</option><option>Sir Villanueva</option><option value="__ADD__">+ Add New Inspector...</option></select>
+    <div id="inspectorCustom" style="display:none"><input id="inspectorCustomInput" placeholder="Enter new inspector name"><button type="button" class="blue" onclick="confirmNewInspector()">Add Inspector</button></div>
+    <label>Remarks</label><textarea id="remarks" rows="2"></textarea>
+    <button onclick="savePermit()">Save Permit</button>
     <button class="gray" onclick="clearForm()">Clear</button>
-    <button class="blue" onclick="syncFromSheet()">🔄 Sync from Sheet</button>
-    <button class="gray" onclick="exportCSV()">⬇ Export CSV</button>
+    <button class="blue" onclick="syncFromSheet()">Sync from Sheet</button>
+    <button class="gray" onclick="exportCSV()">Export CSV</button>
   </div>
-
-  <!-- SEARCH -->
   <div class="card">
-    <div class="topbar">
-      <input id="search" placeholder="Search name, permit no, barangay..." oninput="render()">
-      <select id="filterStatus" onchange="render()"><option value="">All Status</option><option>Pending</option><option>Approved</option><option>Renewed</option><option>Rejected</option></select>
-    </div>
-    <div style="overflow:auto">
-    <table>
-      <thead><tr><th>Permit No.</th><th>Date</th><th>Applicant</th><th>Barangay</th><th>Type</th><th>Status</th><th>Action</th></tr></thead>
-      <tbody id="permitTable"></tbody>
-    </table>
-    </div>
+    <div class="topbar"><input id="search" placeholder="Search name, permit no, barangay..." oninput="render()"><select id="filterStatus" onchange="render()"><option value="">All Status</option><option>Pending</option><option>Approved</option><option>Renewed</option><option>Rejected</option></select></div>
+    <div style="overflow:auto"><table><thead><tr><th>Permit No.</th><th>Date</th><th>Applicant</th><th>Barangay</th><th>Type</th><th>Status</th><th>Action</th></tr></thead><tbody id="permitTable"></tbody></table></div>
   </div>
 </div>
 </div>
 
-<!-- VIEW MODAL -->
-<div id="viewModal" class="modal">
-  <div class="modal-content">
-    <div id="printArea">
-      <h2 style="text-align:center;color:#0b5a2e">MUNICIPALITY OF CANDONI<br><small>Business Permit</small></h2>
-      <hr>
-      <p><b>Permit No:</b> <span id="pPermitNo"></span></p>
-      <p><b>Date:</b> <span id="pDate"></span></p>
-      <p><b>Applicant:</b> <span id="pApplicant"></span></p>
-      <p><b>Address:</b> <span id="pAddress"></span></p>
-      <p><b>Barangay:</b> <span id="pBarangay"></span></p>
-      <p><b>Business Type:</b> <span id="pType"></span></p>
-      <p><b>Inspector:</b> <span id="pInspector"></span></p>
-      <p><b>Status:</b> <span id="pStatus"></span></p>
-      <p><b>Remarks:</b> <span id="pRemarks"></span></p>
-    </div>
-    <br>
-    <div id="editForm">
-      <h3>Edit Permit</h3>
-      <input id="editPermitNo" readonly>
-      <input id="editDate" type="date">
-      <input id="editApplicant" placeholder="Applicant">
-      <input id="editAddress" placeholder="Address">
-      <input id="editBarangay" placeholder="Barangay">
-      <input id="editInspector" placeholder="Inspector">
-      <select id="editStatus"><option>Pending</option><option>Approved</option><option>Renewed</option><option>Rejected</option></select>
-      <textarea id="editRemarks" placeholder="Remarks"></textarea>
-      <button onclick="saveEdit()">Save Changes</button>
-      <button class="gray" onclick="backToView()">Back</button>
-    </div>
-    <div style="margin-top:15px;display:flex;gap:10px;flex-wrap:wrap">
-      <button onclick="showEditMode()">✏️ Edit</button>
-      <button class="blue" onclick="printPermit()">🖨️ Print</button>
-      <button class="red" onclick="delPermit()">🗑️ Delete</button>
-      <button class="gray" onclick="closeView()">Close</button>
-    </div>
-  </div>
-</div>
+<div id="viewModal" class="modal"><div class="modal-content">
+  <div id="printArea"><h2 style="text-align:center;color:#1a3a6b">MUNICIPALITY OF CANDONI<br><small>Building Permit</small></h2><hr><p><b>Permit No:</b> <span id="pPermitNo"></span></p><p><b>Date:</b> <span id="pDate"></span></p><p><b>Applicant:</b> <span id="pApplicant"></span></p><p><b>Address:</b> <span id="pAddress"></span></p><p><b>Barangay:</b> <span id="pBarangay"></span></p><p><b>Type:</b> <span id="pType"></span></p><p><b>Inspector:</b> <span id="pInspector"></span></p><p><b>Status:</b> <span id="pStatus"></span></p><p><b>Remarks:</b> <span id="pRemarks"></span></p></div>
+  <div id="editForm"><h3>Edit Permit</h3><input id="editPermitNo" readonly><input id="editDate" type="date"><input id="editApplicant" placeholder="Applicant"><input id="editAddress" placeholder="Address"><input id="editBarangay" placeholder="Barangay"><input id="editInspector" placeholder="Inspector"><select id="editStatus"><option>Pending</option><option>Approved</option><option>Renewed</option><option>Rejected</option></select><textarea id="editRemarks" placeholder="Remarks"></textarea><button onclick="saveEdit()">Save Changes</button> <button class="gray" onclick="backToView()">Back</button></div>
+  <div style="margin-top:15px;display:flex;gap:10px;flex-wrap:wrap"><button onclick="showEditMode()">Edit</button><button class="blue" onclick="printPermit()">Print</button><button class="red" onclick="delPermit()">Delete</button><button class="gray" onclick="closeView()">Close</button></div>
+</div></div>
 
 <script>
-const SHEET_URL = ""; // ilagay mo dito Google Sheet JSON URL mo kung meron ka, kung wala okay lang
+const SHEET_URL = "";
 let permits = [];
 let currentUser = null;
 let editIndex = -1;
-
-const USERS = [
-  { username: 'admin', password: 'candoni123', role: 'superadmin' },
-  { username: 'staff', password: 'staff123', role: 'staff' }
+let USERS = [
+  { username: "admin", password: "candoni123", role: "superadmin" },
+  { username: "staff", password: "staff123", role: "staff" }
 ];
+try {
+  let savedUsers = localStorage.getItem("candoniUsers");
+  if (savedUsers) { USERS = JSON.parse(savedUsers); }
+} catch (e) {}
 
-// ---------- LOGIN ----------
-function doLogin(){
-  const u = document.getElementById('username').value.trim();
-  const p = document.getElementById('password').value.trim();
-  const found = USERS.find(x => x.username === u && x.password === p);
-  if(!found){ alert('Mali ang username o password!'); return; }
+function doLogin() {
+  let u = document.getElementById("username").value.trim();
+  let p = document.getElementById("password").value.trim();
+  let found = null;
+  for (let i = 0; i < USERS.length; i++) {
+    if (USERS[i].username === u && USERS[i].password === p) { found = USERS[i]; break; }
+  }
+  if (!found) { alert("Mali ang username o password!"); return; }
   currentUser = found;
-  localStorage.setItem('candoniUser', JSON.stringify(found));
+  localStorage.setItem("candoniUser", JSON.stringify(found));
   showMain();
 }
-function doLogout(){
-  currentUser = null;
-  localStorage.removeItem('candoniUser');
-  document.getElementById('loginScreen').style.display = 'block';
-  document.getElementById('mainScreen').style.display = 'none';
+function showRegister() {
+  let box = document.getElementById("registerBox");
+  box.style.display = box.style.display === "none" ? "block" : "none";
 }
-function showMain(){
-  document.getElementById('loginScreen').style.display = 'none';
-  document.getElementById('mainScreen').style.display = 'block';
-  document.getElementById('welcomeUser').textContent = 'Hi, ' + currentUser.username + ' (' + currentUser.role + ') ';
+function doRegister() {
+  let u = document.getElementById("regUser").value.trim();
+  let p = document.getElementById("regPass").value.trim();
+  if (!u || !p) { alert("Lagyan mo ng username at password"); return; }
+  for (let i = 0; i < USERS.length; i++) {
+    if (USERS[i].username === u) { alert("May ganyang username na!"); return; }
+  }
+  USERS.push({ username: u, password: p, role: "staff" });
+  localStorage.setItem("candoniUsers", JSON.stringify(USERS));
+  alert("Account created! Pwede ka na mag-login.");
+  document.getElementById("registerBox").style.display = "none";
+  document.getElementById("username").value = u;
+  document.getElementById("password").value = "";
+}
+function doLogout() {
+  currentUser = null;
+  localStorage.removeItem("candoniUser");
+  document.getElementById("loginScreen").style.display = "block";
+  document.getElementById("mainScreen").style.display = "none";
+}
+function showMain() {
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("mainScreen").style.display = "block";
+  document.getElementById("welcomeUser").textContent = "Hi, " + currentUser.username + " (" + currentUser.role + ") ";
   render();
 }
-
-// ---------- PERMIT NO / DATE ----------
-function getPermitNo(){
-  return "BP-" + ySel.value + "-" + mSel.value + "-" + sSel.value;
-}
-function autoSeq(){
+function getPermitNo() { return "BP-" + ySel.value + "-" + mSel.value + "-" + sSel.value; }
+function autoSeq() {
   let prefix = "BP-" + ySel.value + "-" + mSel.value + "-";
   let max = 0;
-  permits.forEach(p => {
-    if(p.permitNo && p.permitNo.startsWith(prefix)){
-      let n = parseInt(p.permitNo.split("-").pop());
-      if(!isNaN(n) && n > max) max = n;
+  for (let i = 0; i < permits.length; i++) {
+    if (permits[i].permitNo && permits[i].permitNo.indexOf(prefix) === 0) {
+      let n = parseInt(permits[i].permitNo.split("-").pop());
+      if (!isNaN(n) && n > max) { max = n; }
     }
-  });
-  let next = String(max + 1).padStart(4, '0');
-  let s = document.getElementById('sSel');
+  }
+  let next = String(max + 1).padStart(4, "0");
+  let s = document.getElementById("sSel");
   s.innerHTML = "";
-  for(let i = 1; i <= Math.max(20, max + 5); i++){
-    let opt = document.createElement('option');
-    opt.value = String(i).padStart(4, '0');
-    opt.textContent = String(i).padStart(4, '0');
-    if(opt.value === next) opt.selected = true;
+  let total = Math.max(20, max + 5);
+  for (let i = 1; i <= total; i++) {
+    let opt = document.createElement("option");
+    opt.value = String(i).padStart(4, "0");
+    opt.textContent = String(i).padStart(4, "0");
+    if (opt.value === next) { opt.selected = true; }
     s.appendChild(opt);
   }
-  document.getElementById('permitNo').value = getPermitNo();
+  document.getElementById("permitNo").value = getPermitNo();
 }
-function syncDate(){
-  let d = document.getElementById('dateApplied');
+function syncDate() {
+  let d = document.getElementById("dateApplied");
   let oldDay = d.value ? d.value.split("-")[2] : "01";
   let lastDay = new Date(ySel.value, mSel.value, 0).getDate();
   let day = Math.min(parseInt(oldDay || 1), lastDay);
-  d.value = ySel.value + "-" + mSel.value + "-" + String(day).padStart(2, '0');
+  d.value = ySel.value + "-" + mSel.value + "-" + String(day).padStart(2, "0");
 }
-const ySel = document.getElementById('ySel');
-const mSel = document.getElementById('mSel');
-const sSel = document.getElementById('sSel');
-(function initDateSelects(){
+const ySel = document.getElementById("ySel");
+const mSel = document.getElementById("mSel");
+const sSel = document.getElementById("sSel");
+(function initDateSelects() {
   let now = new Date();
-  for(let y = 2023; y <= 2030; y++){
-    let o = document.createElement('option'); o.value = y; o.textContent = y;
-    if(y === now.getFullYear()) o.selected = true; ySel.appendChild(o);
+  for (let y = 2023; y <= 2030; y++) {
+    let o = document.createElement("option"); o.value = y; o.textContent = y;
+    if (y === now.getFullYear()) { o.selected = true; } ySel.appendChild(o);
   }
-  for(let m = 1; m <= 12; m++){
-    let v = String(m).padStart(2, '0');
-    let o = document.createElement('option'); o.value = v; o.textContent = v;
-    if(m === now.getMonth() + 1) o.selected = true; mSel.appendChild(o);
+  for (let m = 1; m <= 12; m++) {
+    let v = String(m).padStart(2, "0");
+    let o = document.createElement("option"); o.value = v; o.textContent = v;
+    if (m === now.getMonth() + 1) { o.selected = true; } mSel.appendChild(o);
   }
 })();
-ySel.onchange = function(){ autoSeq(); syncDate(); };
-mSel.onchange = function(){ autoSeq(); syncDate(); };
-sSel.onchange = function(){ document.getElementById('permitNo').value = getPermitNo(); };
-
-// ---------- INSPECTOR ----------
-function onInspectorChange(){
-  let sel = document.getElementById('inspector');
-  let custom = document.getElementById('inspectorCustom');
-  if(sel.value === "__ADD__"){ custom.style.display = 'block'; }
-  else { custom.style.display = 'none'; }
+ySel.onchange = function() { autoSeq(); syncDate(); };
+mSel.onchange = function() { autoSeq(); syncDate(); };
+sSel.onchange = function() { document.getElementById("permitNo").value = getPermitNo(); };
+function onInspectorChange() {
+  let sel = document.getElementById("inspector");
+  let custom = document.getElementById("inspectorCustom");
+  if (sel.value === "__ADD__") { custom.style.display = "block"; } else { custom.style.display = "none"; }
 }
-function confirmNewInspector(){
-  let sel = document.getElementById('inspector');
-  let custom = document.getElementById('inspectorCustom');
-  let name = document.getElementById('inspectorCustomInput').value.trim();
-  if(!name){ alert('Lagyan mo ng pangalan'); return; }
-  let opt = document.createElement('option');
+function confirmNewInspector() {
+  let sel = document.getElementById("inspector");
+  let custom = document.getElementById("inspectorCustom");
+  let name = document.getElementById("inspectorCustomInput").value.trim();
+  if (!name) { alert("Lagyan mo ng pangalan"); return; }
+  let opt = document.createElement("option");
   opt.value = name; opt.textContent = name;
-  sel.insertBefore(opt, sel.querySelector('option[value="__ADD__"]'));
+  sel.insertBefore(opt, sel.querySelector("option[value=__ADD__]"));
   sel.value = name;
-  custom.style.display = 'none';
-  document.getElementById('inspectorCustomInput').value = '';
+  custom.style.display = "none";
+  document.getElementById("inspectorCustomInput").value = "";
 }
-
-// ---------- FILTER / EXPORT / SYNC ----------
-function getFiltered(){
-  const q = document.getElementById('search').value.toLowerCase();
-  const fs = document.getElementById('filterStatus').value;
-  return permits.map((p,i)=>({...p,_i:i})).filter(p => {
+function getFiltered() {
+  let q = document.getElementById("search").value.toLowerCase();
+  let fs = document.getElementById("filterStatus").value;
+  let out = [];
+  for (let i = 0; i < permits.length; i++) {
+    let p = permits[i];
     let txt = (p.permitNo + " " + p.applicant + " " + p.barangay + " " + p.address).toLowerCase();
-    return txt.includes(q) && (!fs || p.status === fs);
-  });
+    if (txt.indexOf(q) !== -1 && (!fs || p.status === fs)) { out.push({ p: p, idx: i }); }
+  }
+  return out;
 }
-function exportCSV(){
-  const list = getFiltered();
-  if(!list.length) return alert('No records to export');
+function exportCSV() {
+  let list = getFiltered();
+  if (!list.length) { alert("No records to export"); return; }
   let csv = "Permit No.,Date,Applicant,Barangay,Type,Status,Remarks,Inspector\n";
-  list.forEach(p => {
-    csv += `"${p.permitNo||''}","${p.date||''}","${p.applicant||''}","${p.barangay||''}","${p.bType||''}","${p.status||''}","${(p.remarks||'').replace(/"/g,'')}","${p.inspector||''}"\n`;
-  });
-  let a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
-  a.download = 'candoni-permits.csv'; a.click();
+  for (let i = 0; i < list.length; i++) {
+    let p = list[i].p;
+    csv += "\"" + (p.permitNo || "") + "\",\"" + (p.date || "") + "\",\"" + (p.applicant || "") + "\",\"" + (p.barangay || "") + "\",\"" + (p.bType || "") + "\",\"" + (p.status || "") + "\",\"" + (p.remarks || "") + "\",\"" + (p.inspector || "") + "\"\n";
+  }
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "candoni-permits.csv"; a.click();
 }
-async function syncFromSheet(){
-  if(!SHEET_URL) return alert('Walang SHEET_URL na naka-set. Okay lang, local muna.');
-  try{
-    const res = await fetch(SHEET_URL);
-    const data = await res.json();
-    if(Array.isArray(data)) permits = data;
-    permits.forEach(p => { if(p.attachments) p.attachments = p.attachments; });
-    saveLocal(); render(); alert('Synced!');
-  }catch(e){ alert('Sync failed: ' + e.message); }
+async function syncFromSheet() {
+  if (!SHEET_URL) { alert("Walang SHEET_URL na naka-set. Okay lang, local muna."); return; }
+  try {
+    let res = await fetch(SHEET_URL);
+    let data = await res.json();
+    if (Array.isArray(data)) { permits = data; }
+    saveLocal(); render(); alert("Synced!");
+  } catch (e) { alert("Sync failed: " + e.message); }
 }
-
-// ---------- SAVE / RENDER ----------
-function savePermit(){
-  let applicant = document.getElementById('applicant').value.trim();
-  if(!applicant) return alert('Lagyan mo ng Applicant Name');
-  let inspectorSel = document.getElementById('inspector');
+function savePermit() {
+  let applicant = document.getElementById("applicant").value.trim();
+  if (!applicant) { alert("Lagyan mo ng Applicant Name"); return; }
+  let inspectorSel = document.getElementById("inspector");
   let inspectorVal = inspectorSel.value;
-  if(inspectorVal === "__ADD__") inspectorVal = document.getElementById('inspectorCustomInput').value.trim();
+  if (inspectorVal === "__ADD__") { inspectorVal = document.getElementById("inspectorCustomInput").value.trim(); }
   let p = {
-    permitNo: document.getElementById('permitNo').value,
-    date: document.getElementById('dateApplied').value,
+    permitNo: document.getElementById("permitNo").value,
+    date: document.getElementById("dateApplied").value,
     applicant: applicant,
-    address: document.getElementById('address').value.trim(),
-    barangay: document.getElementById('barangay').value,
-    bType: document.getElementById('bType').value,
-    status: document.getElementById('status').value,
+    address: document.getElementById("address").value.trim(),
+    barangay: document.getElementById("barangay").value,
+    bType: document.getElementById("bType").value,
+    status: document.getElementById("status").value,
     inspector: inspectorVal,
-    remarks: document.getElementById('remarks').value.trim()
+    remarks: document.getElementById("remarks").value.trim()
   };
   permits.push(p);
   saveLocal(); render(); clearForm(); autoSeq();
-  alert('Saved! ' + p.permitNo);
+  alert("Saved! " + p.permitNo);
 }
-function render(){
-  const list = getFiltered();
-  document.getElementById('tTotal').textContent = permits.length;
-  document.getElementById('tApproved').textContent = permits.filter(p=>p.status==='Approved').length;
-  document.getElementById('tPending').textContent = permits.filter(p=>p.status==='Pending').length;
+function render() {
+  let list = getFiltered();
   let html = "";
-  list.forEach(p => {
-    html += `<tr>
-      <td>${p.permitNo||''}</td><td>${p.date||''}</td><td>${p.applicant||''}</td>
-      <td>${p.barangay||''}</td><td>${p.bType||''}</td><td>${p.status||''}</td>
-      <td><button class="blue" onclick="viewPermit(${p._i})">View</button></td>
-    </tr>`;
-  });
-  document.getElementById('permitTable').innerHTML = html || '<tr><td colspan="7" style="text-align:center">No records</td></tr>';
+  for (let i = 0; i < list.length; i++) {
+    let p = list[i].p;
+    let idx = list[i].idx;
+    html += "<tr><td>" + (p.permitNo || "") + "</td><td>" + (p.date || "") + "</td><td>" + (p.applicant || "") + "</td><td>" + (p.barangay || "") + "</td><td>" + (p.bType || "") + "</td><td>" + (p.status || "") + "</td><td><button class=\"blue\" onclick=\"viewPermit(" + idx + ")\">View</button></td></tr>";
+  }
+  document.getElementById("permitTable").innerHTML = html || "<tr><td colspan=\"7\" style=\"text-align:center\">No records</td></tr>";
 }
-function saveLocal(){ localStorage.setItem('candoniPermits', JSON.stringify(permits)); }
-function loadLocal(){
-  try{
-    let s = localStorage.getItem('candoniPermits');
-    if(s) permits = JSON.parse(s);
-  }catch(e){}
+function saveLocal() { localStorage.setItem("candoniPermits", JSON.stringify(permits)); }
+function loadLocal() {
+  try {
+    let s = localStorage.getItem("candoniPermits");
+    if (s) { permits = JSON.parse(s); }
+  } catch (e) {}
 }
-
-// ---------- VIEW / EDIT ----------
-function showViewMode(){
-  document.getElementById('printArea').style.display = 'block';
-  document.getElementById('editForm').style.display = 'none';
+function showViewMode() {
+  document.getElementById("printArea").style.display = "block";
+  document.getElementById("editForm").style.display = "none";
 }
-function showEditMode(){
-  document.getElementById('printArea').style.display = 'none';
-  document.getElementById('editForm').style.display = 'block';
+function showEditMode() {
+  let p = permits[editIndex];
+  if (!p) { return; }
+  document.getElementById("editPermitNo").value = p.permitNo || "";
+  document.getElementById("editDate").value = p.date || "";
+  document.getElementById("editApplicant").value = p.applicant || "";
+  document.getElementById("editAddress").value = p.address || "";
+  document.getElementById("editBarangay").value = p.barangay || "";
+  document.getElementById("editInspector").value = p.inspector || "";
+  document.getElementById("editStatus").value = p.status || "Pending";
+  document.getElementById("editRemarks").value = p.remarks || "";
+  document.getElementById("printArea").style.display = "none";
+  document.getElementById("editForm").style.display = "block";
 }
-function viewPermit(i){
-  const p = permits[i]; if(!p) return;
+function viewPermit(i) {
+  let p = permits[i];
+  if (!p) { return; }
   editIndex = i;
-  document.getElementById('pPermitNo').textContent = p.permitNo || '';
-  document.getElementById('pDate').textContent = p.date || '';
-  document.getElementById('pApplicant').textContent = p.applicant || '';
-  document.getElementById('pAddress').textContent = p.address || '';
-  document.getElementById('pBarangay').textContent = p.barangay || '';
-  document.getElementById('pType').textContent = p.bType || '';
-  document.getElementById('pInspector').textContent = p.inspector || '';
-  document.getElementById('pStatus').textContent = p.status || '';
-  document.getElementById('pRemarks').textContent = p.remarks || '';
+  document.getElementById("pPermitNo").textContent = p.permitNo || "";
+  document.getElementById("pDate").textContent = p.date || "";
+  document.getElementById("pApplicant").textContent = p.applicant || "";
+  document.getElementById("pAddress").textContent = p.address || "";
+  document.getElementById("pBarangay").textContent = p.barangay || "";
+  document.getElementById("pType").textContent = p.bType || "";
+  document.getElementById("pInspector").textContent = p.inspector || "";
+  document.getElementById("pStatus").textContent = p.status || "";
+  document.getElementById("pRemarks").textContent = p.remarks || "";
   showViewMode();
-  document.getElementById('viewModal').style.display = 'flex';
+  document.getElementById("viewModal").style.display = "flex";
 }
-function openEdit(){
-  const p = permits[editIndex]; if(!p) return;
-  document.getElementById('editPermitNo').value = p.permitNo || '';
-  document.getElementById('editDate').value = p.date || '';
-  document.getElementById('editApplicant').value = p.applicant || '';
-  document.getElementById('editAddress').value = p.address || '';
-  document.getElementById('editBarangay').value = p.barangay || '';
-  document.getElementById('editInspector').value = p.inspector || '';
-  document.getElementById('editStatus').value = p.status || 'Pending';
-  document.getElementById('editRemarks').value = p.remarks || '';
-  showEditMode();
-}
-function backToView(){ showViewMode(); }
-function printPermit(){
-  const content = document.getElementById('printArea').innerHTML;
-  const w = window.open('', '', 'width=800,height=900');
-  w.document.write('<html><head><title>Permit</title></head><body>' + content + '</body></html>');
+function openEdit() { showEditMode(); }
+function backToView() { showViewMode(); }
+function printPermit() {
+  let content = document.getElementById("printArea").innerHTML;
+  let w = window.open("", "", "width=800,height=900");
+  w.document.write("<html><head><title>Permit</title></head><body>" + content + "</body></html>");
   w.document.close(); w.print();
 }
-function closeView(){ document.getElementById('viewModal').style.display = 'none'; }
-function saveEdit(){
-  if(editIndex < 0) return;
-  const p = permits[editIndex];
-  p.permitNo = document.getElementById('editPermitNo').value;
-  p.date = document.getElementById('editDate').value;
-  p.applicant = document.getElementById('editApplicant').value;
-  p.address = document.getElementById('editAddress').value;
-  p.barangay = document.getElementById('editBarangay').value;
-  p.inspector = document.getElementById('editInspector').value;
-  p.status = document.getElementById('editStatus').value;
-  p.remarks = document.getElementById('editRemarks').value;
+function closeView() { document.getElementById("viewModal").style.display = "none"; }
+function saveEdit() {
+  if (editIndex < 0) { return; }
+  let p = permits[editIndex];
+  p.permitNo = document.getElementById("editPermitNo").value;
+  p.date = document.getElementById("editDate").value;
+  p.applicant = document.getElementById("editApplicant").value;
+  p.address = document.getElementById("editAddress").value;
+  p.barangay = document.getElementById("editBarangay").value;
+  p.inspector = document.getElementById("editInspector").value;
+  p.status = document.getElementById("editStatus").value;
+  p.remarks = document.getElementById("editRemarks").value;
   saveLocal(); render(); viewPermit(editIndex);
-  alert('Updated!');
+  alert("Updated!");
 }
-function delPermit(){
-  if(!currentUser || currentUser.role !== 'superadmin'){ alert('Only Admin can delete records!'); return; }
-  if(!confirm('Are you sure you want to delete this?')) return;
+function delPermit() {
+  if (!currentUser || currentUser.role !== "superadmin") { alert("Only Admin can delete records!"); return; }
+  if (!confirm("Are you sure you want to delete this?")) { return; }
   permits.splice(editIndex, 1);
   saveLocal(); render(); closeView();
 }
-function clearForm(){
-  document.getElementById('applicant').value = '';
-  document.getElementById('address').value = '';
-  document.getElementById('remarks').value = '';
-  document.getElementById('barangay').value = '';
+function clearForm() {
+  document.getElementById("applicant").value = "";
+  document.getElementById("address").value = "";
+  document.getElementById("remarks").value = "";
+  document.getElementById("barangay").value = "";
 }
-
-// ---------- START ----------
 loadLocal();
-try{
-  const saved = localStorage.getItem('candoniUser');
-  if(saved){
-    currentUser = JSON.parse(saved);
-    showMain();
-  }
-}catch(e){}
+try {
+  let saved = localStorage.getItem("candoniUser");
+  if (saved) { currentUser = JSON.parse(saved); showMain(); }
+} catch (e) {}
 autoSeq(); syncDate(); render();
-// Enter key = login
-document.getElementById('password').addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(); });
+document.getElementById("password").addEventListener("keydown", function(e) { if (e.key === "Enter") { doLogin(); } });
 </script>
 </body>
 </html>
