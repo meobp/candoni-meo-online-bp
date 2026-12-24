@@ -97,6 +97,15 @@ th{background:#f1f5f9}
 <div><label>Fee Paid</label><input id="fee" type="number" value="0"></div>
 <div><label>Inspected By</label><select id="inspector" onchange="onInspectorChange()"><option>Engr. Jamie T. Pajarillo</option><option value="__ADD__">+ Add New Inspector...</option></select><input id="inspectorCustom" placeholder="Type new inspector name then press ENTER..." style="display:none;margin-top:5px" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmNewInspector();}"></div>
 </div>
+
+<!-- ATTACHMENT -->
+<div style="margin-top:15px;border-top:1px solid #ddd;padding-top:15px">
+<label>📎 Attachment - Picture / PDF / Plan</label>
+<input id="attachmentFile" type="file" accept="image/*,.pdf,.doc,.docx">
+<p id="attachmentName" style="font-size:12px;color:#0b4a7a;margin:4px 0"></p>
+<p style="font-size:11px;color:#888;margin:0">Pili ka ng file bago mag-Save. Pwede picture ng plano, ID, o resibo.</p>
+</div>
+
 <br>
 <button class="btn-save" onclick="savePermit()">+ Save Permit</button>
 <button class="btn-clear" onclick="clearForm()">Clear</button>
@@ -111,7 +120,7 @@ th{background:#f1f5f9}
 <button class="btn-print" onclick="window.print()">🖨️ Print</button>
 <button class="btn-export" onclick="exportCSV()">⬇ Export Excel / CSV</button>
 </div>
-<div style="overflow-x:auto"><table><thead><tr><th>Permit No.</th><th>Date</th><th>Applicant</th><th>Barangay</th><th>Type</th><th>Status</th><th>Remarks</th><th>Fee</th><th>Inspected By</th><th>Action</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Permit No.</th><th>Date</th><th>Applicant</th><th>Barangay</th><th>Type</th><th>Status</th><th>Remarks</th><th>Fee</th><th>Inspected By</th><th>Attachment</th><th>Action</th></tr></thead><tbody id="tbody"></tbody></table></div>
 </div>
 </div>
 </div>
@@ -123,6 +132,8 @@ const USERS=[
 {username:"engineering",password:"bp2026",name:"Engineering Office"}
 ];
 let currentUser=null;
+let pendingAttachment=null;
+let pendingAttachmentName="";
 function doLogin(){
 const u=document.getElementById('loginUser').value.trim();
 const p=document.getElementById('loginPass').value;
@@ -153,20 +164,64 @@ function getPermitNo(){return "BP-"+ySel.value+"-"+mSel.value+"-"+sSel.value;}
 function onInspectorChange(){let sel=document.getElementById('inspector');let custom=document.getElementById('inspectorCustom');if(sel.value==="__ADD__"){custom.style.display="block";custom.value="";custom.focus();}else{custom.style.display="none";custom.value="";}}
 function confirmNewInspector(){let sel=document.getElementById('inspector');let custom=document.getElementById('inspectorCustom');let name=custom.value.trim();if(!name)return;let exists=Array.from(sel.options).some(o=>o.text===name);if(!exists){let newOpt=document.createElement('option');newOpt.text=name;newOpt.value=name;sel.insertBefore(newOpt,sel.options[sel.options.length-1]);}sel.value=name;custom.style.display="none";custom.value="";}
 function getFiltered(){const q=document.getElementById('search').value.toLowerCase();const fS=document.getElementById('filterStatus').value;const fB=document.getElementById('filterBarangay').value;return permits.filter(p=>{if(fS&&p.status!==fS)return false;if(fB&&p.barangay!==fB)return false;if(q&&!JSON.stringify(p).toLowerCase().includes(q))return false;return true;});}
-function exportCSV(){const list=getFiltered();if(!list.length)return alert('No records to export');let csv="Permit No.,Date,Applicant,Barangay,Type,Status,Remarks,Fee,Inspected By,Date Inspected\n";list.forEach(p=>{let row=[p.permitNo,p.date||'',p.applicant,p.barangay,p.type,p.status,p.remarks||'',p.fee||'',p.inspector||'',p.dateInspected||''].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',');csv+=row+"\n";});let blob=new Blob(["\uFEFF"+csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download="Building-Permits-Candoni.csv";a.click();}
+function exportCSV(){const list=getFiltered();if(!list.length)return alert('No records to export');let csv="Permit No.,Date,Applicant,Barangay,Type,Status,Remarks,Fee,Inspected By,Date Inspected,Attachment\n";list.forEach(p=>{let row=[p.permitNo,p.date||'',p.applicant,p.barangay,p.type,p.status,p.remarks||'',p.fee||'',p.inspector||'',p.dateInspected||'',p.attachmentName||''].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',');csv+=row+"\n";});let blob=new Blob(["\uFEFF"+csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download="Building-Permits-Candoni.csv";a.click();}
 async function syncFromSheet(){try{const res=await fetch(SHEET_URL);const data=await res.json();if(Array.isArray(data))permits=data;let badge=document.getElementById('statusBadge');badge.textContent='● ONLINE';badge.style.background="#22c55e";let sync=document.getElementById('syncStatus');if(sync){sync.textContent="● SYNCED";sync.style.background="#22c55e";}render();autoSeq();}catch(e){let badge=document.getElementById('statusBadge');badge.textContent='● OFFLINE - Check connection';badge.style.background="#ef4444";let sync=document.getElementById('syncStatus');if(sync){sync.textContent="● NOT SYNCED";sync.style.background="#ef4444";}render();autoSeq();}}
-async function savePermit(){let inspectorSel=document.getElementById('inspector');let inspectorVal=inspectorSel.value;if(inspectorVal==="__ADD__"){inspectorVal=document.getElementById('inspectorCustom').value.trim();if(!inspectorVal)return alert('Type mo muna yung pangalan ng bagong inspector then press ENTER');confirmNewInspector();inspectorVal=document.getElementById('inspector').value;}const p={permitNo:getPermitNo(),date:document.getElementById('dateApplied').value,applicant:document.getElementById('applicant').value,barangay:document.getElementById('barangay').value,type:document.getElementById('type').value,address:document.getElementById('address').value,cost:document.getElementById('cost').value,status:document.getElementById('status').value,remarks:document.getElementById('remarks').value,dateInspected:document.getElementById('dateInspected').value,fee:document.getElementById('fee').value,inspector:inspectorVal};if(!p.applicant)return alert('Lagyan mo muna ng Applicant Name');permits.unshift(p);fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(p)});render();autoSeq();alert('Saved!');}
-function render(){const list=getFiltered();document.getElementById('tTotal').textContent=permits.length;document.getElementById('tApproved').textContent=permits.filter(p=>p.status=='Approved').length;document.getElementById('tPending').textContent=permits.filter(p=>p.status=='Pending').length;document.getElementById('tFees').textContent='₱'+permits.reduce((s,p)=>s+(+p.fee||0),0).toLocaleString();document.getElementById('tbody').innerHTML=list.map((p,i)=>`<tr><td>${p.permitNo}</td><td>${p.date||''}</td><td>${p.applicant}</td><td>${p.barangay}</td><td>${p.type}</td><td>${p.status}</td><td>${p.remarks||''}</td><td>₱${p.fee}</td><td>${p.inspector||''}</td><td><button onclick="delPermit(${permits.indexOf(p)})">❌</button></td></tr>`).join('')||'<tr><td colspan=10 style="text-align:center">No records yet</td></tr>';}
-function delPermit(i){if(confirm('Delete?')){permits.splice(i,1);render();}}
-function clearForm(){document.getElementById('applicant').value='';document.getElementById('address').value='';}
+document.getElementById('attachmentFile').addEventListener('change',function(e){
+let f=e.target.files[0];
+if(!f){pendingAttachment=null;pendingAttachmentName="";document.getElementById('attachmentName').textContent="";return;}
+pendingAttachmentName=f.name;
+document.getElementById('attachmentName').textContent="Napili: "+f.name;
+let reader=new FileReader();
+reader.onload=function(ev){pendingAttachment=ev.target.result;};
+reader.readAsDataURL(f);
+});
+function viewAttachment(i){
+let p=permits[i];
+if(!p||!p.attachmentData){alert("Walang attachment");return;}
+let w=window.open("","","width=800,height=700");
+if(p.attachmentData.indexOf("image/")!==-1){
+w.document.write("<html><body style='margin:0;text-align:center'><h3>"+(p.attachmentName||"Attachment")+"</h3><img src='"+p.attachmentData+"' style='max-width:100%'></body></html>");
+}else{
+w.document.write("<html><body><h3>"+(p.attachmentName||"Attachment")+"</h3><a href='"+p.attachmentData+"' download='"+(p.attachmentName||"file")+"'>Click to Download</a></body></html>");
+}
+}
+async function savePermit(){
+let inspectorSel=document.getElementById('inspector');
+let inspectorVal=inspectorSel.value;
+if(inspectorVal==="__ADD__"){inspectorVal=document.getElementById('inspectorCustom').value.trim();if(!inspectorVal)return alert('Type mo muna yung pangalan ng bagong inspector then press ENTER');confirmNewInspector();inspectorVal=document.getElementById('inspector').value;}
+const p={permitNo:getPermitNo(),date:document.getElementById('dateApplied').value,applicant:document.getElementById('applicant').value,barangay:document.getElementById('barangay').value,type:document.getElementById('type').value,address:document.getElementById('address').value,cost:document.getElementById('cost').value,status:document.getElementById('status').value,remarks:document.getElementById('remarks').value,dateInspected:document.getElementById('dateInspected').value,fee:document.getElementById('fee').value,inspector:inspectorVal,attachmentName:pendingAttachmentName||"",attachmentData:pendingAttachment||""};
+if(!p.applicant)return alert('Lagyan mo muna ng Applicant Name');
+permits.unshift(p);
+try{localStorage.setItem("candoniPermits",JSON.stringify(permits));}catch(e){alert("Malaki masyado yung file, hindi na-save yung picture. Try mas maliit na picture.");}
+let sendP={permitNo:p.permitNo,date:p.date,applicant:p.applicant,barangay:p.barangay,type:p.type,address:p.address,cost:p.cost,status:p.status,remarks:p.remarks,dateInspected:p.dateInspected,fee:p.fee,inspector:p.inspector,attachmentName:p.attachmentName};
+fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(sendP)});
+render();autoSeq();
+document.getElementById('attachmentFile').value="";
+pendingAttachment=null;pendingAttachmentName="";
+document.getElementById('attachmentName').textContent="";
+alert('Saved! May attachment: '+(p.attachmentName||"wala"));
+}
+function render(){
+const list=getFiltered();
+document.getElementById('tTotal').textContent=permits.length;
+document.getElementById('tApproved').textContent=permits.filter(p=>p.status=='Approved').length;
+document.getElementById('tPending').textContent=permits.filter(p=>p.status=='Pending').length;
+document.getElementById('tFees').textContent='₱'+permits.reduce((s,p)=>s+(+p.fee||0),0).toLocaleString();
+document.getElementById('tbody').innerHTML=list.map((p,i)=>{
+let idx=permits.indexOf(p);
+let att=p.attachmentName?'<button onclick="viewAttachment('+idx+')">📎 '+p.attachmentName+'</button>':'<span style="color:#999">-</span>';
+return `<tr><td>${p.permitNo}</td><td>${p.date||''}</td><td>${p.applicant}</td><td>${p.barangay}</td><td>${p.type}</td><td>${p.status}</td><td>${p.remarks||''}</td><td>₱${p.fee}</td><td>${p.inspector||''}</td><td>${att}</td><td><button onclick="delPermit(${idx})">❌</button></td></tr>`;
+}).join('')||'<tr><td colspan=11 style="text-align:center">No records yet</td></tr>';
+}
+function delPermit(i){if(confirm('Delete?')){permits.splice(i,1);try{localStorage.setItem("candoniPermits",JSON.stringify(permits));}catch(e){}render();}}
+function clearForm(){document.getElementById('applicant').value='';document.getElementById('address').value='';document.getElementById('attachmentFile').value='';pendingAttachment=null;pendingAttachmentName="";document.getElementById('attachmentName').textContent="";}
+try{
+let s=localStorage.getItem("candoniPermits");
+if(s) permits=JSON.parse(s);
+}catch(e){}
 try{
 let saved=sessionStorage.getItem("candoniUser");
-if(saved){
-currentUser=JSON.parse(saved);
-document.getElementById('loginScreen').style.display='none';
-document.getElementById('app').style.display='block';
-syncFromSheet();
-}
+if(saved){currentUser=JSON.parse(saved);document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';syncFromSheet();}
 }catch(e){}
 autoSeq();
 </script>
