@@ -117,7 +117,7 @@ const n=document.getElementById('regName').value.trim();
 const u=document.getElementById('regUser').value.trim();
 const p=document.getElementById('regPass').value;
 if(!n||!u||!p){document.getElementById('loginError').textContent="Kumpletuhin mo lahat!";return;}
-const r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify({type:"register",username:u,password:p,name:n})});
+const r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify({type:"register",username:u,password:p,name:n,role:"staff"})});
 const t=await r.text();
 if(t==="EXISTS"){document.getElementById('loginError').textContent="May ganyang username na!";return;}
 document.getElementById('loginError').textContent="Registered na! Pwede ka na mag-Login.";
