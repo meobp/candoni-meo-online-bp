@@ -193,12 +193,11 @@ th{background:#f1f5f9}
 </div>
 </div>
 <script>
-const SHEET_URL="https://script.google.com/macros/s/AKfycbwN7ATGz51yzX84C_VOqcAukhiMQz_UteByFVbJLcA2lhETiGWHzezV1JhrgHsvY6J-uQ/exec";
-  
-const SECRET="Admin000@";
+const SHEET_URL="ILAGAY_MO_DITO_YUNG_DEPLOY_URL_MO";
+const SECRET="ILAGAY_MO_DITO_YUNG_SECRET_MO";
 let currentUser=null,pendingFile=null,pendingFileName="",pendingFileMime="",pendingDriveUrl="",editIndex=-1;
 function isSuperAdmin(){return currentUser && currentUser.role==="superadmin";}
-async function doLogin(){const u=document.getElementById('loginUser').value.trim();const p=document.getElementById('loginPass').value;if(!u||!p){document.getElementById('loginError').textContent="Please enter username and password";return;}document.getElementById('loginError').textContent="Checking...";try{let res=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({action:"login",username:u,password:p})});let out=await res.json();if(!out.ok){document.getElementById('loginError').textContent=out.msg||"Incorrect username or password";return;}currentUser={username:u,name:out.name,role:out.role};try{sessionStorage.setItem("candoniUser",JSON.stringify(currentUser));}catch(e){}document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';document.getElementById('welcomeUser').textContent="Hi, "+currentUser.name+" ("+(currentUser.role==="superadmin"?"Super Admin":"Staff")+") ";syncFromSheet();}catch(e){document.getElementById('loginError').textContent="Login failed. Please check your connection.";}}
+async function doLogin(){const u=document.getElementById('loginUser').value.trim();const p=document.getElementById('loginPass').value;if(!u||!p){document.getElementById('loginError').textContent="Please enter username and password";return;}document.getElementById('loginError').textContent="Checking...";try{let res=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({action:"login",username:u,password:p})});let out=await res.json();if(!out.ok){document.getElementById('loginError').textContent=out.msg||"Incorrect username or password";return;}currentUser={username:u,name:out.name,role:out.role};try{sessionStorage.setItem("candoniUser",JSON.stringify(currentUser));}catch(e){}document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';document.getElementById('welcomeUser').textContent=currentUser.role==="superadmin"?"HEAD":"USER";syncFromSheet();}catch(e){document.getElementById('loginError').textContent="Login failed. Please check your connection.";}}
 function logout(){currentUser=null;try{sessionStorage.removeItem("candoniUser");}catch(e){}location.reload();}
 let permits=[];
 (function sortBarangay(){let sel=document.getElementById('barangay');let opts=Array.from(sel.options);opts.sort((a,b)=>a.text.localeCompare(b.text));sel.innerHTML="";opts.forEach(o=>sel.add(o));})();
@@ -228,7 +227,7 @@ function closeView(){document.getElementById('viewModal').style.display="none";}
 function printPermit(){window.print();}
 function saveEdit(){if(editIndex<0)return;let old=permits[editIndex];let updated={permitNo:old.permitNo,date:document.getElementById('editDate').value,applicant:document.getElementById('editApplicant').value,address:document.getElementById('editAddress').value,barangay:document.getElementById('editBarangay').value,type:document.getElementById('editType').value,status:document.getElementById('editStatus').value,remarks:document.getElementById('editRemarks').value,fee:document.getElementById('editFee').value,inspector:document.getElementById('editInspector').value,dateInspected:document.getElementById('editDateInspected').value,cost:old.cost||0,attachmentName:old.attachmentName||"",attachmentUrl:old.attachmentUrl||""};permits[editIndex]=updated;render();fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({action:"update",token:SECRET,role:currentUser.role,...updated})});viewPermit(editIndex);alert("Updated! Same file updated. No new entry added.");}
 document.getElementById('viewModal').addEventListener('click',function(e){if(e.target.id==='viewModal')closeView();});
-try{let saved=sessionStorage.getItem("candoniUser");if(saved){currentUser=JSON.parse(saved);document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';document.getElementById('welcomeUser').textContent="Hi, "+currentUser.name+" ("+(currentUser.role==="superadmin"?"Super Admin":"Staff")+") ";syncFromSheet();}}catch(e){}
+try{let saved=sessionStorage.getItem("candoniUser");if(saved){currentUser=JSON.parse(saved);document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';document.getElementById('welcomeUser').textContent=currentUser.role==="superadmin"?"HEAD":"USER";syncFromSheet();}}catch(e){}
 autoSeq();
 </script>
 </body>
