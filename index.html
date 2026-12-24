@@ -20,7 +20,7 @@
 <p style="color:#666;font-size:13px">Municipal Government of Candoni<br>Engineering Office</p>
 <div style="text-align:left">
 <label>Username</label>
-<input id="loginUser" placeholder="Username">
+<input id="loginUser" placeholder="Username" onkeydown="if(event.key==='Enter')doLogin()">
 <label>Password</label>
 <input id="loginPass" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()">
 </div>
@@ -102,7 +102,22 @@ const BASE_USERS=[{username:"admin",password:"candoni123",name:"Admin",role:"sup
 let USERS=[...BASE_USERS];
 async function loadUsers(){try{const r=await fetch(SHEET_URL+"?action=getUsers");const d=await r.json();if(Array.isArray(d)&&d.length){USERS=[...BASE_USERS,...d.filter(x=>x&&x.username&&!BASE_USERS.some(b=>b.username===x.username)).map(x=>({...x,role:"staff"}))];}}catch(e){}}
 let currentUser=null;
-async function doLogin(){const u=document.getElementById('loginUser').value.trim();const p=document.getElementById('loginPass').value;let user=USERS.find(x=>x.username===u&&x.password===p);if(!user){document.getElementById('loginError').textContent="Checking account, please wait...";await loadUsers();user=USERS.find(x=>x.username===u&&x.password===p);}if(!user){document.getElementById('loginError').textContent="Incorrect username or password";return;}currentUser=user;document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';syncFromSheet();}function logout(){currentUser=null;location.reload();}
+async function doLogin(){
+const u=document.getElementById('loginUser').value.trim();
+const p=document.getElementById('loginPass').value;
+let user=USERS.find(x=>x.username===u&&x.password===p);
+if(!user){
+document.getElementById('loginError').textContent="Checking account, please wait...";
+await loadUsers();
+user=USERS.find(x=>x.username===u&&x.password===p);
+}
+if(!user){document.getElementById('loginError').textContent="Incorrect username or password";return;}
+currentUser=user;
+document.getElementById('loginScreen').style.display='none';
+document.getElementById('app').style.display='block';
+syncFromSheet();
+}
+function logout(){currentUser=null;location.reload();}
 async function doRegister(){const n=document.getElementById('regName').value.trim();const u=document.getElementById('regUser').value.trim();const p=document.getElementById('regPass').value;if(!n||!u||!p){document.getElementById('loginError').textContent="Please complete all fields!";return;}if(u==="admin"||u==="engineering"){document.getElementById('loginError').textContent="Username already exists!";return;}const r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify({type:"register",username:u,password:p,name:n,role:"staff"})});const t=await r.text();if(t==="EXISTS"){document.getElementById('loginError').textContent="Username already exists!";return;}document.getElementById('loginError').textContent="Registered successfully! You can now log in.";document.getElementById('regBox').style.display='none';}
 function toggleReg(){const b=document.getElementById('regBox');b.style.display=b.style.display==='none'?'block':'none';}
 let permits=[];
@@ -111,14 +126,4 @@ document.getElementById('dateApplied').valueAsDate=new Date();
 let ySel=document.getElementById('permitYear');for(let y=2000;y<=2030;y++){let o=document.createElement('option');o.value=y;o.text=y;ySel.add(o);}ySel.value=new Date().getFullYear();
 let mSel=document.getElementById('permitMonth');for(let m=1;m<=12;m++){let o=document.createElement('option');o.value=String(m).padStart(2,'0');o.text=String(m).padStart(2,'0');mSel.add(o);}mSel.value=String(new Date().getMonth()+1).padStart(2,'0');
 let sSel=document.getElementById('permitSeq');
-function autoSeq(){let prefix="BP-"+ySel.value+"-"+mSel.value+"-";let max=0;permits.forEach(p=>{if(p.permitNo&&p.permitNo.startsWith(prefix)){let n=parseInt(p.permitNo.split("-")[3]);if(n>max)max=n;}});sSel.value=String(max+1).padStart(3,'0');}
-function syncDate(){let d=document.getElementById('dateApplied');let oldDay=d.value?d.value.split("-")[2]:"01";let lastDay=new Date(ySel.value,mSel.value,0).getDate();if(parseInt(oldDay)>lastDay)oldDay="01";d.value=ySel.value+"-"+mSel.value+"-"+oldDay;}
-ySel.onchange=function(){autoSeq();syncDate();};mSel.onchange=function(){autoSeq();syncDate();};
-function getPermitNo(){return "BP-"+ySel.value+"-"+mSel.value+"-"+sSel.value;}
-function onInspectorChange(){let sel=document.getElementById('inspector');let custom=document.getElementById('inspectorCustom');if(sel.value==="__ADD__"){custom.style.display="block";custom.value="";custom.focus();}else{custom.style.display="none";custom.value="";}}
-function confirmNewInspector(){let sel=document.getElementById('inspector');let custom=document.getElementById('inspectorCustom');let name=custom.value.trim();if(!name)return;let exists=Array.from(sel.options).some(o=>o.text===name);if(!exists){let newOpt=document.createElement('option');newOpt.text=name;newOpt.value=name;sel.insertBefore(newOpt,sel.options[sel.options.length-1]);}sel.value=name;custom.style.display="none";custom.value="";}
-function getFiltered(){const q=document.getElementById('search').value.toLowerCase();const fS=document.getElementById('filterStatus').value;const fB=document.getElementById('filterBarangay').value;return permits.filter(p=>{if(fS&&p.status!==fS)return false;if(fB&&p.barangay!==fB)return false;if(q&&!JSON.stringify(p).toLowerCase().includes(q))return false;return true;});}
-function exportCSV(){const list=getFiltered();if(!list.length)return alert('No records to export');let csv="Permit No.,Date,Applicant,Barangay,Type,Status,Remarks,Fee,Inspected By,Date Inspected\n";list.forEach(p=>{let row=[p.permitNo,p.date||'',p.applicant,p.barangay,p.type,p.status,p.remarks||'',p.fee||'',p.inspector||'',p.dateInspected||''].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',');csv+=row+"\n";});let blob=new Blob(["\uFEFF"+csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download="Building-Permits-Candoni.csv";a.click();}
-async function syncFromSheet(){try{const res=await fetch(SHEET_URL);const data=await res.json();if(Array.isArray(data))permits=data;let badge=document.getElementById('statusBadge');badge.textContent='● ONLINE';badge.style.background="#22c55e";let sync=document.getElementById('syncStatus');if(sync){sync.textContent="● SYNCED";sync.style.background="#22c55e";}render();autoSeq();}catch(e){let badge=document.getElementById('statusBadge');badge.textContent='● OFFLINE - Check connection';badge.style.background="#ef4444";let sync=document.getElementById('syncStatus');if(sync){sync.textContent="● NOT SYNCED";sync.style.background="#ef4444";}render();autoSeq();}}
-async function savePermit(){let inspectorSel=document.getElementById('inspector');let inspectorVal=inspectorSel.value;if(inspectorVal==="__ADD__"){inspectorVal=document.getElementById('inspectorCustom').value.trim();if(!inspectorVal)return alert('Please type the new inspector name then press ENTER');confirmNewInspector();inspectorVal=document.getElementById('inspector').value;}const p={permitNo:getPermitNo(),date:document.getElementById('dateApplied').value,applicant:document.getElementById('applicant').value,barangay:document.getElementById('barangay').value,type:document.getElementById('type').value,address:document.getElementById('address').value,cost:document.getElementById('cost').value,status:document.getElementById('status').value,remarks:document.getElementById('remarks').value,dateInspected:document.getElementById('dateInspected').value,fee:document.getElementById('fee').value,inspector:inspectorVal};if(!p.applicant)return alert('Please enter Applicant Name first');permits.unshift(p);fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(p)});render();autoSeq();alert('Saved!');}
-function render(){const list=getFiltered();document.getElementById('tTotal').textContent=permits.length;document.getElementById('tApproved').textContent=permits.filter(p=>p.status=='Approved').length;document.getElementById('tPending').textContent=permits.filter(p=>p.status=='Pending').length;document.getElementById('tFees').textContent='₱'+permits.reduce((s,p)=>s+(+p.fee||0),0).toLocaleString();document.getElementById('tbody').innerHTML=list.map((p,i)=>`<tr><td><button onclick="viewPermit(${permits.indexOf(p)})" style="background:#0ea5e9;color:#fff;padding:6px 10px">👁️</button></td><td>${p.permitNo}</td><td>${p.date||''}</td><td>${p.applicant}</td><td>${p.barangay}</td><td>${p.type}</td><td>${p.status}</td><td>${p.remarks||''}</td><td>₱${p.fee}</td><td>${p.inspector||''}</td><td><button onclick="delPermit(${permits.indexOf(p)})">❌</button></td></tr>`).join('')||'<tr><td colspan=11 style="text-align:center">No
+function autoSeq(){let prefix="BP-"+ySel.value+"-"+mSel.value+"-";let max=0;permits.forEach(p=>{if(p.permitNo&&p.permitNo.startsWith(prefix)){let n=parseInt(p.permitNo.split("-")[3]);if(n>max
