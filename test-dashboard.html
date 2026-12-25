@@ -1,102 +1,88 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Building Permit System - Dashboard Test</title>
+<title>Building Permit System</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f8fafc;color:#1e293b;display:flex;min-height:100vh}
-a{color:inherit;text-decoration:none}
-.sidebar{width:260px;background:#fff;border-right:1px solid #e2e8f0;padding:16px;flex-shrink:0}
-.logo{display:flex;gap:10px;align-items:center;margin-bottom:20px}
-.logo img{width:42px;height:42px;object-fit:contain}
-.logo b{font-size:15px}.logo small{color:#64748b}
-.menu a{display:flex;gap:10px;padding:10px 12px;border-radius:8px;margin-bottom:4px}
-.menu a.active,.menu a:hover{background:#f1f5f9;font-weight:bold}
-.team{margin-top:22px}.team small{color:#94a3b8}
-.person{display:flex;gap:10px;align-items:center;padding:8px 0}
-.avatar{width:34px;height:34px;border-radius:50%;background:#cbd5e1;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold}
-.main{flex:1;padding:0 22px 22px;min-width:0}
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #e2e8f0}
-.topbar b{font-size:18px}.icons{font-size:20px;display:flex;gap:16px}
-h1{margin:22px 0 2px;font-size:24px}h1 span{font-size:14px;font-weight:normal;color:#64748b}
-.search{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px;margin:14px 0;background:#fff}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:16px}
-.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-.big{font-size:32px;font-weight:bold;margin:6px 0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f8fafc;color:#1e293b}
+a{color:inherit;text-decoration:none}input{padding:11px;border:1px solid #e2e8f0;border-radius:8px;width:100%}
 .btn{border:1px solid #e2e8f0;background:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:bold}
 .btn.blue{background:#3b6d8f;color:#fff;border-color:#3b6d8f}
-.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
-.note{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #f1f5f9}
-input{padding:10px;border:1px solid #e2e8f0;border-radius:8px;width:100%}
+.wrap{display:flex;min-height:100vh}.sidebar{width:260px;background:#fff;border-right:1px solid #e2e8f0;padding:16px;flex-shrink:0}
+.logo{display:flex;gap:10px;align-items:center;margin-bottom:20px}.logo img{width:42px;height:42px;object-fit:contain}.logo small{color:#64748b}
+.menu a{display:flex;gap:10px;padding:10px 12px;border-radius:8px;margin-bottom:4px}.menu a.active,.menu a:hover{background:#f1f5f9;font-weight:bold}
+.person{display:flex;gap:10px;align-items:center;padding:8px 0}.avatar{width:34px;height:34px;border-radius:50%;background:#cbd5e1;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold}
+.main{flex:1;padding:0 22px 22px;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #e2e8f0}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:16px}.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.big{font-size:32px;font-weight:bold;margin:6px 0}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.note{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #f1f5f9}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border-bottom:1px solid #f1f5f9;text-align:left}
 @media(max-width:800px){.sidebar{display:none}.row,.grid2{grid-template-columns:1fr}}
 </style></head>
 <body>
+
+<!-- LOGIN - PIC 1 -->
+<div id="loginBox" style="min-height:100vh;background:#eef2f7;display:flex;align-items:center;justify-content:center;padding:20px">
+<div style="background:#fff;padding:30px;border-radius:14px;width:100%;max-width:380px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.1)">
+<img src="logo.png" style="width:80px;height:80px;object-fit:contain">
+<h2 style="margin:10px 0 2px">Building Permit System</h2>
+<p style="color:#64748b;margin:0 0 18px">Municipal Government of Candoni<br>Engineering Office</p>
+<div style="text-align:left"><b>Username</b><br><input id="u" value="admin" style="margin:6px 0 12px"></div>
+<div style="text-align:left"><b>Password</b><br><input id="p" type="password" value="admin123" style="margin:6px 0 14px"></div>
+<button onclick="doLogin()" style="width:100%;padding:12px;background:#1e4a7a;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer">Login</button>
+<button onclick="alert('Magpa-register ka muna kay admin')" style="width:100%;padding:12px;background:#2e9e3a;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:10px">Register New Account</button>
+<p id="err" style="color:red"></p>
+</div></div>
+
+<!-- DASHBOARD - PIC 2 -->
+<div id="dashBox" style="display:none"><div class="wrap">
 <div class="sidebar">
-  <div class="logo"><img src="logo.png"><div><b>Building Permit System</b><br><small>Municipal Government of Candoni</small></div></div>
-  <div class="menu">
-    <a class="active" href="#">🏠 Dashboard</a>
-    <a href="#permits">🔍 Tracking</a>
-    <a href="#permits">📄 Documents</a>
-    <a href="#">✈️ Office</a>
-    <a href="#">✅ Work</a>
-    <a href="#">👤 My Profile</a>
-  </div>
-  <div class="team"><small>Your team</small>
-    <div class="person"><div class="avatar">JP</div><div>Jamie T. Pajarillo<br><small>Head</small></div></div>
-    <div class="person"><div class="avatar">JB</div><div>Jobylecca T. Banga</div></div>
-    <div class="person"><div class="avatar">MB</div><div>Marcelina Bacong</div></div>
-    <div class="person"><div class="avatar">RM</div><div>Ryan T. Malunes</div></div>
-  </div>
-  <br><a href="index.html">← Back to old dashboard</a>
+<div class="logo"><img src="logo.png"><div><b>Building Permit System</b><br><small>Municipal Government of Candoni</small></div></div>
+<div class="menu"><a class="active" href="#">🏠 Dashboard</a><a href="#permits">🔍 Tracking</a><a href="#permits">📄 Documents</a><a href="#">✈️ Office</a><a href="#">✅ Work</a><a href="#">👤 My Profile</a></div>
+<div style="margin-top:22px"><small style="color:#94a3b8">Your team</small>
+<div class="person"><div class="avatar">JP</div><div>Jamie T. Pajarillo<br><small>Head</small></div></div>
+<div class="person"><div class="avatar">JB</div><div>Jobylecca T. Banga</div></div>
+<div class="person"><div class="avatar">MB</div><div>Marcelina Bacong</div></div>
+<div class="person"><div class="avatar">RM</div><div>Ryan T. Malunes</div></div></div>
+<br><a href="#" onclick="logout()">← Logout</a>
 </div>
 <div class="main">
-  <div class="topbar"><b>☰ &nbsp; Dashboard</b><div class="icons">💬 👥 🔔 <img src="logo.png" style="width:32px;height:32px;border-radius:50%"></div></div>
-  <h1>Good afternoon, James <span>Municipal Engineering Office</span></h1>
-  <input class="search" id="q" placeholder="🔍 Search permits: number, applicant, barangay or anything in them..." oninput="render()">
-  <div class="card"><b>Waiting for you · <span id="waitCount">0</span></b> <a href="#permits" style="float:right;color:#3b6d8f">View all in Tracking ›</a><br><small style="color:#64748b" id="waitText">Nothing is waiting for you right now. Permits reaching your office, and those asked to be signed by you, show here.</small></div>
-  <b>This week</b><br><br>
-  <div class="row">
-    <div class="card"><small>Permits processed · last 7 days</small><div class="big" id="c1">0</div><small>in the last 7 days</small></div>
-    <div class="card"><small>Routed on from your office</small><div class="big" id="c2">0</div><small>in the last 7 days · see them ›</small></div>
-    <div class="card"><small>In your office</small><div class="big" id="c3">0</div><small>0 overdue · open in Tracking ›</small></div>
-  </div>
-  <b>Quick actions</b><br><br>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
-    <button class="btn blue" onclick="location.href='index.html'">📄 New Permit</button>
-    <button class="btn" onclick="alert('Sign: pili ka muna ng permit sa baba')">✍️ Sign</button>
-    <button class="btn" onclick="document.getElementById('permits').scrollIntoView()">🔍 Track</button>
-  </div>
-  <div class="grid2">
-    <div class="card"><b>General Circulation</b><br>
-      <div class="note">✈️ <div><b>Other · DEADLINE FOR THE ASSIGNMENT OF ACCEPTANCE AND INSPECTION REPORT (AIR) NUMBERS</b><br><small>Municipal Treasurer's Office · Dec 9</small></div></div>
-      <div class="note">✈️ <div><b>Other · MANDATORY SUBMISSION OF BUILDING PERMIT REPORTS EFFECTIVE DECEMBER 1, 2026</b><br><small>Municipal Engineering Office · Nov 20</small></div></div>
-    </div>
-    <div class="card"><b>My notes</b><br><br>
-      <div style="display:flex;gap:8px"><input id="noteIn" placeholder="Add a note or reminder"><button class="btn blue" onclick="addNote()">Add</button></div>
-      <div id="notes" style="margin-top:10px;color:#64748b">No notes. Add one above; tick it when done.</div>
-    </div>
-  </div>
-  <div class="card" id="permits"><b>Documents · Building Permits</b><br><br>
-    <table><thead><tr><th>Permit No.</th><th>Applicant</th><th>Barangay</th><th>Type</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
-  </div>
+<div class="topbar"><b>☰ &nbsp; Dashboard</b><div style="font-size:20px;display:flex;gap:16px;align-items:center">💬 👥 🔔 <img src="logo.png" style="width:32px;height:32px;border-radius:50%"></div></div>
+<h1 style="margin:22px 0 2px">Good afternoon, James <span style="font-size:14px;font-weight:normal;color:#64748b">Municipal Engineering Office</span></h1>
+<input id="q" placeholder="🔍 Search permits: number, applicant, barangay or anything in them..." oninput="render()" style="margin:14px 0">
+<div class="card"><b>Waiting for you · <span id="waitCount">0</span></b><a href="#permits" style="float:right;color:#3b6d8f">View all in Tracking ›</a><br><small style="color:#64748b" id="waitText"></small></div>
+<b>This week</b><br><br>
+<div class="row">
+<div class="card"><small>Permits processed · last 7 days</small><div class="big" id="c1">0</div><small>in the last 7 days</small></div>
+<div class="card"><small>Routed on from your office</small><div class="big" id="c2">0</div><small>in the last 7 days · see them ›</small></div>
+<div class="card"><small>In your office</small><div class="big" id="c3">0</div><small>0 overdue · open in Tracking ›</small></div>
 </div>
+<b>Quick actions</b><br><br>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+<button class="btn blue" onclick="addPermit()">📄 New Permit</button>
+<button class="btn" onclick="alert('Pili ka muna ng permit sa baba para pirmahan')">✍️ Sign</button>
+<button class="btn" onclick="document.getElementById('permits').scrollIntoView()">🔍 Track</button>
+</div>
+<div class="grid2">
+<div class="card"><b>General Circulation</b><br>
+<div class="note">✈️<div><b>Other · DEADLINE FOR THE ASSIGNMENT OF ACCEPTANCE AND INSPECTION REPORT (AIR) NUMBERS</b><br><small>Municipal Treasurer's Office · Dec 9</small></div></div>
+<div class="note">✈️<div><b>Other · MANDATORY SUBMISSION OF BUILDING PERMIT REPORTS EFFECTIVE DECEMBER 1, 2026</b><br><small>Municipal Engineering Office · Nov 20</small></div></div>
+</div>
+<div class="card"><b>My notes</b><br><br>
+<div style="display:flex;gap:8px"><input id="noteIn" placeholder="Add a note or reminder"><button class="btn blue" style="width:auto" onclick="addNote()">Add</button></div>
+<div id="notes" style="margin-top:10px;color:#64748b"></div>
+</div></div>
+<div class="card" id="permits"><b>Documents · Building Permits</b><br><br>
+<table><thead><tr><th>Permit No.</th><th>Applicant</th><th>Barangay</th><th>Type</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+</div></div></div>
+
 <script>
-let permits = JSON.parse(localStorage.getItem("candoniPermits")||"[]");
+let permits=JSON.parse(localStorage.getItem("candoniPermits")||"[]");
 if(!permits.length) permits=[{permitNo:"BP-2026-01-001",applicant:"Juan Dela Cruz",barangay:"Poblacion",type:"Residential",status:"Pending"},{permitNo:"BP-2026-01-002",applicant:"Maria Santos",barangay:"Gatuslao",type:"Commercial",status:"Approved"}];
-let notes = JSON.parse(localStorage.getItem("testNotes")||"[]");
-function render(){
-  let q=(document.getElementById('q').value||"").toLowerCase();
-  let f=permits.filter(p=>(p.permitNo+p.applicant+p.barangay+p.type).toLowerCase().includes(q));
-  document.getElementById('rows').innerHTML=f.map(p=>"<tr><td>"+p.permitNo+"</td><td>"+p.applicant+"</td><td>"+p.barangay+"</td><td>"+p.type+"</td><td>"+p.status+"</td></tr>").join("")||"<tr><td colspan=5>No permits found</td></tr>";
-  let waiting=permits.filter(p=>p.status=="Pending").length;
-  document.getElementById('waitCount').innerText=waiting;
-  document.getElementById('waitText').innerText=waiting?waiting+" permit(s) waiting for you. Check the table below.":"Nothing is waiting for you right now. Permits reaching your office, and those asked to be signed by you, show here.";
-  document.getElementById('c1').innerText=permits.length;
-  document.getElementById('c2').innerText=permits.filter(p=>p.status=="Approved").length;
-  document.getElementById('c3').innerText=waiting;
-  document.getElementById('notes').innerHTML=notes.length?notes.map((n,i)=>"<div>☐ "+n+" <a href='#' onclick='delNote("+i+")'>x</a></div>").join(""):"No notes. Add one above; tick it when done.";
-}
-function addNote(){let v=document.getElementById('noteIn').value.trim();if(!v)return;notes.push(v);localStorage.setItem("testNotes",JSON.stringify(notes));document.getElementById('noteIn').value="";render();}
-function delNote(i){notes.splice(i,1);localStorage.setItem("testNotes",JSON.stringify(notes));render();}
-render();
+let notes=JSON.parse(localStorage.getItem("bpNotes")||"[]");
+function doLogin(){let u=document.getElementById('u').value,p=document.getElementById('p').value;if(u=="admin"&&p=="admin123"){document.getElementById('loginBox').style.display="none";document.getElementById('dashBox').style.display="block";render();}else{document.getElementById('err').innerText="Mali yung username o password. Try admin / admin123";}}
+function logout(){document.getElementById('dashBox').style.display="none";document.getElementById('loginBox').style.display="flex";}
+function render(){let q=(document.getElementById('q').value||"").toLowerCase();let f=permits.filter(x=>(x.permitNo+x.applicant+x.barangay+x.type).toLowerCase().includes(q));document.getElementById('rows').innerHTML=f.map(x=>"<tr><td>"+x.permitNo+"</td><td>"+x.applicant+"</td><td>"+x.barangay+"</td><td>"+x.type+"</td><td>"+x.status+"</td></tr>").join("")||"<tr><td colspan=5>No permits found</td></tr>";let w=permits.filter(x=>x.status=="Pending").length;document.getElementById('waitCount').innerText=w;document.getElementById('waitText').innerText=w?w+" permit(s) waiting for you. Check the table below.":"Nothing is waiting for you right now. Permits reaching your office, and those asked to be signed by you, show here.";document.getElementById('c1').innerText=permits.length;document.getElementById('c2').innerText=permits.filter(x=>x.status=="Approved").length;document.getElementById('c3').innerText=w;document.getElementById('notes').innerHTML=notes.length?notes.map((n,i)=>"<div>☐ "+n+" <a href='#' onclick='delNote("+i+")'>x</a></div>").join(""):"No notes. Add one above; tick it when done.";}
+function addNote(){let v=document.getElementById('noteIn').value.trim();if(!v)return;notes.push(v);localStorage.setItem("bpNotes",JSON.stringify(notes));document.getElementById('noteIn').value="";render();}
+function delNote(i){notes.splice(i,1);localStorage.setItem("bpNotes",JSON.stringify(notes));render();}
+function addPermit(){let n=prompt("Applicant name:");if(!n)return;let b=prompt("Barangay:")||"Poblacion";let no="BP-2026-01-"+String(permits.length+1).padStart(3,"0");permits.push({permitNo:no,applicant:n,barangay:b,type:"Residential",status:"Pending"});localStorage.setItem("candoniPermits",JSON.stringify(permits));render();alert("Nagawa na: "+no);}
 </script>
 </body></html>
