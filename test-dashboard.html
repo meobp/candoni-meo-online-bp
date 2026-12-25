@@ -5,8 +5,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f8fafc;color:#1e293b}
 a{color:inherit;text-decoration:none}input,select,textarea{padding:11px;border:1px solid #e2e8f0;border-radius:8px;width:100%;background:#fff}
 .btn{border:1px solid #e2e8f0;background:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:bold}
-.btn.blue{background:#1e4a7a;color:#fff;border-color:#1e4a7a}
-.btn.tab.active{background:#1e4a7a;color:#fff;border-color:#1e4a7a}
+.btn.blue{background:#1e4a7a;color:#fff;border-color:#1e4a7a}.btn.tab.active{background:#1e4a7a;color:#fff;border-color:#1e4a7a}
 .wrap{display:flex;min-height:100vh}.sidebar{width:260px;background:#fff;border-right:1px solid #e2e8f0;padding:16px;flex-shrink:0}
 .logo{display:flex;gap:10px;align-items:center;margin-bottom:20px}.logo img{width:42px;height:42px;object-fit:contain}.logo small{color:#64748b}
 .menu a{display:flex;gap:10px;padding:10px 12px;border-radius:8px;margin-bottom:4px;cursor:pointer}.menu a.active,.menu a:hover{background:#f1f5f9;font-weight:bold}
@@ -19,8 +18,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 @media(max-width:800px){.sidebar{display:none}.row,.grid2,.grid4,.grid3{grid-template-columns:1fr 1fr}}
 </style></head>
 <body>
-
-<!-- LOGIN -->
 <div id="loginBox" style="min-height:100vh;background:#eef2f7;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto">
 <div style="background:#fff;padding:22px;border-radius:14px;width:100%;max-width:380px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.1);margin:auto">
 <img src="logo.png" style="width:60px;height:60px;object-fit:contain">
@@ -38,6 +35,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <b>Email *</b><input id="rEmail" placeholder="you@gmail.com" style="margin:6px 0 4px"><small style="color:#64748b">Your email photo will automatically become your profile photo</small><br><br>
 <b>Username *</b><input id="rUser" placeholder="Ex. james" style="margin:6px 0 10px">
 <b>Position</b><select id="rPos" style="margin:6px 0 10px"><option>Staff</option><option>Engineer</option><option>Head</option><option>Clerk</option></select>
+<b>Birthday</b><div style="display:flex;gap:6px;margin:6px 0 10px"><select id="rBMonth"></select><select id="rBDay"></select><select id="rBYear"></select></div>
 <b>Password *</b><input id="rPass" type="password" onkeydown="if(event.key==='Enter')doRegister()" style="margin:6px 0 12px">
 <button onclick="doRegister()" style="width:100%;padding:12px;background:#2e9e3a;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer">Create Account</button>
 <button onclick="showLogin()" style="width:100%;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:8px">Back to Login</button>
@@ -49,7 +47,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <div class="sidebar">
 <div class="logo"><img src="logo.png"><div><b>Building Permit System</b><br><small>Municipal Government of Candoni</small></div></div>
 <div class="menu"><a class="active" id="mDash" onclick="showView('dash')">🏠 Dashboard</a><a onclick="showView('new')">📄 New Permit</a><a onclick="showView('new')">🔍 Tracking</a><a id="mDocs" onclick="showView('docs')">📄 Documents</a><a id="mProf" onclick="showView('profile')">👤 My Profile</a></div>
-<div style="margin-top:22px"><small style="color:#94a3b8">Your team • </small><div id="teamList"></div></div>
+<div style="margin-top:22px"><small style="color:#94a3b8">Your team</small><div id="teamList"></div></div>
 <br><a href="#" onclick="logout()">← Logout</a>
 </div>
 <div class="main">
@@ -114,7 +112,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 </div>
 </div>
 
-<!-- DOCUMENTS VIEW - PERMITS INSIDE DOCUMENTS -->
 <div id="docsView" style="display:none">
 <h1 style="margin:22px 0 4px">📄 Documents <button class="btn" style="float:right" onclick="showView('dash')">← Back to Dashboard</button></h1>
 <p style="color:#64748b;margin:0 0 14px">All permits are inside Documents. Sorted from <b>NEW to OLD</b>.</p>
@@ -143,7 +140,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <div><label>Office / Department</label><input id="pfOffice" value="Municipal Engineering Office"></div>
 <div><label>Phone Number</label><input id="pfPhone" placeholder="0917-XXX-XXXX"></div>
 <div><label>Barangay</label><input id="pfBrgy" placeholder="Poblacion"></div>
-<div><label>Birthday</label><input id="pfJoined" type="date"></div>
+<div><label>Birthday</label><div style="display:flex;gap:6px"><select id="pfBMonth"></select><select id="pfBDay"></select><select id="pfBYear"></select></div></div>
 <div><label>Status</label><select id="pfStatus"><option>Active</option><option>Inactive</option></select></div>
 </div>
 <br><label>Bio / About Me</label><textarea id="pfBio" rows="3" placeholder="Tell us a little about yourself..."></textarea>
@@ -160,23 +157,25 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 </div></div></div>
 <script>
 let users=JSON.parse(localStorage.getItem("bpUsers")||"[]");
-if(!users.length){users=[{name:"James",user:"admin",email:"admin@candoni.gov.ph",pass:"admin123",pos:"Admin",office:"Municipal Engineering Office",phone:"",brgy:"Poblacion",joined:"",status:"Active",bio:"",pic:"https://unavatar.io/gravatar/admin@candoni.gov.ph",created:"2026-01-01"}];localStorage.setItem("bpUsers",JSON.stringify(users));}
+let today=new Date().toISOString().slice(0,10);
+if(!users.length){users=[{name:"James",user:"admin",email:"admin@candoni.gov.ph",pass:"admin123",pos:"Admin",office:"Municipal Engineering Office",phone:"",brgy:"Poblacion",joined:today,status:"Active",bio:"",pic:"https://unavatar.io/gravatar/admin@candoni.gov.ph",created:"2026-01-01"}];localStorage.setItem("bpUsers",JSON.stringify(users));}
 let current=JSON.parse(localStorage.getItem("bpCurrent")||"null");
 let permits=JSON.parse(localStorage.getItem("candoniPermits")||"[]");
 if(!permits.length) permits=[{permitNo:"BP-2026-01-001",date:"2026-12-25",applicant:"Jhae Ar",barangay:"Haba",type:"Commercial",status:"Pending",remarks:"For Approval",fee:0,inspected:"",approvedAt:0,approvedBy:""},{permitNo:"BP-2026-01-002",date:"2026-12-25",applicant:"Maria Santos",barangay:"Gatuslao",type:"Residential",status:"Pending",remarks:"For Approval",fee:500,inspected:"",approvedAt:0,approvedBy:""}];
 let notes=JSON.parse(localStorage.getItem("bpNotes")||"[]");
 let docTab="all";
+function fillBirthday(m,d,y){let months=["January","February","March","April","May","June","July","August","September","October","November","December"];let ms=document.getElementById(m),ds=document.getElementById(d),ys=document.getElementById(y);if(!ms||ms.options.length)return;months.forEach((n,i)=>{let o=document.createElement("option");o.value=String(i+1).padStart(2,"0");o.text=n;ms.add(o);});for(let i=1;i<=31;i++){let o=document.createElement("option");o.value=String(i).padStart(2,"0");o.text=i;ds.add(o);}let cy=new Date().getFullYear();for(let yy=cy;yy>=1900;yy--){let o=document.createElement("option");o.value=yy;o.text=yy;ys.add(o);}let t=new Date();ms.value=String(t.getMonth()+1).padStart(2,"0");ds.value=String(t.getDate()).padStart(2,"0");ys.value=t.getFullYear();}
 function saveUsers(){localStorage.setItem("bpUsers",JSON.stringify(users));}
-function showReg(){document.getElementById('loginForm').style.display="none";document.getElementById('regForm').style.display="block";}
+function showReg(){fillBirthday('rBMonth','rBDay','rBYear');document.getElementById('loginForm').style.display="none";document.getElementById('regForm').style.display="block";}
 function showLogin(){document.getElementById('regForm').style.display="none";document.getElementById('loginForm').style.display="block";}
-function doRegister(){let n=document.getElementById('rName').value.trim(),e=document.getElementById('rEmail').value.trim(),u=document.getElementById('rUser').value.trim(),p=document.getElementById('rPass').value;if(!n||!e||!u||!p){document.getElementById('err').innerText="Please complete all fields";return;}if(users.find(x=>x.user==u)){document.getElementById('err').innerText="Username already exists";return;}let nu={name:n,user:u,email:e,pass:p,pos:document.getElementById('rPos').value,office:"Municipal Engineering Office",phone:"",brgy:"",joined:"",status:"Active",bio:"",pic:"https://unavatar.io/gravatar/"+e,created:new Date().toLocaleDateString()};users.push(nu);saveUsers();current=nu;localStorage.setItem("bpCurrent",JSON.stringify(current));alert("Account created! Your email photo is now your profile photo.");enterApp();}
+function doRegister(){let n=document.getElementById('rName').value.trim(),e=document.getElementById('rEmail').value.trim(),u=document.getElementById('rUser').value.trim(),p=document.getElementById('rPass').value;if(!n||!e||!u||!p){document.getElementById('err').innerText="Please complete all fields";return;}if(users.find(x=>x.user==u)){document.getElementById('err').innerText="Username already exists";return;}let b=document.getElementById('rBYear').value+"-"+document.getElementById('rBMonth').value+"-"+document.getElementById('rBDay').value;let nu={name:n,user:u,email:e,pass:p,pos:document.getElementById('rPos').value,office:"Municipal Engineering Office",phone:"",brgy:"",joined:b,status:"Active",bio:"",pic:"https://unavatar.io/gravatar/"+e,created:new Date().toLocaleDateString()};users.push(nu);saveUsers();current=nu;localStorage.setItem("bpCurrent",JSON.stringify(current));alert("Account created! Your email photo is now your profile photo.");enterApp();}
 function doLogin(){let u=document.getElementById('u').value.trim(),p=document.getElementById('p').value;let f=users.find(x=>(x.user==u||x.email==u)&&x.pass==p);if(!f){document.getElementById('err').innerText="Incorrect username or password. Try admin / admin123, or Register";return;}current=f;localStorage.setItem("bpCurrent",JSON.stringify(current));enterApp();}
 function enterApp(){document.getElementById('loginBox').style.display="none";document.getElementById('dashBox').style.display="block";loadProfile();render();}
 function logout(){localStorage.removeItem("bpCurrent");current=null;document.getElementById('dashBox').style.display="none";document.getElementById('loginBox').style.display="flex";}
 function showView(v){document.getElementById('dashView').style.display=v=='dash'?'block':'none';document.getElementById('newView').style.display=v=='new'?'block':'none';document.getElementById('docsView').style.display=v=='docs'?'block':'none';document.getElementById('profileView').style.display=v=='profile'?'block':'none';document.getElementById('mDash').classList.toggle("active",v=='dash');document.getElementById('mDocs').classList.toggle("active",v=='docs');document.getElementById('mProf').classList.toggle("active",v=='profile');if(v=='profile')loadProfile();render();}
 function setDocTab(t){docTab=t;document.getElementById('tabAll').classList.toggle("active",t=='all');document.getElementById('tabPending').classList.toggle("active",t=='pending');document.getElementById('tabApproved').classList.toggle("active",t=='approved');render();}
-function loadProfile(){if(!current)return;document.getElementById('greetName').innerText=current.name.split(" ")[0];document.getElementById('greetOffice').innerText=current.office||"Municipal Engineering Office";document.getElementById('pfName').value=current.name||"";document.getElementById('pfUser').value=current.user||"";document.getElementById('pfEmail').value=current.email||"";document.getElementById('pfPos').value=current.pos||"Staff";document.getElementById('pfOffice').value=current.office||"";document.getElementById('pfPhone').value=current.phone||"";document.getElementById('pfBrgy').value=current.brgy||"";document.getElementById('pfJoined').value=current.joined||"";document.getElementById('pfStatus').value=current.status||"Active";document.getElementById('pfBio').value=current.bio||"";document.getElementById('pfCreated').innerText=current.created||"-";let pic=current.pic||"logo.png";document.getElementById('profPic').src=pic;document.getElementById('topPic').src=pic;document.getElementById('myCount').innerText=permits.filter(x=>x.inspected&&x.inspected.includes(current.name)).length;}
-function saveProfile(){let i=users.findIndex(x=>x.user==current.user);if(i<0)return;let oldEmail=users[i].email;users[i].name=document.getElementById('pfName').value;users[i].email=document.getElementById('pfEmail').value;users[i].pos=document.getElementById('pfPos').value;users[i].office=document.getElementById('pfOffice').value;users[i].phone=document.getElementById('pfPhone').value;users[i].brgy=document.getElementById('pfBrgy').value;users[i].joined=document.getElementById('pfJoined').value;users[i].status=document.getElementById('pfStatus').value;users[i].bio=document.getElementById('pfBio').value;if(users[i].email!==oldEmail){users[i].pic="https://unavatar.io/gravatar/"+users[i].email;}current=users[i];saveUsers();localStorage.setItem("bpCurrent",JSON.stringify(current));document.getElementById('pfMsg').innerText="Profile saved!";loadProfile();render();}
+function loadProfile(){if(!current)return;fillBirthday('pfBMonth','pfBDay','pfBYear');document.getElementById('greetName').innerText=current.name.split(" ")[0];document.getElementById('greetOffice').innerText=current.office||"Municipal Engineering Office";document.getElementById('pfName').value=current.name||"";document.getElementById('pfUser').value=current.user||"";document.getElementById('pfEmail').value=current.email||"";document.getElementById('pfPos').value=current.pos||"Staff";document.getElementById('pfOffice').value=current.office||"";document.getElementById('pfPhone').value=current.phone||"";document.getElementById('pfBrgy').value=current.brgy||"";let b=current.joined||today;document.getElementById('pfBMonth').value=b.slice(5,7);document.getElementById('pfBDay').value=b.slice(8,10);document.getElementById('pfBYear').value=b.slice(0,4);document.getElementById('pfStatus').value=current.status||"Active";document.getElementById('pfBio').value=current.bio||"";document.getElementById('pfCreated').innerText=current.created||"-";let pic=current.pic||"logo.png";document.getElementById('profPic').src=pic;document.getElementById('topPic').src=pic;document.getElementById('myCount').innerText=permits.filter(x=>x.inspected&&x.inspected.includes(current.name)).length;}
+function saveProfile(){let i=users.findIndex(x=>x.user==current.user);if(i<0)return;let oldEmail=users[i].email;users[i].name=document.getElementById('pfName').value;users[i].email=document.getElementById('pfEmail').value;users[i].pos=document.getElementById('pfPos').value;users[i].office=document.getElementById('pfOffice').value;users[i].phone=document.getElementById('pfPhone').value;users[i].brgy=document.getElementById('pfBrgy').value;users[i].joined=document.getElementById('pfBYear').value+"-"+document.getElementById('pfBMonth').value+"-"+document.getElementById('pfBDay').value;users[i].status=document.getElementById('pfStatus').value;users[i].bio=document.getElementById('pfBio').value;if(users[i].email!==oldEmail){users[i].pic="https://unavatar.io/gravatar/"+users[i].email;}current=users[i];saveUsers();localStorage.setItem("bpCurrent",JSON.stringify(current));document.getElementById('pfMsg').innerText="Profile saved!";loadProfile();render();}
 function uploadPic(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(e){document.getElementById('profPic').src=e.target.result;let i=users.findIndex(x=>x.user==current.user);users[i].pic=e.target.result;current=users[i];saveUsers();localStorage.setItem("bpCurrent",JSON.stringify(current));loadProfile();alert("Photo uploaded!");};r.readAsDataURL(f);}
 function changePass(){let np=prompt("New password:");if(!np)return;let i=users.findIndex(x=>x.user==current.user);users[i].pass=np;current=users[i];saveUsers();localStorage.setItem("bpCurrent",JSON.stringify(current));alert("Password changed: "+np);}
 function clearForm(){document.getElementById('fName').value="";document.getElementById('fLoc').value="";document.getElementById('fCost').value=0;document.getElementById('fFee').value=0;}
@@ -194,6 +193,7 @@ document.getElementById('docsRows').innerHTML=docs.map(x=>"<tr><td>"+x.permitNo+
 function addNote(){let v=document.getElementById('noteIn').value.trim();if(!v)return;notes.push(v);localStorage.setItem("bpNotes",JSON.stringify(notes));document.getElementById('noteIn').value="";render();}
 function delNote(i){notes.splice(i,1);localStorage.setItem("bpNotes",JSON.stringify(notes));render();}
 function exportCSV(){let csv="Permit No,Date,Applicant,Barangay,Type,Status,Remarks,Fee,Inspected By\n"+permits.map(x=>[x.permitNo,x.date,x.applicant,x.barangay,x.type,x.status,x.remarks,x.fee,x.inspected].join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="permits.csv";a.click();}
+fillBirthday('rBMonth','rBDay','rBYear');
 if(current) enterApp();
 </script>
 </body></html>
