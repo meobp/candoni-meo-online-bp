@@ -60,7 +60,6 @@ th{background:#f1f5f9}
 <p style="font-size:11px;color:#666">Check your email / Spam folder. Code expires in 10 minutes.</p></div></div></div>
 <div id="app"><header>
 <div style="text-align:right">
-<button onclick="showPage('dashboard')" style="background:#e5e7eb;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold;margin-right:8px">← Dashboard</button>
 <button onclick="logout()" style="background:#ef4444;color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold">Logout</button><br>
 <div id="statusBadge" class="badge">● CONNECTING...</div><br>
 <div id="syncStatus" style="display:inline-block;background:#22c55e;color:white;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin-top:4px">● SYNCED</div>
@@ -68,7 +67,7 @@ th{background:#f1f5f9}
 <div class="header-flex"><img src="logo.png" class="logo"><div><p>Republic of the Philippines</p><h1>MUNICIPAL GOVERNMENT OF CANDONI</h1>
 <p>Municipal Building, Rizal St., Candoni, Negros Occidental 6110<br>Office of the Municipal Building Official - Engineering Office</p></div><img src="logo2.png" class="logo"></div>
 </header>
-<div class="wrap">
+<div class="wrap"> <button id="backBtn" onclick="showPage('dashboard')" style="background:#fff;border:1px solid #ccc;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:bold;margin-bottom:4px">← Back</button>
 <!-- PAGE 2 : DASHBOARD -->
 <div id="pageDashboard"><div class="box" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="width:64px;height:64px;border-radius:50%;background:#0b4a7a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold" id="profileInitial">A</div><div style="flex:1;min-width:220px"><h3 style="margin:0" id="profileName">Admin</h3><p style="margin:4px 0;color:#666;font-size:13px" id="profileMeta">admin • superadmin</p><p style="margin:0;color:#666;font-size:13px" id="profileEmail"></p></div><button class="btn-clear" onclick="showPage('profile')">View Profile →</button></div>
 <div class="cards" style="margin-top:15px"><div class="card"><b id="tTotal">0</b><br><span>Total Permits</span></div><div class="card"><b id="tApproved" style="color:green">0</b><br><span>Approved</span></div><div class="card"><b id="tPending" style="color:orange">0</b><br><span>Pending</span></div><div class="card"><b id="tFees">₱0</b><br><span>Total Fees Collected</span></div></div>
