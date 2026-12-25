@@ -3,39 +3,39 @@
 <title>Building Permit System</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f8fafc;color:#1e293b}
-a{color:inherit;text-decoration:none}input,select,textarea{padding:11px;border:1px solid #e2e8f0;border-radius:8px;width:100%;background:#fff}
+a{color:inherit;text-decoration:none;cursor:pointer}input,select,textarea{padding:11px;border:1px solid #e2e8f0;border-radius:8px;width:100%;background:#fff}
 .btn{border:1px solid #e2e8f0;background:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:bold}
-.btn.blue{background:#1e4a7a;color:#fff;border-color:#1e4a7a}.btn.tab.active{background:#1e4a7a;color:#fff;border-color:#1e4a7a}
+.btn.blue{background:#1e4a7a;color:#fff}.btn.green{background:#2e9e3a;color:#fff}
 .wrap{display:flex;min-height:100vh}.sidebar{width:260px;background:#fff;border-right:1px solid #e2e8f0;padding:16px;flex-shrink:0}
-.logo{display:flex;gap:10px;align-items:center;margin-bottom:20px}.logo img{width:42px;height:42px;object-fit:contain}.logo small{color:#64748b}
-.menu a{display:flex;gap:10px;padding:10px 12px;border-radius:8px;margin-bottom:4px;cursor:pointer}.menu a.active,.menu a:hover{background:#f1f5f9;font-weight:bold}
-.person{display:flex;gap:10px;align-items:center;padding:8px 0}.avatar{width:34px;height:34px;border-radius:50%;background:#cbd5e1;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;object-fit:cover;flex-shrink:0}
-.main{flex:1;padding:0 22px 22px;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #e2e8f0}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:16px}.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.big{font-size:32px;font-weight:bold;margin:6px 0}
-.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.note{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #f1f5f9}label{font-weight:bold;font-size:13px}
+.menu a{display:block;padding:10px 12px;border-radius:8px;margin-bottom:4px}.menu a.active,.menu a:hover{background:#f1f5f9;font-weight:bold}
+.main{flex:1;padding:0 22px 22px;min-width:0}.topbar{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #e2e8f0}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:16px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.big{font-size:32px;font-weight:bold;margin:6px 0}label{font-weight:bold;font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border-bottom:1px solid #f1f5f9;text-align:left}th{background:#eaf1f7}
-@media(max-width:800px){.sidebar{display:none}.row,.grid2,.grid4,.grid3{grid-template-columns:1fr 1fr}}
-</style></head>
-<body>
-<div id="loginBox" style="min-height:100vh;background:#eef2f7;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto">
-<div style="background:#fff;padding:22px;border-radius:14px;width:100%;max-width:380px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.1);margin:auto">
-<img src="logo.png" style="width:60px;height:60px;object-fit:contain">
-<h2 style="margin:8px 0 2px;font-size:20px">Building Permit System</h2>
+.badge{padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}.pending{background:#fef3c7}.approved{background:#dcfce7}.released{background:#dbeafe}
+@media(max-width:800px){.sidebar{display:none}.row,.grid2{grid-template-columns:1fr}}
+</style></head><body>
+
+<div id="loginBox" style="min-height:100vh;background:#eef2f7;display:flex;align-items:center;justify-content:center;padding:12px">
+<div style="background:#fff;padding:22px;border-radius:14px;width:100%;max-width:380px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.1)">
+<img src="logo.png" onerror="this.style.display='none'" style="width:60px;height:60px;object-fit:contain">
+<h2 style="margin:8px 0 2px">Building Permit System</h2>
 <p style="color:#64748b;margin:0 0 14px;font-size:13px">Municipal Government of Candoni<br>Engineering Office</p>
-<div id="loginForm">
-<div style="text-align:left"><b>Username / Email</b><br><input id="u" value="admin" style="margin:6px 0 10px"></div>
-<div style="text-align:left"><b>Password</b><br><input id="p" type="password" value="admin123" onkeydown="if(event.key==='Enter')doLogin()" style="margin:6px 0 12px"></div>
-<button onclick="doLogin()" style="width:100%;padding:13px;background:#1e4a7a;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer;font-size:16px">Login</button>
+
+<div id="loginForm" style="text-align:left">
+<b>Username / Email</b><input id="u" value="admin" style="margin:6px 0 10px">
+<b>Password</b><input id="p" type="password" value="admin123" onkeydown="if(event.key==='Enter')doLogin()" style="margin:6px 0 12px">
+<button onclick="doLogin()" style="width:100%;padding:13px;background:#1e4a7a;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer">Login</button>
 <button onclick="showReg()" style="width:100%;padding:12px;background:#2e9e3a;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:8px">Register New Account</button>
-<p style="font-size:12px;color:#64748b;margin:10px 0 0">Tip: After typing your password, press <b>Enter</b></p>
+<p style="font-size:12px;color:#64748b;text-align:center">Tip: After typing your password, press <b>Enter</b></p>
 </div>
+
 <div id="regForm" style="display:none;text-align:left">
-<b>Full Name *</b><input id="rName" placeholder="Ex. James Dela Cruz" style="margin:6px 0 10px">
-<b>Email *</b><input id="rEmail" placeholder="you@gmail.com" style="margin:6px 0 4px"><small style="color:#64748b">Your email photo will automatically become your profile photo</small><br><br>
-<b>Username *</b><input id="rUser" placeholder="Ex. james" style="margin:6px 0 10px">
+<b>Full Name *</b><input id="rName" style="margin:6px 0 10px">
+<b>Email *</b><input id="rEmail" style="margin:6px 0 10px">
+<b>Username *</b><input id="rUser" style="margin:6px 0 10px">
 <b>Position</b><select id="rPos" style="margin:6px 0 10px"><option>Staff</option><option>Engineer</option><option>Head</option><option>Clerk</option></select>
-<b>Birthday</b><div style="display:flex;gap:6px;margin:6px 0 10px"><select id="rBMonth"></select><select id="rBDay"></select><select id="rBYear"></select></div>
 <b>Password *</b><input id="rPass" type="password" onkeydown="if(event.key==='Enter')doRegister()" style="margin:6px 0 12px">
 <button onclick="doRegister()" style="width:100%;padding:12px;background:#2e9e3a;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer">Create Account</button>
 <button onclick="showLogin()" style="width:100%;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:8px">Back to Login</button>
@@ -45,54 +45,127 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 
 <div id="dashBox" style="display:none"><div class="wrap">
 <div class="sidebar">
-<div class="logo"><img src="logo.png"><div><b>Building Permit System</b><br><small>Municipal Government of Candoni</small></div></div>
-<div class="menu"><a class="active" id="mDash" onclick="showView('dash')">🏠 Dashboard</a><a onclick="showView('new')">📄 New Permit</a><a onclick="showView('docs')">🔍 Tracking</a><a id="mDocs" onclick="showView('docs')">📄 Documents</a><a id="mProf" onclick="showView('profile')">👤 My Profile</a></div>
-<div style="margin-top:22px"><small style="color:#94a3b8">Your team</small><div id="teamList"></div></div>
-<br><a href="#" onclick="logout()">← Logout</a>
+<b>Building Permit System</b><br><small style="color:#64748b">Municipal Government of Candoni</small><br><br>
+<div class="menu">
+<a class="active" onclick="showView('dash',this)">🏠 Dashboard</a>
+<a onclick="showView('new',this)">📄 New Permit</a>
+<a onclick="showView('docs',this)">🔍 Tracking / Documents</a>
+<a onclick="showView('profile',this)">👤 My Profile</a>
+</div><br>
+<small style="color:#94a3b8">Your team</small><div id="teamList"></div><br>
+<a onclick="logout()">← Logout</a>
 </div>
-<div class="main">
-<div class="topbar"><b>☰ &nbsp; Dashboard</b><div style="font-size:20px;display:flex;gap:16px;align-items:center">💬 👥 🔔 <img id="topPic" src="logo.png" style="width:32px;height:32px;border-radius:50%;object-fit:cover"></div></div>
 
-<!-- DASHBOARD - ENGINEERING OFFICE NA -->
+<div class="main">
+<div class="topbar"><b>☰ Dashboard</b><span>💬 👥 🔔 <b id="topName"></b></span></div>
+
 <div id="dashView">
-<h1 style="margin:22px 0 2px">Good afternoon, <span id="greetName">James</span> <span style="font-size:14px;font-weight:normal;color:#64748b" id="greetOffice">Municipal Engineering Office</span></h1>
+<h1>Good day, <span id="greetName">Admin</span> <small style="font-size:14px;color:#64748b">Municipal Engineering Office</small></h1>
 <input id="q" placeholder="🔍 Search permits: number, applicant, barangay, project type..." oninput="render()" style="margin:14px 0">
-<div class="card"><b>⏳ Pending for Inspection · <span id="waitCount">0</span></b><a href="#" onclick="showView('docs');setDocTab('pending')" style="float:right;color:#3b6d8f">View all in Documents ›</a><br><small style="color:#64748b" id="waitText"></small></div>
-<b>Engineering Office - This Week</b><br><br>
 <div class="row">
-<div class="card"><small>📄 Applications Received</small><div class="big" id="c1">0</div><small>Total applications in the system</small></div>
-<div class="card"><small>🔍 Pending for Inspection</small><div class="big" id="c2">0</div><small>Waiting for site inspection</small></div>
-<div class="card"><small>✅ Permits Released / Approved</small><div class="big" id="c3">0</div><small>Ready for release to applicant</small></div>
+<div class="card"><small>📄 Applications Received</small><div class="big" id="c1">0</div></div>
+<div class="card"><small>🔍 Pending for Inspection</small><div class="big" id="c2">0</div></div>
+<div class="card"><small>✅ Approved / Released</small><div class="big" id="c3">0</div></div>
 </div>
-<b>Quick actions</b><br><br>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
 <button class="btn blue" onclick="showView('new')">📄 New Permit Application</button>
-<button class="btn" onclick="showView('docs');setDocTab('pending')">🔍 Schedule Inspection</button>
-<button class="btn" onclick="showView('docs');setDocTab('approved')">✅ View Approved Permits</button>
-<button class="btn" onclick="showView('docs')">📄 Documents</button>
+<button class="btn" onclick="showView('docs')">📄 View Documents</button>
 </div>
-<div class="grid2">
-<div class="card"><b>🏗️ Engineering Office Announcements</b><br>
-<div class="note">📋<div><b>Site Inspection Schedule - Every Tuesday and Thursday, 9:00 AM</b><br><small>Municipal Engineering Office • Please confirm inspection requests 1 day before</small></div></div>
-<div class="note">📊<div><b>Monthly Building Permit Report - Due Every 5th of the Month</b><br><small>Municipal Engineering Office • For submission to DILG / Provincial Office</small></div></div>
-<div class="note">⚠️<div><b>Reminder: No Inspection, No Approval</b><br><small>All applications must undergo site inspection before approval and release</small></div></div>
-</div>
-<div class="card"><b>🔍 Today's Inspection Schedule</b><br><br>
-<div id="inspectList" style="color:#64748b"></div>
-<br><div style="display:flex;gap:8px"><input id="noteIn" placeholder="Add inspection note..."><button class="btn blue" style="width:auto" onclick="addNote()">Add</button></div>
-<div id="notes" style="margin-top:10px;color:#64748b"></div>
-</div></div>
-<div class="card"><b>📄 Recent Permit Applications</b><br><small style="color:#64748b">Latest 5 applications - New to Old</small><br><br>
-<div style="overflow:auto"><table><thead><tr><th>Permit No.</th><th>Applicant</th><th>Barangay</th><th>Project Type</th><th>Status</th><th>Fee</th></tr></thead><tbody id="recentRows"></tbody></table></div>
-</div>
+<div class="card"><b>🏗️ Announcements</b>
+<p>📋 Site Inspection: Every Tuesday and Thursday, 9:00 AM</p>
+<p>📊 Monthly Report: Due every 5th of the month</p>
+<p>⚠️ No Inspection, No Approval</p></div>
+<div class="card"><b>📄 Recent Permit Applications</b><br><br>
+<div style="overflow:auto"><table><thead><tr><th>Permit No.</th><th>Applicant</th><th>Barangay</th><th>Project</th><th>Status</th><th>Fee</th></tr></thead>
+<tbody id="recentRows"></tbody></table></div></div>
 </div>
 
 <div id="newView" style="display:none">
-<h1 style="margin:22px 0 14px">Building Permit <button class="btn" style="float:right" onclick="showView('dash')">← Back to Dashboard</button></h1>
-<div class="row" style="grid-template-columns:1fr 1fr 1fr 1fr">
-<div class="card"><div class="big" id="t1">0</div><small>Total Permits</small></div>
-<div class="card"><div class="big" style="color:green" id="t2">0</div><small>Approved</small></div>
-<div class="card"><div class="big" style="color:orange" id="t3">0</div><small>Pending</small></div>
-<div class="card"><div class="big" id="t4">₱0</div><small>Total Fees Collected</small></div>
+<h1>New Permit Application</h1>
+<div class="card"><div class="grid2">
+<div><label>Applicant Name *</label><input id="aName"></div>
+<div><label>Barangay *</label><input id="aBrgy" placeholder="Ex. Poblacion"></div>
+<div><label>Project Type</label><select id="aType"><option>Residential</option><option>Commercial</option><option>Industrial</option><option>Institutional</option><option>Renovation</option></select></div>
+<div><label>Estimated Fee (₱)</label><input id="aFee" type="number" value="0"></div>
+<div><label>Status</label><select id="aStatus"><option>Pending</option><option>Approved</option><option>Released</option></select></div>
+<div><label>Date</label><input id="aDate" type="date"></div>
+</div><br><button class="btn blue" onclick="addPermit()">Save Application</button></div>
 </div>
-<div
+
+<div id="docsView" style="display:none">
+<h1>Documents / Tracking</h1>
+<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+<button class="btn" onclick="setTab('all')">All</button>
+<button class="btn" onclick="setTab('Pending')">Pending</button>
+<button class="btn" onclick="setTab('Approved')">Approved</button>
+<button class="btn" onclick="setTab('Released')">Released</button>
+</div>
+<div class="card"><div style="overflow:auto"><table>
+<thead><tr><th>Permit No.</th><th>Applicant</th><th>Barangay</th><th>Project</th><th>Status</th><th>Fee</th><th>Action</th></tr></thead>
+<tbody id="docRows"></tbody></table></div></div>
+</div>
+
+<div id="profileView" style="display:none">
+<h1>My Profile</h1><div class="card" id="profileBox"></div>
+</div>
+
+</div></div></div>
+
+<script>
+let users=JSON.parse(localStorage.getItem('bp_users')||'[]');
+if(!users.find(x=>x.user=='admin')){users.push({name:'Admin',email:'admin@candoni.gov.ph',user:'admin',pass:'admin123',pos:'Head'});saveUsers()}
+let permits=JSON.parse(localStorage.getItem('bp_permits')||'[]');
+let current=null,tab='all';
+function saveUsers(){localStorage.setItem('bp_users',JSON.stringify(users))}
+function savePermits(){localStorage.setItem('bp_permits',JSON.stringify(permits))}
+function showReg(){loginForm.style.display='none';regForm.style.display='block';err.innerText=''}
+function showLogin(){regForm.style.display='none';loginForm.style.display='block';err.innerText=''}
+function doRegister(){
+ if(!rName.value||!rEmail.value||!rUser.value||!rPass.value)return err.innerText='Fill all required fields';
+ if(users.find(x=>x.user==rUser.value.trim()))return err.innerText='Username already taken';
+ users.push({name:rName.value,email:rEmail.value,user:rUser.value.trim(),pass:rPass.value,pos:rPos.value});saveUsers();
+ alert('Account created! Login now.');showLogin();u.value=rUser.value;p.value='';
+}
+function doLogin(){
+ let found=users.find(x=>(x.user==u.value.trim()||x.email==u.value.trim())&&x.pass==p.value);
+ if(!found)return err.innerText='Wrong username or password';
+ current=found;loginBox.style.display='none';dashBox.style.display='block';
+ greetName.innerText=current.name;topName.innerText=current.name;
+ profileBox.innerHTML=`<b>${current.name}</b><br>${current.email}<br>Username: ${current.user}<br>Position: ${current.pos}`;
+ render();
+}
+function logout(){location.reload()}
+function showView(v,el){
+ ['dash','new','docs','profile'].forEach(x=>document.getElementById(x+'View').style.display=x==v?'block':'none');
+ if(el){document.querySelectorAll('.menu a').forEach(a=>a.classList.remove('active'));el.classList.add('active')}
+ render();
+}
+function setTab(t){tab=t;render()}
+function addPermit(){
+ if(!aName.value||!aBrgy.value)return alert('Applicant and Barangay required');
+ permits.unshift({no:'BP-'+new Date().getFullYear()+'-'+String(permits.length+1).padStart(4,'0'),name:aName.value,brgy:aBrgy.value,type:aType.value,fee:+aFee.value||0,status:aStatus.value,date:aDate.value});
+ savePermits();aName.value='';aBrgy.value='';alert('Saved!');showView('docs');
+}
+function changeStatus(i,s){permits[i].status=s;savePermits();render()}
+function delPermit(i){if(confirm('Delete this?')){permits.splice(i,1);savePermits();render()}}
+function row(p,i,action){
+ return `<tr><td>${p.no}</td><td>${p.name}</td><td>${p.brgy}</td><td>${p.type}</td>
+ <td><span class="badge ${p.status.toLowerCase()}">${p.status}</span></td><td>₱${p.fee.toLocaleString()}</td>
+ ${action?`<td><select onchange="changeStatus(${i},this.value)" style="width:auto;padding:6px">
+ <option ${p.status=='Pending'?'selected':''}>Pending</option><option ${p.status=='Approved'?'selected':''}>Approved</option><option ${p.status=='Released'?'selected':''}>Released</option></select>
+ <button class="btn" onclick="delPermit(${i})">Delete</button></td>`:''}</tr>`;
+}
+function render(){
+ let keyword=(document.getElementById('q')?.value||'').toLowerCase();
+ let filtered=permits.filter(p=>JSON.stringify(p).toLowerCase().includes(keyword));
+ c1.innerText=permits.length;
+ c2.innerText=permits.filter(p=>p.status=='Pending').length;
+ c3.innerText=permits.filter(p=>p.status!='Pending').length;
+ recentRows.innerHTML=filtered.slice(0,5).map(p=>row(p,permits.indexOf(p),false)).join('')||'<tr><td colspan="6">No applications yet</td></tr>';
+ let docs=tab=='all'?filtered:filtered.filter(p=>p.status==tab);
+ docRows.innerHTML=docs.map(p=>row(p,permits.indexOf(p),true)).join('')||'<tr><td colspan="7">No records</td></tr>';
+ teamList.innerHTML=users.map(x=>`<div style="padding:6px 0">👤 <b>${x.name}</b><br><small style="color:#64748b">${x.pos}</small></div>`).join('');
+}
+aDate.value=new Date().toISOString().slice(0,10);
+</script>
+</body></html>
