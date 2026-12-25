@@ -3,32 +3,45 @@
 <title>Building Permit System</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f8fafc;color:#1e293b}
-a{color:inherit;text-decoration:none}input,select{padding:11px;border:1px solid #e2e8f0;border-radius:8px;width:100%;background:#fff}
+a{color:inherit;text-decoration:none}input,select,textarea{padding:11px;border:1px solid #e2e8f0;border-radius:8px;width:100%;background:#fff}
 .btn{border:1px solid #e2e8f0;background:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:bold}
 .btn.blue{background:#1e4a7a;color:#fff;border-color:#1e4a7a}
 .wrap{display:flex;min-height:100vh}.sidebar{width:260px;background:#fff;border-right:1px solid #e2e8f0;padding:16px;flex-shrink:0}
 .logo{display:flex;gap:10px;align-items:center;margin-bottom:20px}.logo img{width:42px;height:42px;object-fit:contain}.logo small{color:#64748b}
 .menu a{display:flex;gap:10px;padding:10px 12px;border-radius:8px;margin-bottom:4px;cursor:pointer}.menu a.active,.menu a:hover{background:#f1f5f9;font-weight:bold}
-.person{display:flex;gap:10px;align-items:center;padding:8px 0}.avatar{width:34px;height:34px;border-radius:50%;background:#cbd5e1;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold}
+.person{display:flex;gap:10px;align-items:center;padding:8px 0}.avatar{width:34px;height:34px;border-radius:50%;background:#cbd5e1;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;object-fit:cover;flex-shrink:0}
 .main{flex:1;padding:0 22px 22px;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #e2e8f0}
 .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:16px}.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.big{font-size:32px;font-weight:bold;margin:6px 0}
-.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 .note{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #f1f5f9}label{font-weight:bold;font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border-bottom:1px solid #f1f5f9;text-align:left}th{background:#eaf1f7}
-@media(max-width:800px){.sidebar{display:none}.row,.grid2,.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.sidebar{display:none}.row,.grid2,.grid4,.grid3{grid-template-columns:1fr 1fr}}
 </style></head>
 <body>
 
-<!-- LOGIN -->
+<!-- LOGIN / REGISTER -->
 <div id="loginBox" style="min-height:100vh;background:#eef2f7;display:flex;align-items:center;justify-content:center;padding:20px">
-<div style="background:#fff;padding:30px;border-radius:14px;width:100%;max-width:380px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.1)">
+<div style="background:#fff;padding:30px;border-radius:14px;width:100%;max-width:400px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.1)">
 <img src="logo.png" style="width:80px;height:80px;object-fit:contain">
 <h2 style="margin:10px 0 2px">Building Permit System</h2>
 <p style="color:#64748b;margin:0 0 18px">Municipal Government of Candoni<br>Engineering Office</p>
-<div style="text-align:left"><b>Username</b><br><input id="u" value="admin" style="margin:6px 0 12px"></div>
+
+<div id="loginForm">
+<div style="text-align:left"><b>Username / Email</b><br><input id="u" value="admin" style="margin:6px 0 12px"></div>
 <div style="text-align:left"><b>Password</b><br><input id="p" type="password" value="admin123" style="margin:6px 0 14px"></div>
 <button onclick="doLogin()" style="width:100%;padding:12px;background:#1e4a7a;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer">Login</button>
-<button onclick="alert('Magpa-register ka muna kay admin')" style="width:100%;padding:12px;background:#2e9e3a;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:10px">Register New Account</button>
+<button onclick="showReg()" style="width:100%;padding:12px;background:#2e9e3a;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:10px">Register New Account</button>
+</div>
+
+<div id="regForm" style="display:none;text-align:left">
+<b>Full Name *</b><input id="rName" placeholder="Ex. James Dela Cruz" style="margin:6px 0 10px">
+<b>Email *</b><input id="rEmail" placeholder="you@gmail.com" style="margin:6px 0 10px">
+<b>Username *</b><input id="rUser" placeholder="Ex. james" style="margin:6px 0 10px">
+<b>Position</b><select id="rPos" style="margin:6px 0 10px"><option>Staff</option><option>Engineer</option><option>Head</option><option>Clerk</option></select>
+<b>Password *</b><input id="rPass" type="password" style="margin:6px 0 14px">
+<button onclick="doRegister()" style="width:100%;padding:12px;background:#2e9e3a;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer">Create Account</button>
+<button onclick="showLogin()" style="width:100%;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:10px">Back to Login</button>
+</div>
 <p id="err" style="color:red"></p>
 </div></div>
 
@@ -36,23 +49,19 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <div id="dashBox" style="display:none"><div class="wrap">
 <div class="sidebar">
 <div class="logo"><img src="logo.png"><div><b>Building Permit System</b><br><small>Municipal Government of Candoni</small></div></div>
-<div class="menu"><a class="active" id="mDash" onclick="showDash()">🏠 Dashboard</a><a onclick="showNew()">📄 New Permit</a><a onclick="showNew()">🔍 Tracking</a><a onclick="showNew()">📄 Documents</a><a href="#">✈️ Office</a><a href="#">✅ Work</a><a href="#">👤 My Profile</a></div>
-<div style="margin-top:22px"><small style="color:#94a3b8">Your team</small>
-<div class="person"><div class="avatar">JP</div><div>Jamie T. Pajarillo<br><small>Head</small></div></div>
-<div class="person"><div class="avatar">JB</div><div>Jobylecca T. Banga</div></div>
-<div class="person"><div class="avatar">MB</div><div>Marcelina Bacong</div></div>
-<div class="person"><div class="avatar">RM</div><div>Ryan T. Malunes</div></div></div>
+<div class="menu"><a class="active" id="mDash" onclick="showView('dash')">🏠 Dashboard</a><a onclick="showView('new')">📄 New Permit</a><a onclick="showView('new')">🔍 Tracking</a><a onclick="showView('new')">📄 Documents</a><a href="#">✈️ Office</a><a href="#">✅ Work</a><a id="mProf" onclick="showView('profile')">👤 My Profile</a></div>
+<div style="margin-top:22px"><small style="color:#94a3b8">Your team • Registered users only</small><div id="teamList"></div></div>
 <br><a href="#" onclick="logout()">← Logout</a>
 </div>
 
 <div class="main">
-<div class="topbar"><b>☰ &nbsp; Dashboard</b><div style="font-size:20px;display:flex;gap:16px;align-items:center">💬 👥 🔔 <img src="logo.png" style="width:32px;height:32px;border-radius:50%"></div></div>
+<div class="topbar"><b>☰ &nbsp; Dashboard</b><div style="font-size:20px;display:flex;gap:16px;align-items:center">💬 👥 🔔 <img id="topPic" src="logo.png" style="width:32px;height:32px;border-radius:50%;object-fit:cover"></div></div>
 
-<!-- DASHBOARD VIEW -->
+<!-- DASH VIEW -->
 <div id="dashView">
-<h1 style="margin:22px 0 2px">Good afternoon, James <span style="font-size:14px;font-weight:normal;color:#64748b">Municipal Engineering Office</span></h1>
+<h1 style="margin:22px 0 2px">Good afternoon, <span id="greetName">James</span> <span style="font-size:14px;font-weight:normal;color:#64748b" id="greetOffice">Municipal Engineering Office</span></h1>
 <input id="q" placeholder="🔍 Search permits: number, applicant, barangay..." oninput="render()" style="margin:14px 0">
-<div class="card"><b>Waiting for you · <span id="waitCount">0</span></b><a href="#" onclick="showNew()" style="float:right;color:#3b6d8f">View all in Tracking ›</a><br><small style="color:#64748b" id="waitText"></small></div>
+<div class="card"><b>Waiting for you · <span id="waitCount">0</span></b><a href="#" onclick="showView('new')" style="float:right;color:#3b6d8f">View all in Tracking ›</a><br><small style="color:#64748b" id="waitText"></small></div>
 <b>This week</b><br><br>
 <div class="row">
 <div class="card"><small>Permits processed · last 7 days</small><div class="big" id="c1">0</div><small>in the last 7 days</small></div>
@@ -61,9 +70,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 </div>
 <b>Quick actions</b><br><br>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
-<button class="btn blue" onclick="showNew()">📄 New Permit</button>
+<button class="btn blue" onclick="showView('new')">📄 New Permit</button>
 <button class="btn" onclick="alert('Pili ka muna ng permit sa Records')">✍️ Sign</button>
-<button class="btn" onclick="showNew()">🔍 Track</button>
+<button class="btn" onclick="showView('new')">🔍 Track</button>
 </div>
 <div class="grid2">
 <div class="card"><b>General Circulation</b><br>
@@ -76,9 +85,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 </div></div>
 </div>
 
-<!-- NEW PERMIT VIEW - YUNG PIC MO -->
+<!-- NEW PERMIT VIEW -->
 <div id="newView" style="display:none">
-<h1 style="margin:22px 0 14px">Building Permit <button class="btn" style="float:right" onclick="showDash()">← Back to Dashboard</button></h1>
+<h1 style="margin:22px 0 14px">Building Permit <button class="btn" style="float:right" onclick="showView('dash')">← Back to Dashboard</button></h1>
 <div class="row" style="grid-template-columns:1fr 1fr 1fr 1fr">
 <div class="card"><div class="big" id="t1">0</div><small>Total Permits</small></div>
 <div class="card"><div class="big" style="color:green" id="t2">0</div><small>Approved</small></div>
@@ -98,7 +107,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <div><label>Remarks</label><select id="fRemarks"><option>For Inspection</option><option>For Signing</option><option>Released</option><option>For Compliance</option></select></div>
 <div><label>Date Inspected</label><input id="fInspDate" type="date"></div>
 <div><label>Fee Paid</label><input id="fFee" type="number" value="0"></div>
-<div><label>Inspected By</label><select id="fInsp"><option>Engr. Jamie T. Pajarillo</option><option>Jobylecca T. Banga</option><option>Marcelina Bacong</option><option>Ryan T. Malunes</option></select></div>
+<div><label>Inspected By</label><select id="fInsp"><option>Engr. Jamie T. Pajarillo</option><option>Staff</option></select></div>
 </div>
 <br><div style="display:flex;gap:10px"><button class="btn blue" onclick="savePermit()">+ Save Permit</button><button class="btn" onclick="clearForm()">Clear</button></div>
 </div>
@@ -109,22 +118,66 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 </div>
 </div>
 
+<!-- PROFILE VIEW -->
+<div id="profileView" style="display:none">
+<h1 style="margin:22px 0 14px">My Profile <button class="btn" style="float:right" onclick="showView('dash')">← Back to Dashboard</button></h1>
+<div class="card"><div style="display:flex;gap:20px;flex-wrap:wrap">
+<div style="text-align:center"><img id="profPic" src="logo.png" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #e2e8f0"><br><br>
+<button class="btn blue" onclick="syncEmailPic()">🔄 Sync from Email Pic</button><br><br>
+<label class="btn" style="display:block;text-align:center">📁 Upload from Computer<input type="file" id="picUp" accept="image/*" style="display:none" onchange="uploadPic(event)"></label>
+<br><small style="color:#64748b">【entity_hint-{"display_string":"Gravatar"}】 pic ng email mo, o upload ka ng sarili mong pic</small></div>
+<div style="flex:1;min-width:280px"><div class="grid3">
+<div><label>Full Name</label><input id="pfName"></div>
+<div><label>Username</label><input id="pfUser" readonly style="background:#f1f5f9"></div>
+<div><label>Email</label><input id="pfEmail"></div>
+<div><label>Position / Role</label><select id="pfPos"><option>Staff</option><option>Engineer</option><option>Head</option><option>Clerk</option><option>Admin</option></select></div>
+<div><label>Office / Department</label><input id="pfOffice" value="Municipal Engineering Office"></div>
+<div><label>Phone Number</label><input id="pfPhone" placeholder="0917-XXX-XXXX"></div>
+<div><label>Barangay</label><input id="pfBrgy" placeholder="Poblacion"></div>
+<div><label>Date Joined</label><input id="pfJoined" type="date"></div>
+<div><label>Status</label><select id="pfStatus"><option>Active</option><option>Inactive</option></select></div>
+</div>
+<br><label>Bio / About Me</label><textarea id="pfBio" rows="3" placeholder="Sabihin mo konti tungkol sa'yo..."></textarea>
+<br><br><button class="btn blue" onclick="saveProfile()">💾 Save Profile</button> <button class="btn" onclick="changePass()">🔑 Change Password</button>
+<p id="pfMsg" style="color:green"></p></div>
+</div></div>
+<div class="card"><b>My Activity</b><br><small style="color:#64748b">Permits na ikaw yung naka-sign / naka-inspect: <span id="myCount">0</span> • Account created: <span id="pfCreated">-</span></small></div>
+</div>
+
 </div></div></div>
 
 <script>
+let users=JSON.parse(localStorage.getItem("bpUsers")||"[]");
+if(!users.length){users=[{name:"James",user:"admin",email:"admin@candoni.gov.ph",pass:"admin123",pos:"Admin",office:"Municipal Engineering Office",phone:"",brgy:"Poblacion",joined:"2026-01-01",status:"Active",bio:"",pic:"",created:"2026-01-01"}];localStorage.setItem("bpUsers",JSON.stringify(users));}
+let current=JSON.parse(localStorage.getItem("bpCurrent")||"null");
 let permits=JSON.parse(localStorage.getItem("candoniPermits")||"[]");
 if(!permits.length) permits=[{permitNo:"BP-2026-01-001",date:"2026-12-25",applicant:"Jhae Ar",barangay:"Haba",type:"Commercial",status:"Approved",remarks:"For Inspection",fee:0,inspected:"Engr. Jamie T. Pajarillo"}];
 let notes=JSON.parse(localStorage.getItem("bpNotes")||"[]");
-function doLogin(){if(document.getElementById('u').value=="admin"&&document.getElementById('p').value=="admin123"){document.getElementById('loginBox').style.display="none";document.getElementById('dashBox').style.display="block";render();}else{document.getElementById('err').innerText="Mali. Try admin / admin123";}}
-function logout(){document.getElementById('dashBox').style.display="none";document.getElementById('loginBox').style.display="flex";}
-function showNew(){document.getElementById('dashView').style.display="none";document.getElementById('newView').style.display="block";document.getElementById('mDash').classList.remove("active");render();}
-function showDash(){document.getElementById('newView').style.display="none";document.getElementById('dashView').style.display="block";document.getElementById('mDash').classList.add("active");render();}
+function saveUsers(){localStorage.setItem("bpUsers",JSON.stringify(users));}
+function showReg(){document.getElementById('loginForm').style.display="none";document.getElementById('regForm').style.display="block";}
+function showLogin(){document.getElementById('regForm').style.display="none";document.getElementById('loginForm').style.display="block";}
+function doRegister(){let n=document.getElementById('rName').value.trim(),e=document.getElementById('rEmail').value.trim(),u=document.getElementById('rUser').value.trim(),p=document.getElementById('rPass').value;if(!n||!e||!u||!p){document.getElementById('err').innerText="Kumpletuhin mo muna lahat";return;}if(users.find(x=>x.user==u)){document.getElementById('err').innerText="May ganyang username na";return;}let nu={name:n,user:u,email:e,pass:p,pos:document.getElementById('rPos').value,office:"Municipal Engineering Office",phone:"",brgy:"",joined:new Date().toISOString().slice(0,10),status:"Active",bio:"",pic:"https://unavatar.io/gravatar/"+e,created:new Date().toLocaleDateString()};users.push(nu);saveUsers();current=nu;localStorage.setItem("bpCurrent",JSON.stringify(current));alert("Na-register ka na! Naka-sync na rin yung pic mula sa email mo kung meron kang Gravatar.");enterApp();}
+function doLogin(){let u=document.getElementById('u').value.trim(),p=document.getElementById('p').value;let f=users.find(x=>(x.user==u||x.email==u)&&x.pass==p);if(!f){document.getElementById('err').innerText="Mali. Try admin / admin123, o mag-Register ka";return;}current=f;localStorage.setItem("bpCurrent",JSON.stringify(current));enterApp();}
+function enterApp(){document.getElementById('loginBox').style.display="none";document.getElementById('dashBox').style.display="block";loadProfile();render();}
+function logout(){localStorage.removeItem("bpCurrent");current=null;document.getElementById('dashBox').style.display="none";document.getElementById('loginBox').style.display="flex";}
+function showView(v){document.getElementById('dashView').style.display=v=='dash'?'block':'none';document.getElementById('newView').style.display=v=='new'?'block':'none';document.getElementById('profileView').style.display=v=='profile'?'block':'none';document.getElementById('mDash').classList.toggle("active",v=='dash');document.getElementById('mProf').classList.toggle("active",v=='profile');if(v=='profile')loadProfile();render();}
+function loadProfile(){if(!current)return;document.getElementById('greetName').innerText=current.name.split(" ")[0];document.getElementById('greetOffice').innerText=current.office||"Municipal Engineering Office";document.getElementById('pfName').value=current.name||"";document.getElementById('pfUser').value=current.user||"";document.getElementById('pfEmail').value=current.email||"";document.getElementById('pfPos').value=current.pos||"Staff";document.getElementById('pfOffice').value=current.office||"";document.getElementById('pfPhone').value=current.phone||"";document.getElementById('pfBrgy').value=current.brgy||"";document.getElementById('pfJoined').value=current.joined||"";document.getElementById('pfStatus').value=current.status||"Active";document.getElementById('pfBio').value=current.bio||"";document.getElementById('pfCreated').innerText=current.created||"-";let pic=current.pic||"logo.png";document.getElementById('profPic').src=pic;document.getElementById('topPic').src=pic;document.getElementById('myCount').innerText=permits.filter(x=>x.inspected&&x.inspected.includes(current.name)).length;}
+function saveProfile(){let i=users.findIndex(x=>x.user==current.user);if(i<0)return;users[i].name=document.getElementById('pfName').value;users[i].email=document.getElementById('pfEmail').value;users[i].pos=document.getElementById('pfPos').value;users[i].office=document.getElementById('pfOffice').value;users[i].phone=document.getElementById('pfPhone').value;users[i].brgy=document.getElementById('pfBrgy').value;users[i].joined=document.getElementById('pfJoined').value;users[i].status=document.getElementById('pfStatus').value;users[i].bio=document.getElementById('pfBio').value;current=users[i];saveUsers();localStorage.setItem("bpCurrent",JSON.stringify(current));document.getElementById('pfMsg').innerText="Na-save na yung profile mo!";loadProfile();render();}
+function syncEmailPic(){let e=document.getElementById('pfEmail').value.trim();if(!e){alert("Lagyan mo muna ng email");return;}let url="https://unavatar.io/gravatar/"+e;document.getElementById('profPic').src=url;let i=users.findIndex(x=>x.user==current.user);users[i].pic=url;current=users[i];saveUsers();localStorage.setItem("bpCurrent",JSON.stringify(current));loadProfile();alert("Na-sync na mula sa email pic mo! Kung blanko, wala pang Gravatar pic yung email mo, mag-upload ka na lang.");}
+function uploadPic(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(e){document.getElementById('profPic').src=e.target.result;let i=users.findIndex(x=>x.user==current.user);users[i].pic=e.target.result;current=users[i];saveUsers();localStorage.setItem("bpCurrent",JSON.stringify(current));loadProfile();alert("Na-upload na yung pic mo!");};r.readAsDataURL(f);}
+function changePass(){let np=prompt("Bagong password:");if(!np)return;let i=users.findIndex(x=>x.user==current.user);users[i].pass=np;current=users[i];saveUsers();localStorage.setItem("bpCurrent",JSON.stringify(current));alert("Na-palitan na yung password mo: "+np);}
 function clearForm(){document.getElementById('fName').value="";document.getElementById('fLoc').value="";document.getElementById('fCost').value=0;document.getElementById('fFee').value=0;}
 function savePermit(){let n=document.getElementById('fName').value.trim();if(!n){alert("Lagyan mo muna ng Applicant Name");return;}let no="BP-"+document.getElementById('py').value+"-"+document.getElementById('pm').value+"-"+document.getElementById('pnum').value;permits.push({permitNo:no,date:document.getElementById('fDate').value,applicant:n,barangay:document.getElementById('fBrgy').value,type:document.getElementById('fType').value,status:document.getElementById('fStatus').value,remarks:document.getElementById('fRemarks').value,fee:Number(document.getElementById('fFee').value||0),inspected:document.getElementById('fInsp').value});localStorage.setItem("candoniPermits",JSON.stringify(permits));document.getElementById('pnum').value=String(Number(document.getElementById('pnum').value)+1).padStart(3,"0");clearForm();render();alert("Na-save na: "+no);}
 function delP(i){if(confirm("Burahin mo ba?")){permits.splice(i,1);localStorage.setItem("candoniPermits",JSON.stringify(permits));render();}}
-function render(){let q=((document.getElementById('q')?.value||"")+(document.getElementById('q2')?.value||"")).toLowerCase();let st=document.getElementById('fStat').value,bg=document.getElementById('fBrgy2').value;let f=permits.filter(x=>(x.permitNo+x.applicant+x.barangay+x.type).toLowerCase().includes(q)&&(!st||x.status==st)&&(!bg||x.barangay==bg));document.getElementById('rows').innerHTML=f.map((x,i)=>"<tr><td><button class='btn' onclick=\"alert('"+x.permitNo+" - "+x.applicant+"\\n"+x.barangay+" - "+x.type+"')\">👁 View</button></td><td>"+x.permitNo+"</td><td>"+x.date+"</td><td>"+x.applicant+"</td><td>"+x.barangay+"</td><td>"+x.type+"</td><td>"+x.status+"</td><td>"+x.remarks+"</td><td>₱"+x.fee+"</td><td>"+x.inspected+"</td><td><button onclick='delP("+permits.indexOf(x)+")' style='background:#fee2e2;border:0;padding:8px 10px;border-radius:8px;cursor:pointer'>❌</button></td></tr>").join("")||"<tr><td colspan=11>No records</td></tr>";let w=permits.filter(x=>x.status=="Pending").length;document.getElementById('waitCount').innerText=w;document.getElementById('waitText').innerText=w?w+" permit(s) waiting for you.":"Nothing is waiting for you right now.";document.getElementById('c1').innerText=permits.length;document.getElementById('c2').innerText=permits.filter(x=>x.status=="Approved").length;document.getElementById('c3').innerText=w;document.getElementById('t1').innerText=permits.length;document.getElementById('t2').innerText=permits.filter(x=>x.status=="Approved").length;document.getElementById('t3').innerText=w;document.getElementById('t4').innerText="₱"+permits.reduce((a,x)=>a+Number(x.fee||0),0);document.getElementById('notes').innerHTML=notes.length?notes.map((n,i)=>"<div>☐ "+n+" <a href='#' onclick='delNote("+i+")'>x</a></div>").join(""):"No notes. Add one above; tick it when done.";}
+function render(){let q=((document.getElementById('q')?.value||"")+(document.getElementById('q2')?.value||"")).toLowerCase();let st=document.getElementById('fStat').value,bg=document.getElementById('fBrgy2').value;let f=permits.filter(x=>(x.permitNo+x.applicant+x.barangay+x.type).toLowerCase().includes(q)&&(!st||x.status==st)&&(!bg||x.barangay==bg));document.getElementById('rows').innerHTML=f.map(x=>"<tr><td><button class='btn' onclick=\"alert('"+x.permitNo+" - "+x.applicant+"')\">👁 View</button></td><td>"+x.permitNo+"</td><td>"+x.date+"</td><td>"+x.applicant+"</td><td>"+x.barangay+"</td><td>"+x.type+"</td><td>"+x.status+"</td><td>"+x.remarks+"</td><td>₱"+x.fee+"</td><td>"+x.inspected+"</td><td><button onclick='delP("+permits.indexOf(x)+")' style='background:#fee2e2;border:0;padding:8px 10px;border-radius:8px;cursor:pointer'>❌</button></td></tr>").join("")||"<tr><td colspan=11>No records</td></tr>";let w=permits.filter(x=>x.status=="Pending").length;document.getElementById('waitCount').innerText=w;document.getElementById('waitText').innerText=w?w+" permit(s) waiting for you.":"Nothing is waiting for you right now.";document.getElementById('c1').innerText=permits.length;document.getElementById('c2').innerText=permits.filter(x=>x.status=="Approved").length;document.getElementById('c3').innerText=w;document.getElementById('t1').innerText=permits.length;document.getElementById('t2').innerText=permits.filter(x=>x.status=="Approved").length;document.getElementById('t3').innerText=w;document.getElementById('t4').innerText="₱"+permits.reduce((a,x)=>a+Number(x.fee||0),0);document.getElementById('notes').innerHTML=notes.length?notes.map((n,i)=>"<div>☐ "+n+" <a href='#' onclick='delNote("+i+")'>x</a></div>").join(""):"No notes. Add one above; tick it when done.";
+// YOUR TEAM - registered users lang
+document.getElementById('teamList').innerHTML=users.map(x=>"<div class='person'>"+(x.pic?"<img class='avatar' src='"+x.pic+"'>":"<div class='avatar'>"+x.name.charAt(0)+"</div>")+"<div>"+x.name+"<br><small>"+x.pos+" • "+(x.user==current?.user?"You":"")+"</small></div></div>").join("");
+// Inspected By dropdown = registered users din
+let insp=document.getElementById('fInsp');if(insp) insp.innerHTML=users.map(x=>"<option>"+x.name+" - "+x.pos+"</option>").join("");
+}
 function addNote(){let v=document.getElementById('noteIn').value.trim();if(!v)return;notes.push(v);localStorage.setItem("bpNotes",JSON.stringify(notes));document.getElementById('noteIn').value="";render();}
 function delNote(i){notes.splice(i,1);localStorage.setItem("bpNotes",JSON.stringify(notes));render();}
 function exportCSV(){let csv="Permit No,Date,Applicant,Barangay,Type,Status,Remarks,Fee,Inspected By\n"+permits.map(x=>[x.permitNo,x.date,x.applicant,x.barangay,x.type,x.status,x.remarks,x.fee,x.inspected].join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="permits.csv";a.click();}
+if(current) enterApp();
 </script>
 </body></html>
