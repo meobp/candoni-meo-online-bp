@@ -71,55 +71,7 @@ button[onclick="logout()"]{position:absolute;top:16px;right:16px}
   #mainHeader .header-flex{width:100%!important}
   #mainHeader .header-flex .logo{width:56px!important;height:56px!important;flex-shrink:0!important}
 }
-/* FIX - Logo natatakpan sa mobile */
-@media(max-width:768px){
-  header, .header, .topbar, .banner, .head, .header-top{
-    display:flex!important;
-    flex-direction:column!important;
-    align-items:center!important;
-    justify-content:center!important;
-    text-align:center!important;
-    padding:12px 10px 10px 10px!important;
-    position:relative!important;
-    gap:6px!important;
-    height:auto!important;
-  }
-  header img, .header img, .topbar img, .banner img{
-    width:62px!important;
-    height:62px!important;
-    position:static!important;
-    margin:0!important;
-    display:block!important;
-  }
-  /* Tanggalin yung absolute na nagpapatong sa logo */
-  header button, .header button, .topbar button, .banner button,
-  header a, .header a, .topbar a,
-  header .logout, header .online, header .btn{
-    position:static!important;
-    top:auto!important;
-    right:auto!important;
-    left:auto!important;
-    transform:none!important;
-    margin:3px 4px!important;
-  }
-  /* Yung Logout at ONLINE, gawing magkatabi sa baba */
-  header div, .header div{
-    position:static!important;
-    display:flex!important;
-    flex-wrap:wrap!important;
-    justify-content:center!important;
-    gap:6px!important;
-  }
-  header h1, header h2, .header h1, .header h2{
-    font-size:18px!important;
-    line-height:1.2!important;
-    margin:4px 0!important;
-  }
-  header p, .header p{
-    font-size:12px!important;
-    line-height:1.3!important;
-  }
-}</style>
+</style>
 </head>
 <body>
 <div id="loading">Loading Candoni Building Permit...</div>
