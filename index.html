@@ -33,7 +33,7 @@ th{background:#f1f5f9}
 .search{width:100%;padding:10px;border:1px solid #ccc;border-radius:6px}
 .filter-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
 .filter-row select{flex:1;min-width:140px}
-#loginScreen{max-width:380px;margin:70px auto;background:#fff;padding:28px;border-radius:12px;box-shadow:0 4px 20px #0002;text-align:center}
+#loginScreen{max-width:1000px!important;margin:0 auto!important;min-height:100vh!important;display:flex!important;align-items:center!important;gap:40px!important;background:#f8fafc!important;padding:40px!important;box-sizing:border-box!important;text-align:left!important} .login-left{flex:1.2!important} .login-left h1{font-size:48px!important;line-height:1.1!important;margin:0!important} .login-left p{font-size:18px!important;color:#555!important;margin-top:14px!important} .login-right{flex:1!important;background:#fff!important;padding:28px!important;border-radius:12px!important;box-shadow:0 4px 20px #0002!important;text-align:center!important} @media(max-width:700px){#loginScreen{flex-direction:column!important;padding:24px!important}.login-left h1{font-size:32px!important}.login-left{text-align:center!important}}
 #loginScreen input{margin-bottom:12px}
 #app{display:none}
 .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -45,7 +45,7 @@ th{background:#f1f5f9}
 #statusBadge{display:inline-block!important;background:#22c55e!important;color:#fff!important;padding:8px 14px!important;border-radius:6px!important;font-size:12px!important;font-weight:bold!important;margin-top:8px!important} header{position:relative!important;padding:22px 12px!important;text-align:center!important} button[onclick="logout()"]{position:absolute!important;top:16px!important;right:16px!important;margin:0!important} #statusBadge{position:absolute!important;top:60px!important;right:16px!important;margin-top:0!important}!important;align-items:center!important;justify-content:center!important;min-height:170px!important} </style>
 </head>
 <body>
-<div id="loginScreen">
+<div id="loginScreen"><div class="login-left"><div><h1>Building Permit<br>System<br><span style="color:#2563eb">Candoni.</span></h1><p>Fast. Transparent. Online.<br>Apply and track your building permit<br>anytime, anywhere.</p></div></div><div class="login-right">
 <img src="logo.png" style="width:80px;height:80px;object-fit:contain">
 <h3>Building Permit System</h3>
 <p style="color:#666;font-size:13px">Municipal Government of Candoni<br>Engineering Office</p>
@@ -59,7 +59,7 @@ th{background:#f1f5f9}
 <button class="btn-save" style="width:100%;background:#ff8c00" onclick="sendCode()">Send Confirmation Code to Email</button>
 <div id="codeBox" style="display:none;margin-top:10px"><input id="regCode" placeholder="Enter 6-digit code from your email *" maxlength="6" style="text-align:center;font-size:18px;letter-spacing:5px">
 <button class="btn-save" style="width:100%;background:#28a745" onclick="doRegister()">Verify Code & Create Account</button>
-<p style="font-size:11px;color:#666">Check your email / Spam folder. Code expires in 10 minutes.</p></div></div></div>
+<p style="font-size:11px;color:#666">Check your email / Spam folder. Code expires in 10 minutes.</p></div></div></div></div>
 <div id="app"><header>
 <div style="text-align:right">
 <button onclick="logout()" style="background:#ef4444;color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold">Logout</button><br><span id="statusBadge" class="badge">ONLINE</span><br>
