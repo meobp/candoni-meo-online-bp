@@ -155,7 +155,7 @@ button[onclick="logout()"]{position:absolute;top:16px;right:16px}
 <div id="pageDashboard" style="display:none">
   <div class="box" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
     <div style="width:64px;height:64px;border-radius:50%;background:#0b4a7a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold" id="profileInitial">A</div>
-    <div style="flex:1;min-width:220px"><h3 style="margin:0" id="profileName">Admin</h3><p style="margin:4px 0;color:#666;font-size:13px" id="profileMeta">admin • superadmin</p><p style="margin:0;color:#666;font-size:13px" id="profileEmail"></p></div>
+    <div style="flex:1;min-width:220px"><h3 style="margin:0" id="profileName">Admin</h3></div>
   </div>
   <div class="cards" style="margin-top:15px">
     <div class="card"><b id="tTotal">0</b><br><span>Total Permits</span></div>
@@ -222,6 +222,7 @@ button[onclick="logout()"]{position:absolute;top:16px;right:16px}
   </div>
   <div class="box"><h3 style="margin-top:0">My Account</h3>
     <p><b>Full Name:</b> <span id="profileFullName"></span></p>
+    
     <p><b>Username:</b> <span id="profileUsername"></span></p>
     <p><b>Role:</b> <span id="profileRole"></span></p>
     <p><b>Email:</b> <span id="profileEmail3"></span></p>
@@ -287,24 +288,26 @@ function showPage(page){
   window.scrollTo(0,0);
 }
 function updateDashboard(){
-  if(!currentUser)return;
-  $('profileName').textContent=currentUser.name||currentUser.username;
-  $('profileMeta').textContent=currentUser.username+' • '+currentUser.role;
-  $('profileEmail').textContent=currentUser.email||'';
-  $('profileInitial').textContent=String(currentUser.name||currentUser.username||'A').charAt(0).toUpperCase();
-  $('tTotal').textContent=permits.length;
-  $('tApproved').textContent=permits.filter(p=>p.status=='Approved').length;
-  $('tPending').textContent=permits.filter(p=>p.status=='Pending').length;
-  $('tFees').textContent='₱'+permits.reduce((s,p)=>s+(+p.fee||0),0).toLocaleString();
+if(!currentUser)return;
+let firstName=String(currentUser.name||currentUser.username||'Admin').trim().split(' ')[0];
+$('profileName').textContent=firstName;
+if($('profileMeta'))$('profileMeta').style.display='none';
+if($('profileEmail'))$('profileEmail').style.display='none';
+$('profileInitial').textContent=firstName.charAt(0).toUpperCase();
+$('tTotal').textContent=permits.length;
+$('tApproved').textContent=permits.filter(p=>p.status=='Approved').length;
+$('tPending').textContent=permits.filter(p=>p.status=='Pending').length;
+$('tFees').textContent='₱'+permits.reduce((s,p)=>s+(+p.fee||0),0).toLocaleString();
 }
 function updateProfile(){
-  if(!currentUser)return;let n=currentUser.name||currentUser.username;
-  $('profileName2').textContent=n;$('profileMeta2').textContent=currentUser.username+' • '+currentUser.role;
-  $('profileEmail2').textContent=currentUser.email||'';$('profileInitial2').textContent=String(n).charAt(0).toUpperCase();
-  $('profileFullName').textContent=n;$('profileUsername').textContent=currentUser.username;
-  $('profileRole').textContent=currentUser.role;$('profileEmail3').textContent=currentUser.email||'Not provided';
-}
-function setDocFilter(f,btn){docFilter=f;document.querySelectorAll('#docTabs .btn-tab').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');render()}
+if(!currentUser)return;let n=currentUser.name||currentUser.username;
+let firstName=String(n).trim().split(' ')[0];
+$('profileName2').textContent=firstName;
+if($('profileMeta2'))$('profileMeta2').style.display='none';
+$('profileEmail2').textContent=currentUser.email||'';$('profileInitial2').textContent=firstName.charAt(0).toUpperCase();
+$('profileFullName').textContent=n;$('profileUsername').textContent=currentUser.username;
+$('profileRole').textContent=currentUser.role;$('profileEmail3').textContent=currentUser.email||'Not provided';
+}function setDocFilter(f,btn){docFilter=f;document.querySelectorAll('#docTabs .btn-tab').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');render()}
 async function loadUsers(){USERS=[];return USERS}
 async function doLogin(){
   let u=$('loginUser').value.trim(),p=$('loginPass').value;
