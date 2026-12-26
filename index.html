@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#eef2f7}
-header{background:#0b4a7a;color:#fff;text-align:center;padding:18px 10px}
+header{background:#0b4a7a;color:#fff;text-align:center;padding:10px;display:flex;align-items:center;justify-content:center;min-height:160px}
 .header-flex{display:flex;align-items:center;justify-content:center;gap:15px}
 .logo{width:95px;height:95px;object-fit:contain}
 header h1{margin:0;font-size:22px}
@@ -60,7 +60,7 @@ th{background:#f1f5f9}
 <div id="codeBox" style="display:none;margin-top:10px"><input id="regCode" placeholder="Enter 6-digit code from your email *" maxlength="6" style="text-align:center;font-size:18px;letter-spacing:5px">
 <button class="btn-save" style="width:100%;background:#28a745" onclick="doRegister()">Verify Code & Create Account</button>
 <p style="font-size:11px;color:#666">Check your email / Spam folder. Code expires in 10 minutes.</p></div></div></div></div>
-<div id="app"><header>
+<div id="app"><header id="mainHeader">
 <div style="text-align:right">
 <button onclick="logout()" style="background:#ef4444;color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold">Logout</button><br><span id="statusBadge" class="badge">ONLINE</span><br>
 <br>
@@ -111,7 +111,7 @@ let USERS=[],currentUser=null,permits=[],docFilter="";
 function fill(sel,arr){let first=sel.querySelector('option[value=""]');sel.innerHTML=(first?first.outerHTML:'')+arr.map(v=>`<option>${v}</option>`).join('')}
 fill($('barangay'),BRGYS);fill($('filterBarangay'),BRGYS);fill($('type'),TYPES);fill($('status'),STATUSES);fill($('filterStatus'),STATUSES);fill($('remarks'),REMARKS);
 function fillYearMonth(){let y=$('permitYear');for(let i=2000;i<=2030;i++)y.add(new Option(i,i));y.value=new Date().getFullYear();let m=$('permitMonth');for(let i=1;i<=12;i++){let v=String(i).padStart(2,'0');m.add(new Option(v,v))}m.value=String(new Date().getMonth()+1).padStart(2,'0')}fillYearMonth();$('dateApplied').valueAsDate=new Date();
-function showPage(page){localStorage.setItem('candoniPage',page);if($('backBtn')) $('backBtn').style.display = (page==='dashboard') ? 'none' : 'inline-block';['pageDashboard','pageNewPermit','pageDocuments','pageProfile'].forEach(id=>{$(id).style.display='none'});if(page==='dashboard')$('pageDashboard').style.display='block';if(page==='newPermit'){$('pageNewPermit').style.display='block';autoSeq();setTimeout(()=>$('applicant').focus(),100)}if(page==='documents'){$('pageDocuments').style.display='block';render()}if(page==='profile'){$('pageProfile').style.display='block';updateProfile()}if(page==='dashboard')updateDashboard()}
+function showPage(page){localStorage.setItem('candoniPage',page);if($('mainHeader'))$('mainHeader').style.display=(page==='dashboard')?'flex':'none';if($('backBtn')) $('backBtn').style.display = (page==='dashboard') ? 'none' : 'inline-block';['pageDashboard','pageNewPermit','pageDocuments','pageProfile'].forEach(id=>{$(id).style.display='none'});if(page==='dashboard')$('pageDashboard').style.display='block';if(page==='newPermit'){$('pageNewPermit').style.display='block';autoSeq();setTimeout(()=>$('applicant').focus(),100)}if(page==='documents'){$('pageDocuments').style.display='block';render()}if(page==='profile'){$('pageProfile').style.display='block';updateProfile()}if(page==='dashboard')updateDashboard()}
 
   function updateDashboard(){if(!currentUser)return;$('profileName').textContent=currentUser.name||currentUser.username;$('profileMeta').textContent=currentUser.username+' • '+currentUser.role;$('profileEmail').textContent=currentUser.email||'';$('profileInitial').textContent=String(currentUser.name||currentUser.username||'A').charAt(0).toUpperCase();$('tTotal').textContent=permits.length;$('tApproved').textContent=permits.filter(p=>p.status=='Approved').length;$('tPending').textContent=permits.filter(p=>p.status=='Pending').length;$('tFees').textContent='₱'+permits.reduce((s,p)=>s+(+p.fee||0),0).toLocaleString()}
 function updateProfile(){if(!currentUser)return;let n=currentUser.name||currentUser.username;$('profileName2').textContent=n;$('profileMeta2').textContent=currentUser.username+' • '+currentUser.role;$('profileEmail2').textContent=currentUser.email||'';$('profileInitial2').textContent=String(n).charAt(0).toUpperCase();$('profileFullName').textContent=n;$('profileUsername').textContent=currentUser.username;$('profileRole').textContent=currentUser.role;$('profileEmail3').textContent=currentUser.email||'Not provided'}
