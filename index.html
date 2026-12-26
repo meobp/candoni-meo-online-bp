@@ -40,11 +40,11 @@ th{background:#f1f5f9}
 .search{width:100%;padding:10px;border:1px solid #ccc;border-radius:6px}
 .filter-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
 .filter-row select{flex:1;min-width:140px}
-#loginScreen{max-width:1000px;margin:0 auto;min-height:100vh;display:flex;align-items:center;gap:40px;background:#f8fafc;padding:40px;text-align:left}
-.login-left{flex:1.2}
-.login-left h1{font-size:48px;line-height:1.1;margin:0}
-.login-left p{font-size:18px;color:#555;margin-top:14px}
-.login-right{flex:1;background:#fff;padding:28px;border-radius:12px;box-shadow:0 4px 20px #0002;text-align:center}
+#loginScreen{max-width:none;margin:0;min-height:100vh;display:flex;align-items:center;gap:40px;background:linear-gradient(180deg,#eef5ff 0%,#fff 48%,#d9e9ff 100%);padding:40px 6vw;text-align:left;position:relative;overflow:hidden}
+.login-left{flex:1.2;position:relative;z-index:2}
+.login-left h1{font-size:58px;line-height:1.02;margin:18px 0 0;color:#0b2341}
+.login-left p{font-size:16px;color:#5a6a7d;margin-top:14px;line-height:1.6}
+.login-right{flex:1;max-width:430px;background:#fff;padding:28px;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.14);text-align:center;position:relative;z-index:2}
 #loginScreen input{margin-bottom:12px}
 #app{display:none;visibility:hidden}
 .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -58,100 +58,88 @@ button[onclick="logout()"]{position:absolute;top:16px;right:16px}
 .pass-wrap{position:relative}
 .pass-wrap input{padding-right:42px}
 .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:16px;padding:6px;cursor:pointer}
-@media(max-width:700px){
-  body{overflow-x:hidden;padding:0}
-  #loginScreen{flex-direction:column;padding:24px}
-  .login-left h1{font-size:32px}
-  .login-left{text-align:center}
-  .cards,.grid,.menu{grid-template-columns:1fr 1fr}
-  .logo{width:60px;height:60px}
-  header h1{font-size:17px}
-  header{flex-direction:column;gap:6px;padding:12px}
-  header button,#statusBadge{position:static!important;margin:2px}
-  .header-flex{flex-direction:column;text-align:center}
-  div[style*="grid-template-columns:repeat(4"],div[style*="grid-template-columns:repeat(3"]{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
-  table{display:block;overflow-x:auto;white-space:nowrap}
-  input,select,textarea,button{max-width:100%}
-}
-@media print{
-  body *{visibility:hidden}
-  #viewModal,#viewModal *{visibility:visible}
-  #viewModal{position:absolute;left:0;top:0;width:100%;display:flex!important;background:#fff;padding:0}
-  #viewBox{width:210mm;min-height:297mm;max-width:210mm;padding:15mm;box-shadow:none}
-  @page{size:A4;margin:0}
-}
-/* MOBILE ONLY - DOES NOT AFFECT DESKTOP VIEW */
-@media(max-width:700px){
-  #mainHeader{flex-direction:column!important;padding:10px!important;gap:0!important;min-height:auto!important}
-  #mainHeader>div:first-child{position:static!important;display:flex!important;flex-direction:row!important;gap:8px!important;justify-content:center!important;align-items:center!important;width:100%!important;order:-1!important;margin:0 0 10px 0!important}
-  #mainHeader>div:first-child br{display:none!important}
-  #mainHeader button[onclick="logout()"]{position:static!important;top:auto!important;right:auto!important}
-  #mainHeader #statusBadge{position:static!important;top:auto!important;right:auto!important;margin:0!important}
-  #mainHeader .header-flex{flex-direction:row!important;width:100%!important;gap:8px!important;align-items:center!important;justify-content:center!important;text-align:center!important}
-  #mainHeader .header-flex .logo{width:48px!important;height:48px!important;flex-shrink:0!important}
-  #mainHeader .header-flex>div{flex:1!important;min-width:0!important}
-  #mainHeader h1{font-size:15px!important;line-height:1.2!important}
-  #mainHeader p{font-size:11px!important;line-height:1.3!important}
-}
+@media(max-width:700px){body{overflow-x:hidden;padding:0}#loginScreen{flex-direction:column;padding:24px}.login-left h1{font-size:38px}.login-left{text-align:center}.cards,.grid,.menu{grid-template-columns:1fr 1fr}.logo{width:60px;height:60px}header h1{font-size:17px}header{flex-direction:column;gap:6px;padding:12px}header button,#statusBadge{position:static!important;margin:2px}.header-flex{flex-direction:column;text-align:center}div[style*="grid-template-columns:repeat(4"],div[style*="grid-template-columns:repeat(3"]{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}table{display:block;overflow-x:auto;white-space:nowrap}input,select,textarea,button{max-width:100%}}
+@media print{body *{visibility:hidden}#viewModal,#viewModal *{visibility:visible}#viewModal{position:absolute;left:0;top:0;width:100%;display:flex!important;background:#fff;padding:0}#viewBox{width:210mm;min-height:297mm;max-width:210mm;padding:15mm;box-shadow:none}@page{size:A4;margin:0}}
+@media(max-width:700px){#mainHeader{flex-direction:column!important;padding:10px!important;gap:0!important;min-height:auto!important}#mainHeader>div:first-child{position:static!important;display:flex!important;flex-direction:row!important;gap:8px!important;justify-content:center!important;align-items:center!important;width:100%!important;order:-1!important;margin:0 0 10px 0!important}#mainHeader>div:first-child br{display:none!important}#mainHeader button[onclick="logout()"]{position:static!important;top:auto!important;right:auto!important}#mainHeader #statusBadge{position:static!important;top:auto!important;right:auto!important;margin:0!important}#mainHeader .header-flex{flex-direction:row!important;width:100%!important;gap:8px!important;align-items:center!important;justify-content:center!important;text-align:center!important}#mainHeader .header-flex .logo{width:48px!important;height:48px!important;flex-shrink:0!important}#mainHeader .header-flex>div{flex:1!important;min-width:0!important}#mainHeader h1{font-size:15px!important;line-height:1.2!important}#mainHeader p{font-size:11px!important;line-height:1.3!important}}
 </style>
 </head>
 <body>
 <div id="loading">Loading Candoni Building Permit...</div>
 <div id="toast"></div>
-
 <div id="loginScreen">
-  <div class="login-left"><div>
-    <h1>Building Permit<br>System<br><span style="color:#2563eb">Candoni.</span></h1>
-    <p>Fast. Transparent. Online.<br>Apply and track your building permit<br>anytime, anywhere.</p>
-  </div></div>
-  <div class="login-right">
-    <img src="logo.png" style="width:80px;height:80px;object-fit:contain">
-    <h3>Building Permit System</h3>
-    <p style="color:#666;font-size:13px">Municipal Government of Candoni<br>Engineering Office</p>
-    <div style="text-align:left">
-      <label>Username</label><input id="loginUser" placeholder="Username">
-      <label>Password</label>
-      <div class="pass-wrap"><input id="loginPass" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()"><button type="button" class="eye" onclick="togglePass('loginPass',this)">👁️</button></div>
-    </div>
-    <button class="btn-save" style="width:100%" onclick="doLogin()">Login</button>
-    <p id="loginError" style="color:red;font-size:13px"></p>
-    <button class="btn-save" style="width:100%;background:#28a745;margin-top:8px" onclick="toggleReg()">Register New Account</button>
-    <div id="regBox" style="display:none;margin-top:12px;border-top:1px solid #ddd;padding-top:12px">
-      <input id="regName" placeholder="Full Name *" required>
-      <input id="regEmail" type="email" placeholder="Email Address *" required>
-      <input id="regUser" placeholder="Choose Username *" required>
-      <div class="pass-wrap"><input id="regPass" type="password" placeholder="Choose Password - Minimum 8 characters *" required><button type="button" class="eye" onclick="togglePass('regPass',this)">👁️</button></div>
-      <button class="btn-save" style="width:100%;background:#ff8c00" onclick="sendCode()">Send Confirmation Code to Email</button>
-      <div id="codeBox" style="display:none;margin-top:10px">
-        <input id="regCode" placeholder="Enter 6-digit code from your email *" maxlength="6" style="text-align:center;font-size:18px;letter-spacing:5px">
-        <button class="btn-save" style="width:100%;background:#28a745" onclick="doRegister()">Verify Code & Create Account</button>
-        <p style="font-size:11px;color:#666">Check your email / Spam folder. Code expires in 10 minutes.</p>
-      </div>
-    </div>
-  </div>
+<img src="candoni-hall.jpg" onerror="this.style.display='none'" style="position:absolute;left:0;bottom:0;width:58%;height:55%;object-fit:cover;opacity:.32">
+<div class="login-left"><div>
+<img src="logo.png" style="width:86px;height:86px;object-fit:contain;border-radius:50%">
+<div style="margin-top:18px"><span style="border:1px solid #7aa6e8;color:#1558a0;padding:7px 13px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:1px;background:rgba(255,255,255,.75)">MUNICIPAL GOVERNMENT OF CANDONI</span></div>
+<h1>Building<br><span style="color:#1d6fe0">Permit</span><br>System<br>Candoni<span style="color:#1d6fe0">.</span></h1>
+<div style="width:52px;height:5px;background:#1d6fe0;border-radius:4px;margin:18px 0"></div>
+<p><b style="color:#0b2341;font-size:18px">Efficient. Transparent. Reliable.</b><br>Submit, track, and manage your building permit applications online — anytime, anywhere.</p>
+<p style="font-size:14px">📄 <b>Online Application</b> - Fast and convenient filing<br>🔍 <b>Real-time Tracking</b> - Monitor your application status<br>🛡️ <b>Secure &amp; Official</b> - For Candoni constituents</p>
+<p style="font-size:13px;color:#33475f">Engineering Office • Building Official &nbsp;|&nbsp; Municipality of Candoni, Negros Occidental, Philippines</p>
+</div></div>
+<div class="login-right">
+<img src="logo.png" style="width:88px;height:88px;object-fit:contain;border-radius:50%">
+<h3 style="margin:12px 0 4px;color:#0b2341;font-size:22px">Building Permit System</h3>
+<p style="color:#777;font-size:12px;letter-spacing:1px;margin:0">MUNICIPAL GOVERNMENT OF CANDONI</p>
+<p style="color:#1d6fe0;font-size:14px;margin:4px 0 14px">Engineering Office</p>
+<div style="text-align:left">
+<label>Username</label><input id="loginUser" placeholder="Enter your username">
+<label>Password</label>
+<div class="pass-wrap"><input id="loginPass" type="password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()"><button type="button" class="eye" onclick="togglePass('loginPass',this)">👁️</button></div>
 </div>
-
+<div style="text-align:right;margin:2px 0 12px"><a href="#" onclick="toggleForgot();return false" style="color:#1558a0;font-size:13px;text-decoration:none">Forgot Password?</a></div>
+<button class="btn-save" style="width:100%;background:#0b63d1;padding:12px" onclick="doLogin()">Login &nbsp;→</button>
+<p id="loginError" style="color:red;font-size:13px"></p>
+<button class="btn-save" style="width:100%;background:#28a745;margin-top:8px;padding:12px" onclick="toggleReg()">Register New Account</button>
+<div id="forgotBox" style="display:none;margin-top:12px;border-top:1px solid #ddd;padding-top:12px;text-align:left">
+<h4 style="margin:0 0 4px">Forgot Password</h4>
+<p style="font-size:13px;color:#666;margin:0 0 10px">Enter your details below to reset your password.</p>
+<label>Username</label><input id="fpUser" placeholder="Enter your username">
+<label>Registered Email</label><input id="fpEmail" type="email" placeholder="Enter your registered email">
+<label>New Password</label>
+<div class="pass-wrap"><input id="fpPass" type="password" placeholder="Enter new password - Minimum 8 characters"><button type="button" class="eye" onclick="togglePass('fpPass',this)">👁️</button></div>
+<button class="btn-save" style="width:100%;background:#ff8c00" onclick="sendForgotCode()">Send Confirmation Code to Email</button>
+<div id="fpCodeBox" style="display:none;margin-top:10px">
+<input id="fpCode" placeholder="Enter 6-digit code from your email *" maxlength="6" style="text-align:center;font-size:18px;letter-spacing:5px">
+<button class="btn-save" style="width:100%;background:#0b63d1" onclick="doResetPassword()">Verify Code &amp; Reset Password</button>
+<p style="font-size:11px;color:#666">Check your email / Spam folder. Code expires in 10 minutes.</p>
+</div>
+<p style="text-align:center"><a href="#" onclick="toggleForgot();return false" style="color:#1558a0;font-size:13px;text-decoration:none">Cancel</a></p>
+</div>
+<div id="regBox" style="display:none;margin-top:12px;border-top:1px solid #ddd;padding-top:12px">
+<input id="regName" placeholder="Full Name *" required>
+<input id="regEmail" type="email" placeholder="Email Address *" required>
+<input id="regUser" placeholder="Choose Username *" required>
+<div class="pass-wrap"><input id="regPass" type="password" placeholder="Choose Password - Minimum 8 characters *" required><button type="button" class="eye" onclick="togglePass('regPass',this)">👁️</button></div>
+<button class="btn-save" style="width:100%;background:#ff8c00" onclick="sendCode()">Send Confirmation Code to Email</button>
+<div id="codeBox" style="display:none;margin-top:10px">
+<input id="regCode" placeholder="Enter 6-digit code from your email *" maxlength="6" style="text-align:center;font-size:18px;letter-spacing:5px">
+<button class="btn-save" style="width:100%;background:#28a745" onclick="doRegister()">Verify Code &amp; Create Account</button>
+<p style="font-size:11px;color:#666">Check your email / Spam folder. Code expires in 10 minutes.</p>
+</div>
+</div>
+<p style="color:#888;font-size:12px;margin:18px 0 0">© 2025 Municipal Government of Candoni.<br>All rights reserved.<br>🔒 Secure Login</p>
+</div>
+</div>
 <div id="app">
 <header id="mainHeader">
-  <div style="text-align:right">
-    <button onclick="logout()" style="background:#ef4444;color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold">Logout</button><br>
-    <span id="statusBadge" class="badge">ONLINE</span><br><br>
-    <div id="syncStatus" style="display:inline-block;background:#22c55e;color:white;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin-top:4px">● SYNCED</div>
-  </div>
-  <div class="header-flex">
-    <img src="logo.png" class="logo">
-    <div>
-      <p>Republic of the Philippines</p>
-      <h1>MUNICIPAL GOVERNMENT OF CANDONI</h1>
-      <p>Municipal Building, Rizal St., Candoni, Negros Occidental 6110<br>Office of the Municipal Building Official - Engineering Office</p>
-    </div>
-    <img src="logo2.png" class="logo">
-  </div>
+<div style="text-align:right">
+<button onclick="logout()" style="background:#ef4444;color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold">Logout</button><br>
+<span id="statusBadge" class="badge">ONLINE</span><br><br>
+<div id="syncStatus" style="display:inline-block;background:#22c55e;color:white;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin-top:4px">● SYNCED</div>
+</div>
+<div class="header-flex">
+<img src="logo.png" class="logo">
+<div>
+<p>Republic of the Philippines</p>
+<h1>MUNICIPAL GOVERNMENT OF CANDONI</h1>
+<p>Municipal Building, Rizal St., Candoni, Negros Occidental 6110<br>Office of the Municipal Building Official - Engineering Office</p>
+</div>
+<img src="logo2.png" class="logo">
+</div>
 </header>
-
 <div class="wrap">
 <div style="text-align:right"><button id="backBtn" onclick="showPage('dashboard')" style="background:#fff;border:1px solid #ccc;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:bold;margin-bottom:4px">Back</button></div>
-
 <div id="pageDashboard" style="display:none">
   <div class="box" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
     <div style="width:64px;height:64px;border-radius:50%;background:#0b4a7a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold" id="profileInitial">A</div>
