@@ -69,7 +69,7 @@ button[onclick="logout()"]{position:absolute;top:16px;right:16px}
 <label>Username</label><input id="fpUser" placeholder="Enter your username">
 <label>Registered Email</label><input id="fpEmail" type="email" placeholder="Enter your registered email">
 <label>New Password</label><div class="pass-wrap"><input id="fpPass" type="password" placeholder="Enter new password - Minimum 8 characters"><button type="button" class="eye" onclick="togglePass('fpPass',this)">👁️</button></div>
-<button class="btn-save" style="width:100%;background:#ff8c00" onclick="sendForgotCode()">Send Confirmation Code to Email</button>
+<button id="forgotSendBtn" class="btn-save" style="width:100%;background:#ff8c00" onclick="sendForgotCode()">Send Confirmation Code to Email</button>
 <div id="fpCodeBox" style="display:none;margin-top:10px">
 <input id="fpCode" placeholder="Enter 6-digit code from your email *" maxlength="6" style="text-align:center;font-size:18px;letter-spacing:5px">
 <button class="btn-save" style="width:100%;background:#0b63d1" onclick="doResetPassword()">Verify Code &amp; Reset Password</button>
@@ -229,7 +229,7 @@ let r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify({type:"register",
 if(t==="WRONG_CODE"){$('loginError').textContent="Wrong or expired code!";return}
 if(t!=="OK"){$('loginError').textContent="Failed: "+t;return}
 $('loginError').textContent="Registered successfully! You can now log in.";$('regBox').style.display='none';$('codeBox').style.display='none'}
-async function sendForgotCode(){let u=$('fpUser').value.trim(),e=$('fpEmail').value.trim(),p=$('fpPass').value;
+let lastForgot=0;async function sendForgotCode(){let now=Date.now();if(now-lastForgot<60000){$('loginError').textContent="Please wait "+Math.ceil((60000-(now-lastForgot))/1000)+" seconds before requesting a new code.";return}lastForgot=now;let btn=$('forgotSendBtn');if(btn){btn.disabled=true;let s=60;btn.textContent="Wait "+s+"s...";let t=setInterval(()=>{s--;if(s<=0){clearInterval(t);btn.disabled=false;btn.textContent="Send Confirmation Code to Email"}else{btn.textContent="Wait "+s+"s..."}},1000)}let u=$('fpUser').value.trim(),e=$('fpEmail').value.trim(),p=$('fpPass').value;
 if(!u||!e||!p){$('loginError').textContent="Please complete Username, Email and New Password.";return}
 if(p.length<8){$('loginError').textContent="Password must be at least 8 characters.";return}
 $('loginError').textContent="Sending code to "+e+"... Please wait.";
