@@ -1,244 +1,168 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Building Permit System - Candoni</title>
 <meta name="theme-color" content="#0b4a7a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="logo.png">
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#eef2f7}
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#eef2f7}
 header{background:#0b4a7a;color:#fff;text-align:center;padding:22px 12px;display:flex;align-items:center;justify-content:center;min-height:160px;position:relative}
-.header-flex{display:flex;align-items:center;justify-content:center;gap:15px}
-.logo{width:95px;height:95px;object-fit:contain}
-header h1{margin:0;font-size:22px}
-header p{margin:3px 0;font-size:13px}
+.header-flex{display:flex;align-items:center;justify-content:center;gap:15px}.logo{width:95px;height:95px;object-fit:contain}
+header h1{margin:0;font-size:22px}header p{margin:3px 0;font-size:13px}
 .badge{display:inline-block;background:#22c55e;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-top:8px}
-.wrap{max-width:1100px;margin:auto;padding:15px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.card{background:#fff;padding:15px;border-radius:10px;box-shadow:0 2px 5px #0001;cursor:pointer}
-.card b{font-size:26px}
-.card span{font-size:13px;color:#666}
+.wrap{max-width:1100px;margin:auto;padding:15px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:#fff;padding:15px;border-radius:10px;box-shadow:0 2px 5px #0001;cursor:pointer}.card b{font-size:26px}.card span{font-size:13px;color:#666}
 .box{background:#fff;padding:18px;border-radius:10px;margin-top:15px;box-shadow:0 2px 5px #0001}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-label{font-size:12px;font-weight:bold;display:block;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}label{font-size:12px;font-weight:bold;display:block;margin-bottom:4px}
 input,select{width:100%;padding:9px;border:1px solid #ccc;border-radius:6px}
 button{padding:10px 16px;border:0;border-radius:6px;cursor:pointer;font-weight:bold}
-.btn-save{background:#0b4a7a;color:#fff}
-.btn-clear{background:#e5e7eb}
-.btn-export{background:#e5e7eb;color:#111}
-.btn-tab{background:#e5e7eb}
-.btn-tab.active{background:#0b4a7a;color:#fff}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
-th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left}
-th{background:#f1f5f9}
+.btn-save{background:#0b4a7a;color:#fff}.btn-clear,.btn-export,.btn-tab{background:#e5e7eb}.btn-tab.active{background:#0b4a7a;color:#fff}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left}th{background:#f1f5f9}
 .search{width:100%;padding:10px;border:1px solid #ccc;border-radius:6px}
-.filter-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
-.filter-row select{flex:1;min-width:140px}
-#loginScreen{max-width:none;margin:0;min-height:100vh;display:flex;align-items:center;gap:40px;background:url('candoni-hall.jpg') center 65%/cover no-repeat;padding:40px 6vw;text-align:left;position:relative;overflow:hidden} .login-left{flex:1.2;position:relative;z-index:2;background:rgba(255,255,255,.72);padding:22px;border-radius:16px}
-.login-left h1{font-size:58px;line-height:1.02;margin:18px 0 0;color:#0b2341}
-.login-left p{font-size:16px;color:#5a6a7d;margin-top:14px;line-height:1.6}
+.filter-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}.filter-row select{flex:1;min-width:140px}
+#loginScreen{min-height:100vh;display:flex;align-items:center;gap:40px;background:url('candoni-hall.jpg') center 65%/cover no-repeat;padding:40px 6vw;position:relative;overflow:hidden}
+.login-left{flex:1.2;position:relative;z-index:2;background:rgba(255,255,255,.72);padding:22px;border-radius:16px}
+.login-left h1{font-size:58px;line-height:1.02;margin:18px 0 0;color:#0b2341}.login-left p{font-size:16px;color:#5a6a7d;margin-top:14px;line-height:1.6}
 .login-right{flex:1;max-width:430px;background:#fff;padding:28px;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.14);text-align:center;position:relative;z-index:2}
-#loginScreen input{margin-bottom:12px}
-#app{display:none;visibility:hidden}
-.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.menu .card{text-align:center;padding:28px 15px}
-.menu .card b{font-size:40px}
+#loginScreen input{margin-bottom:12px}#app{display:none;visibility:hidden}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.menu .card{text-align:center;padding:28px 15px}.menu .card b{font-size:40px}
 #syncStatus{display:none!important}
 #statusBadge{display:inline-block;background:#22c55e;color:#fff;padding:8px 14px;border-radius:6px;font-size:12px;font-weight:bold;position:absolute;top:60px;right:16px}
 button[onclick="logout()"]{position:absolute;top:16px;right:16px}
 #loading{position:fixed;inset:0;background:#eef2f7;display:none;align-items:center;justify-content:center;z-index:1000;font-weight:bold;color:#0b4a7a}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111827;color:#fff;padding:11px 18px;border-radius:24px;display:none;z-index:1001;font-size:14px}
-.pass-wrap{position:relative}
-.pass-wrap input{padding-right:42px}
+.pass-wrap{position:relative}.pass-wrap input{padding-right:42px}
 .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:16px;padding:6px;cursor:pointer}
-@media(max-width:700px){body{overflow-x:hidden;padding:0}#loginScreen{flex-direction:column;padding:24px}.login-left h1{font-size:38px}.login-left{text-align:center}.cards,.grid,.menu{grid-template-columns:1fr 1fr}.logo{width:60px;height:60px}header h1{font-size:17px}header{flex-direction:column;gap:6px;padding:12px}header button,#statusBadge{position:static!important;margin:2px}.header-flex{flex-direction:column;text-align:center}div[style*="grid-template-columns:repeat(4"],div[style*="grid-template-columns:repeat(3"]{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}table{display:block;overflow-x:auto;white-space:nowrap}input,select,textarea,button{max-width:100%}}
+@media(max-width:700px){body{overflow-x:hidden}#loginScreen{flex-direction:column;padding:24px}.login-left h1{font-size:38px}.login-left{text-align:center}.login-left>div:first-child{margin:auto}.cards,.grid,.menu{grid-template-columns:1fr 1fr}.logo{width:60px;height:60px}header h1{font-size:17px}header{flex-direction:column;gap:6px;padding:12px}header button,#statusBadge{position:static!important;margin:2px}.header-flex{flex-direction:column;text-align:center}table{display:block;overflow-x:auto;white-space:nowrap}input,select,button{max-width:100%}}
 @media print{body *{visibility:hidden}#viewModal,#viewModal *{visibility:visible}#viewModal{position:absolute;left:0;top:0;width:100%;display:flex!important;background:#fff;padding:0}#viewBox{width:210mm;min-height:297mm;max-width:210mm;padding:15mm;box-shadow:none}@page{size:A4;margin:0}}
-@media(max-width:700px){#mainHeader{flex-direction:column!important;padding:10px!important;gap:0!important;min-height:auto!important}#mainHeader>div:first-child{position:static!important;display:flex!important;flex-direction:row!important;gap:8px!important;justify-content:center!important;align-items:center!important;width:100%!important;order:-1!important;margin:0 0 10px 0!important}#mainHeader>div:first-child br{display:none!important}#mainHeader button[onclick="logout()"]{position:static!important;top:auto!important;right:auto!important}#mainHeader #statusBadge{position:static!important;top:auto!important;right:auto!important;margin:0!important}#mainHeader .header-flex{flex-direction:row!important;width:100%!important;gap:8px!important;align-items:center!important;justify-content:center!important;text-align:center!important}#mainHeader .header-flex .logo{width:48px!important;height:48px!important;flex-shrink:0!important}#mainHeader .header-flex>div{flex:1!important;min-width:0!important}#mainHeader h1{font-size:15px!important;line-height:1.2!important}#mainHeader p{font-size:11px!important;line-height:1.3!important}}
-</style>
-</head>
-<body>
-<div id="loading">Loading Candoni Building Permit...</div>
-<div id="toast"></div>
+@media(max-width:700px){#mainHeader{flex-direction:column!important;padding:10px!important;gap:0!important;min-height:auto!important}#mainHeader>div:first-child{position:static!important;display:flex!important;flex-direction:row!important;gap:8px!important;justify-content:center!important;align-items:center!important;width:100%!important;order:-1!important;margin:0 0 10px!important}#mainHeader>div:first-child br{display:none!important}#mainHeader button[onclick="logout()"],#mainHeader #statusBadge{position:static!important;margin:0!important}#mainHeader .header-flex{flex-direction:row!important;width:100%!important;gap:8px!important;align-items:center!important;justify-content:center!important;text-align:center!important}#mainHeader .header-flex .logo{width:48px!important;height:48px!important;flex-shrink:0}#mainHeader .header-flex>div{flex:1;min-width:0}#mainHeader h1{font-size:15px!important;line-height:1.2}#mainHeader p{font-size:11px!important;line-height:1.3}}
+</style></head><body>
+<div id="loading">Loading Candoni Building Permit...</div><div id="toast"></div>
 <div id="loginScreen">
-<div class="login-left"><div>
+<div class="login-left">
 <div style="display:flex;flex-direction:column;align-items:center;width:fit-content">
-<div> <img src="logo.png" style="width:86px;height:86px;object-fit:contain;border-radius:50%"> </div><div style="margin-top:18px"><span style="border:1px solid #7aa6e8;color:#1558a0;padding:7px 13px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:1px;background:rgba(255,255,255,.75)">MUNICIPAL GOVERNMENT OF CANDONI</span></div>
+<img src="logo.png" style="width:105px;height:105px;object-fit:contain;border-radius:50%">
+<div style="margin-top:18px"><span style="border:1px solid #7aa6e8;color:#1558a0;padding:7px 13px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:1px;background:rgba(255,255,255,.75);white-space:nowrap">MUNICIPAL GOVERNMENT OF CANDONI</span></div>
+</div>
 <h1>Building<br><span style="color:#1d6fe0">Permit</span><br>System<br>Candoni<span style="color:#1d6fe0">.</span></h1>
 <div style="width:52px;height:5px;background:#1d6fe0;border-radius:4px;margin:18px 0"></div>
 <p><b style="color:#0b2341;font-size:18px">Efficient. Transparent. Reliable.</b><br>Submit, track, and manage your building permit applications online — anytime, anywhere.</p>
 <p style="font-size:14px">📄 <b>Online Application</b> - Fast and convenient filing<br>🔍 <b>Real-time Tracking</b> - Monitor your application status<br>🛡️ <b>Secure &amp; Official</b> - For Candoni constituents</p>
 <p style="font-size:13px;color:#33475f">Engineering Office • Building Official &nbsp;|&nbsp; Municipality of Candoni, Negros Occidental, Philippines</p>
-</div></div>
+</div>
 <div class="login-right">
 <img src="logo2.png" style="width:88px;height:88px;object-fit:contain;border-radius:50%">
 <h3 style="margin:12px 0 4px;color:#0b2341;font-size:22px">Building Permit System</h3>
 <p style="color:#777;font-size:12px;letter-spacing:1px;margin:0">MUNICIPAL GOVERNMENT OF CANDONI</p>
 <p style="color:#1d6fe0;font-size:14px;margin:4px 0 14px">Engineering Office</p>
-<div style="text-align:left">
-<label>Username</label><input id="loginUser" placeholder="Enter your username">
-<label>Password</label>
-<div class="pass-wrap"><input id="loginPass" type="password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()"><button type="button" class="eye" onclick="togglePass('loginPass',this)">👁️</button></div>
-</div>
+<div style="text-align:left"><label>Username</label><input id="loginUser" placeholder="Enter your username">
+<label>Password</label><div class="pass-wrap"><input id="loginPass" type="password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()"><button type="button" class="eye" onclick="togglePass('loginPass',this)">👁️</button></div></div>
 <div style="text-align:right;margin:2px 0 12px"><a href="#" onclick="toggleForgot();return false" style="color:#1558a0;font-size:13px;text-decoration:none">Forgot Password?</a></div>
 <button class="btn-save" style="width:100%;background:#0b63d1;padding:12px" onclick="doLogin()">Login &nbsp;→</button>
 <p id="loginError" style="color:red;font-size:13px"></p>
 <button class="btn-save" style="width:100%;background:#28a745;margin-top:8px;padding:12px" onclick="toggleReg()">Register New Account</button>
 <div id="forgotBox" style="display:none;margin-top:12px;border-top:1px solid #ddd;padding-top:12px;text-align:left">
-<h4 style="margin:0 0 4px">Forgot Password</h4>
-<p style="font-size:13px;color:#666;margin:0 0 10px">Enter your details below to reset your password.</p>
+<h4 style="margin:0 0 4px">Forgot Password</h4><p style="font-size:13px;color:#666;margin:0 0 10px">Enter your details below to reset your password.</p>
 <label>Username</label><input id="fpUser" placeholder="Enter your username">
 <label>Registered Email</label><input id="fpEmail" type="email" placeholder="Enter your registered email">
-<label>New Password</label>
-<div class="pass-wrap"><input id="fpPass" type="password" placeholder="Enter new password - Minimum 8 characters"><button type="button" class="eye" onclick="togglePass('fpPass',this)">👁️</button></div>
+<label>New Password</label><div class="pass-wrap"><input id="fpPass" type="password" placeholder="Enter new password - Minimum 8 characters"><button type="button" class="eye" onclick="togglePass('fpPass',this)">👁️</button></div>
 <button class="btn-save" style="width:100%;background:#ff8c00" onclick="sendForgotCode()">Send Confirmation Code to Email</button>
 <div id="fpCodeBox" style="display:none;margin-top:10px">
 <input id="fpCode" placeholder="Enter 6-digit code from your email *" maxlength="6" style="text-align:center;font-size:18px;letter-spacing:5px">
 <button class="btn-save" style="width:100%;background:#0b63d1" onclick="doResetPassword()">Verify Code &amp; Reset Password</button>
-<p style="font-size:11px;color:#666">Check your email / Spam folder. Code expires in 10 minutes.</p>
-</div>
-<p style="text-align:center"><a href="#" onclick="toggleForgot();return false" style="color:#1558a0;font-size:13px;text-decoration:none">Cancel</a></p>
-</div>
+<p style="font-size:11px;color:#666">Check your email / Spam folder. Code expires in 10 minutes.</p></div>
+<p style="text-align:center"><a href="#" onclick="toggleForgot();return false" style="color:#1558a0;font-size:13px;text-decoration:none">Cancel</a></p></div>
 <div id="regBox" style="display:none;margin-top:12px;border-top:1px solid #ddd;padding-top:12px">
-<input id="regName" placeholder="Full Name *" required>
-<input id="regEmail" type="email" placeholder="Email Address *" required>
-<input id="regUser" placeholder="Choose Username *" required>
-<div class="pass-wrap"><input id="regPass" type="password" placeholder="Choose Password - Minimum 8 characters *" required><button type="button" class="eye" onclick="togglePass('regPass',this)">👁️</button></div>
+<input id="regName" placeholder="Full Name *"><input id="regEmail" type="email" placeholder="Email Address *"><input id="regUser" placeholder="Choose Username *">
+<div class="pass-wrap"><input id="regPass" type="password" placeholder="Choose Password - Minimum 8 characters *"><button type="button" class="eye" onclick="togglePass('regPass',this)">👁️</button></div>
 <button class="btn-save" style="width:100%;background:#ff8c00" onclick="sendCode()">Send Confirmation Code to Email</button>
 <div id="codeBox" style="display:none;margin-top:10px">
 <input id="regCode" placeholder="Enter 6-digit code from your email *" maxlength="6" style="text-align:center;font-size:18px;letter-spacing:5px">
 <button class="btn-save" style="width:100%;background:#28a745" onclick="doRegister()">Verify Code &amp; Create Account</button>
-<p style="font-size:11px;color:#666">Check your email / Spam folder. Code expires in 10 minutes.</p>
-</div>
-</div>
+<p style="font-size:11px;color:#666">Check your email / Spam folder. Code expires in 10 minutes.</p></div></div>
 <p style="color:#888;font-size:12px;margin:18px 0 0">© 2025 Municipal Government of Candoni.<br>All rights reserved.<br>🔒 Secure Login</p>
-</div>
-</div>
+</div></div>
 <div id="app">
-<header id="mainHeader">
-<div style="text-align:right">
-<button onclick="logout()" style="background:#ef4444;color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold">Logout</button><br>
-<span id="statusBadge" class="badge">ONLINE</span><br><br>
-<div id="syncStatus" style="display:inline-block;background:#22c55e;color:white;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin-top:4px">● SYNCED</div>
-</div>
-<div class="header-flex">
-<img src="logo.png" class="logo">
-<div>
-<p>Republic of the Philippines</p>
-<h1>MUNICIPAL GOVERNMENT OF CANDONI</h1>
+<header id="mainHeader"><div style="text-align:right">
+<button onclick="logout()" style="background:#ef4444;color:#fff">Logout</button><br><span id="statusBadge" class="badge">ONLINE</span><br><br>
+<div id="syncStatus">● SYNCED</div></div>
+<div class="header-flex"><img src="logo.png" class="logo"><div>
+<p>Republic of the Philippines</p><h1>MUNICIPAL GOVERNMENT OF CANDONI</h1>
 <p>Municipal Building, Rizal St., Candoni, Negros Occidental 6110<br>Office of the Municipal Building Official - Engineering Office</p>
-</div>
-<img src="logo2.png" class="logo">
-</div>
-</header>
+</div><img src="logo2.png" class="logo"></div></header>
 <div class="wrap">
-<div style="text-align:right"><button id="backBtn" onclick="showPage('dashboard')" style="background:#fff;border:1px solid #ccc;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:bold;margin-bottom:4px">Back</button></div>
+<div style="text-align:right"><button id="backBtn" onclick="showPage('dashboard')" style="background:#fff;border:1px solid #ccc">Back</button></div>
 <div id="pageDashboard" style="display:none">
-  <div class="box" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-    <div style="width:64px;height:64px;border-radius:50%;background:#0b4a7a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold" id="profileInitial">A</div>
-    <div style="flex:1;min-width:220px"><h3 style="margin:0" id="profileName">Admin</h3></div>
-  </div>
-  <div class="cards" style="margin-top:15px">
-    <div class="card"><b id="tTotal">0</b><br><span>Total Permits</span></div>
-    <div class="card"><b id="tApproved" style="color:green">0</b><br><span>Approved</span></div>
-    <div class="card"><b id="tPending" style="color:orange">0</b><br><span>Pending</span></div>
-    <div class="card"><b id="tFees">₱0</b><br><span>Total Fees Collected</span></div>
-  </div>
-  <div class="menu" style="margin-top:15px">
-    <div class="card" onclick="showPage('newPermit')"><b>📝</b><br><br><b style="font-size:18px">New Permit</b><br><span>Add a new building permit</span></div>
-    <div class="card" onclick="showPage('documents')"><b>📂</b><br><br><b style="font-size:18px">Documents</b><br><span>View all recorded permits</span></div>
-    <div class="card" onclick="showPage('profile')"><b>👤</b><br><br><b style="font-size:18px">Profile</b><br><span>View your account</span></div>
-  </div>
-</div>
-
-<div id="pageNewPermit" style="display:none"><div class="box">
-  <h3 style="margin-top:0">Add New Permit</h3>
-  <div class="grid">
-    <div><label>Permit No.</label><div style="display:flex;gap:5px"><select id="permitYear"></select><select id="permitMonth"></select><input id="permitSeq" readonly style="background:#eef2f7;font-weight:bold;text-align:center"></div></div>
-    <div><label>Date Applied</label><input id="dateApplied" type="date"></div>
-    <div><label>Applicant Name *</label><input id="applicant" placeholder="Example: Juan Dela Cruz"></div>
-    <div><label>Barangay</label><select id="barangay"></select></div>
-    <div><label>Project Type</label><select id="type"></select></div>
-    <div><label>Location / Address</label><input id="address" placeholder="Purok, Barangay ..."></div>
-    <div><label>Estimated Cost</label><input id="cost" type="number" value="0"></div>
-    <div><label>Status</label><select id="status"></select></div>
-    <div><label>Remarks</label><select id="remarks"></select></div>
-    <div><label>Date Inspected</label><input id="dateInspected" type="date"></div>
-    <div><label>Fee Paid</label><input id="fee" type="number" value="0"></div>
-    <div><label>Inspected By</label><select id="inspector" onchange="onInspectorChange()"><option>Engr. Jamie T. Pajarillo</option><option value="__ADD__">+ Add New Inspector...</option></select><input id="inspectorCustom" placeholder="Type new inspector name then press ENTER..." style="display:none;margin-top:5px" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmNewInspector()}"></div>
-  </div><br>
-  <button class="btn-save" onclick="savePermit()">+ Save Permit</button>
-  <button class="btn-clear" onclick="clearForm()">Clear</button>
+<div class="box" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+<div style="width:64px;height:64px;border-radius:50%;background:#0b4a7a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold" id="profileInitial">A</div>
+<div style="flex:1;min-width:220px"><h3 style="margin:0" id="profileName">Admin</h3></div></div>
+<div class="cards" style="margin-top:15px">
+<div class="card"><b id="tTotal">0</b><br><span>Total Permits</span></div>
+<div class="card"><b id="tApproved" style="color:green">0</b><br><span>Approved</span></div>
+<div class="card"><b id="tPending" style="color:orange">0</b><br><span>Pending</span></div>
+<div class="card"><b id="tFees">₱0</b><br><span>Total Fees Collected</span></div></div>
+<div class="menu" style="margin-top:15px">
+<div class="card" onclick="showPage('newPermit')"><b>📝</b><br><br><b style="font-size:18px">New Permit</b><br><span>Add a new building permit</span></div>
+<div class="card" onclick="showPage('documents')"><b>📂</b><br><br><b style="font-size:18px">Documents</b><br><span>View all recorded permits</span></div>
+<div class="card" onclick="showPage('profile')"><b>👤</b><br><br><b style="font-size:18px">Profile</b><br><span>View your account</span></div>
 </div></div>
-
-<div id="pageDocuments" style="display:none"><div class="box">
-  <h3 style="margin-top:0">Documents</h3>
-  <div style="display:flex;gap:8px;flex-wrap:wrap" id="docTabs">
-    <button class="btn-tab active" onclick="setDocFilter('',this)">All</button>
-    <button class="btn-tab" onclick="setDocFilter('For Approval',this)">For Approval</button>
-    <button class="btn-tab" onclick="setDocFilter('Approved',this)">Approved</button>
-    <button class="btn-tab" onclick="setDocFilter('For Inspection',this)">For Inspection</button>
-    <button class="btn-tab" onclick="setDocFilter('For Releasing',this)">For Releasing</button>
-    <button class="btn-tab" onclick="setDocFilter('Released',this)">Released</button>
-    <button class="btn-tab" onclick="setDocFilter('Pending',this)">Pending</button>
-    <button class="btn-tab" onclick="setDocFilter('__records__',this)" style="background:#0b4a7a;color:#fff">📁 Records</button>
-  </div>
-  <input class="search" id="search" oninput="render()" placeholder="🔍 Search: Name, permit no., barangay..." style="margin-top:10px">
-  <div class="filter-row">
-    <select id="filterStatus" onchange="render()"><option value="">All Status</option></select>
-    <select id="filterBarangay" onchange="render()"><option value="">All Barangay</option></select>
-    <button class="btn-export" onclick="exportCSV()">⬇ Export Excel / CSV</button>
-    <button class="btn-clear" onclick="syncFromSheet()">🔄 Refresh</button>
-  </div>
-  <div style="overflow-x:auto"><table>
-    <thead><tr><th>View</th><th>Permit No.</th><th>Date</th><th>Applicant</th><th>Barangay</th><th>Type</th><th>Status</th><th>Remarks</th><th>Fee</th><th>Inspected By</th><th>Action</th></tr></thead>
-    <tbody id="tbody"></tbody>
-  </table></div>
+<div id="pageNewPermit" style="display:none"><div class="box"><h3 style="margin-top:0">Add New Permit</h3><div class="grid">
+<div><label>Permit No.</label><div style="display:flex;gap:5px"><select id="permitYear"></select><select id="permitMonth"></select><input id="permitSeq" readonly style="background:#eef2f7;font-weight:bold;text-align:center"></div></div>
+<div><label>Date Applied</label><input id="dateApplied" type="date"></div>
+<div><label>Applicant Name *</label><input id="applicant" placeholder="Example: Juan Dela Cruz"></div>
+<div><label>Barangay</label><select id="barangay"></select></div>
+<div><label>Project Type</label><select id="type"></select></div>
+<div><label>Location / Address</label><input id="address" placeholder="Purok, Barangay ..."></div>
+<div><label>Estimated Cost</label><input id="cost" type="number" value="0"></div>
+<div><label>Status</label><select id="status"></select></div>
+<div><label>Remarks</label><select id="remarks"></select></div>
+<div><label>Date Inspected</label><input id="dateInspected" type="date"></div>
+<div><label>Fee Paid</label><input id="fee" type="number" value="0"></div>
+<div><label>Inspected By</label><select id="inspector" onchange="onInspectorChange()"><option>Engr. Jamie T. Pajarillo</option><option value="__ADD__">+ Add New Inspector...</option></select>
+<input id="inspectorCustom" placeholder="Type new inspector name then press ENTER..." style="display:none;margin-top:5px" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmNewInspector()}"></div>
+</div><br><button class="btn-save" onclick="savePermit()">+ Save Permit</button> <button class="btn-clear" onclick="clearForm()">Clear</button>
 </div></div>
-
+<div id="pageDocuments" style="display:none"><div class="box"><h3 style="margin-top:0">Documents</h3>
+<div style="display:flex;gap:8px;flex-wrap:wrap" id="docTabs">
+<button class="btn-tab active" onclick="setDocFilter('',this)">All</button>
+<button class="btn-tab" onclick="setDocFilter('For Approval',this)">For Approval</button>
+<button class="btn-tab" onclick="setDocFilter('Approved',this)">Approved</button>
+<button class="btn-tab" onclick="setDocFilter('For Inspection',this)">For Inspection</button>
+<button class="btn-tab" onclick="setDocFilter('For Releasing',this)">For Releasing</button>
+<button class="btn-tab" onclick="setDocFilter('Released',this)">Released</button>
+<button class="btn-tab" onclick="setDocFilter('Pending',this)">Pending</button>
+<button class="btn-tab" onclick="setDocFilter('__records__',this)" style="background:#0b4a7a;color:#fff">📁 Records</button></div>
+<input class="search" id="search" oninput="render()" placeholder="🔍 Search: Name, permit no., barangay..." style="margin-top:10px">
+<div class="filter-row"><select id="filterStatus" onchange="render()"><option value="">All Status</option></select>
+<select id="filterBarangay" onchange="render()"><option value="">All Barangay</option></select>
+<button class="btn-export" onclick="exportCSV()">⬇ Export Excel / CSV</button><button class="btn-clear" onclick="syncFromSheet()">🔄 Refresh</button></div>
+<div style="overflow-x:auto"><table><thead><tr><th>View</th><th>Permit No.</th><th>Date</th><th>Applicant</th><th>Barangay</th><th>Type</th><th>Status</th><th>Remarks</th><th>Fee</th><th>Inspected By</th><th>Action</th></tr></thead><tbody id="tbody"></tbody></table></div>
+</div></div>
 <div id="pageProfile" style="display:none">
-  <div class="box" style="text-align:center">
-    <div style="width:90px;height:90px;border-radius:50%;background:#0b4a7a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:bold;margin:auto" id="profileInitial2">A</div>
-    <h2 id="profileName2">Admin</h2><p style="color:#666" id="profileMeta2">admin • superadmin</p><p style="color:#666" id="profileEmail2"></p>
-  </div>
-  <div class="box"><h3 style="margin-top:0">My Account</h3>
-    <p><b>Full Name:</b> <span id="profileFullName"></span></p>
-    
-    <p><b>Username:</b> <span id="profileUsername"></span></p>
-    <p><b>Role:</b> <span id="profileRole"></span></p>
-    <p><b>Email:</b> <span id="profileEmail3"></span></p>
-  </div>
-</div>
-</div>
-</div>
-
+<div class="box" style="text-align:center"><div style="width:90px;height:90px;border-radius:50%;background:#0b4a7a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:bold;margin:auto" id="profileInitial2">A</div>
+<h2 id="profileName2">Admin</h2><p style="color:#666" id="profileMeta2">admin • superadmin</p><p style="color:#666" id="profileEmail2"></p></div>
+<div class="box"><h3 style="margin-top:0">My Account</h3>
+<p><b>Full Name:</b> <span id="profileFullName"></span></p><p><b>Username:</b> <span id="profileUsername"></span></p>
+<p><b>Role:</b> <span id="profileRole"></span></p><p><b>Email:</b> <span id="profileEmail3"></span></p></div>
+</div></div></div>
 <div id="viewModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px;z-index:999">
 <div id="viewBox" style="background:#fff;padding:20px;border-radius:10px;width:100%;max-width:700px;max-height:90vh;overflow:auto">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:center;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:15px">
-    <img src="logo.png" style="width:70px;height:70px;object-fit:contain">
-    <div>
-      <p style="margin:0">Republic of the Philippines</p>
-      <p style="margin:0;color:#0b4a7a;font-weight:bold;font-size:16px">MUNICIPAL GOVERNMENT OF CANDONI</p>
-      <p style="margin:0;font-size:13px;white-space:nowrap">Municipal Building, Rizal St., Candoni, Negros Occidental 6110</p>
-      <p style="margin:0"><i>Email Address: meo.candoni@gmail.com</i></p>
-      <p style="margin:0"><i>Contact No.: (+63) 917 115 9145</i></p>
-      <p style="margin:0;font-size:20px;font-family:cursive">Municipal Engineering Office</p>
-    </div>
-    <img src="logo2.png" style="width:70px;height:70px;object-fit:contain">
-  </div>
-  <h3 style="margin-top:0">Permit Details</h3><div id="viewContent"></div><br>
-  <button id="editBtn" onclick="toggleEdit()" style="background:#f59e0b;color:#fff">✏️ Edit</button>
-  <button id="saveBtn" onclick="saveEdit()" style="display:none;background:#22c55e;color:#fff">💾 Save</button>
-  <button onclick="window.print()" style="background:#0b4a7a;color:#fff">🖨 Print</button>
-  <button onclick="closeView()" style="background:#e5e7eb">Close</button>
-</div>
-</div>
-
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:center;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:15px">
+<img src="logo.png" style="width:70px;height:70px;object-fit:contain"><div>
+<p style="margin:0">Republic of the Philippines</p><p style="margin:0;color:#0b4a7a;font-weight:bold;font-size:16px">MUNICIPAL GOVERNMENT OF CANDONI</p>
+<p style="margin:0;font-size:13px;white-space:nowrap">Municipal Building, Rizal St., Candoni, Negros Occidental 6110</p>
+<p style="margin:0"><i>Email Address: meo.candoni@gmail.com</i></p><p style="margin:0"><i>Contact No.: (+63) 917 115 9145</i></p>
+<p style="margin:0;font-size:20px;font-family:cursive">Municipal Engineering Office</p></div>
+<img src="logo2.png" style="width:70px;height:70px;object-fit:contain"></div>
+<h3 style="margin-top:0">Permit Details</h3><div id="viewContent"></div><br>
+<button id="editBtn" onclick="toggleEdit()" style="background:#f59e0b;color:#fff">✏️ Edit</button>
+<button id="saveBtn" onclick="saveEdit()" style="display:none;background:#22c55e;color:#fff">💾 Save</button>
+<button onclick="window.print()" style="background:#0b4a7a;color:#fff">🖨 Print</button>
+<button onclick="closeView()" style="background:#e5e7eb">Close</button>
+</div></div>
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbyAWcPw8GThszRWK-pX1LS3y46lz5RBl-CnPj9IIf6LYKAhuxOMcV1NnKXoXGyN-FvmNA/exec";
 const $=id=>document.getElementById(id);
@@ -247,225 +171,138 @@ const BRGYS=["Agboy","Banga","Cabia-an","Caningay","Gatuslao","Haba","Payauan","
 const TYPES=["Residential","Commercial","Institutional","Renovation","Fence / Others"];
 const STATUSES=["Pending","Approved","For Inspection","Released"];
 const REMARKS=["For Inspection","For Approval","Approved","For Releasing","Released","Pending Requirements","For Compliance","Disapproved","On Hold"];
-let USERS=[],currentUser=null,permits=[],docFilter="";
-let idleTimer=null;
+let USERS=[],currentUser=null,permits=[],docFilter="",idleTimer=null;
 function resetIdleTimer(){if(!currentUser)return;clearTimeout(idleTimer);idleTimer=setTimeout(()=>{alert('Session expired due to inactivity. Please log in again.');logout()},30*60*1000)}
 ['mousemove','keydown','click','touchstart','scroll'].forEach(ev=>document.addEventListener(ev,resetIdleTimer,true));
-function togglePass(id,btn){let inp=$(id);if(!inp)return;inp.type=inp.type==='password'?'text':'password';if(btn)btn.textContent=inp.type==='password'?'👁️':'🙈'}
+function togglePass(id,btn){let i=$(id);if(!i)return;i.type=i.type==='password'?'text':'password';if(btn)btn.textContent=i.type==='password'?'👁️':'🙈'}
 function toast(m){let t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
-function fill(sel,arr){let first=sel.querySelector('option[value=""]');sel.innerHTML=(first?first.outerHTML:'')+arr.map(v=>`<option>${v}</option>`).join('')}
-fill($('barangay'),BRGYS);fill($('filterBarangay'),BRGYS);fill($('type'),TYPES);
-fill($('status'),STATUSES);fill($('filterStatus'),STATUSES);fill($('remarks'),REMARKS);
-function fillYearMonth(){
-  let y=$('permitYear');for(let i=2000;i<=2030;i++)y.add(new Option(i,i));y.value=new Date().getFullYear();
-  let m=$('permitMonth');for(let i=1;i<=12;i++){let v=String(i).padStart(2,'0');m.add(new Option(v,v))}
-  m.value=String(new Date().getMonth()+1).padStart(2,'0');
-}
+function fill(sel,arr){let f=sel.querySelector('option[value=""]');sel.innerHTML=(f?f.outerHTML:'')+arr.map(v=>`<option>${v}</option>`).join('')}
+fill($('barangay'),BRGYS);fill($('filterBarangay'),BRGYS);fill($('type'),TYPES);fill($('status'),STATUSES);fill($('filterStatus'),STATUSES);fill($('remarks'),REMARKS);
+function fillYearMonth(){let y=$('permitYear');for(let i=2000;i<=2030;i++)y.add(new Option(i,i));y.value=new Date().getFullYear();let m=$('permitMonth');for(let i=1;i<=12;i++){let v=String(i).padStart(2,'0');m.add(new Option(v,v))}m.value=String(new Date().getMonth()+1).padStart(2,'0')}
 fillYearMonth();$('dateApplied').valueAsDate=new Date();
-function showPage(page){
-  try{sessionStorage.setItem('candoniPage',page)}catch(e){}
-  if($('mainHeader'))$('mainHeader').style.display=(page==='dashboard')?'flex':'none';
-  if($('backBtn'))$('backBtn').style.display=(page==='dashboard')?'none':'inline-block';
-  ['pageDashboard','pageNewPermit','pageDocuments','pageProfile'].forEach(id=>{$(id).style.display='none'});
-  if(page==='dashboard'){$('pageDashboard').style.display='block';updateDashboard()}
-  if(page==='newPermit'){$('pageNewPermit').style.display='block';autoSeq();restoreDraft();setTimeout(()=>$('applicant').focus(),100)}
-  if(page==='documents'){$('pageDocuments').style.display='block';render()}
-  if(page==='profile'){$('pageProfile').style.display='block';updateProfile()}
-  window.scrollTo(0,0);
-}
-function updateDashboard(){
-if(!currentUser)return;
-let firstName=String(currentUser.name||currentUser.username||'Admin').trim().split(' ')[0];
-$('profileName').textContent=firstName;
-if($('profileMeta'))$('profileMeta').style.display='none';
-if($('profileEmail'))$('profileEmail').style.display='none';
-$('profileInitial').textContent=firstName.charAt(0).toUpperCase();
-$('tTotal').textContent=permits.length;
-$('tApproved').textContent=permits.filter(p=>p.status=='Approved').length;
+function showPage(page){try{sessionStorage.setItem('candoniPage',page)}catch(e){}
+if($('mainHeader'))$('mainHeader').style.display=page==='dashboard'?'flex':'none';
+if($('backBtn'))$('backBtn').style.display=page==='dashboard'?'none':'inline-block';
+['pageDashboard','pageNewPermit','pageDocuments','pageProfile'].forEach(id=>$(id).style.display='none');
+if(page==='dashboard'){$('pageDashboard').style.display='block';updateDashboard()}
+if(page==='newPermit'){$('pageNewPermit').style.display='block';autoSeq();restoreDraft();setTimeout(()=>$('applicant').focus(),100)}
+if(page==='documents'){$('pageDocuments').style.display='block';render()}
+if(page==='profile'){$('pageProfile').style.display='block';updateProfile()}window.scrollTo(0,0)}
+function updateDashboard(){if(!currentUser)return;let f=String(currentUser.name||currentUser.username||'Admin').trim().split(' ')[0];
+$('profileName').textContent=f;$('profileInitial').textContent=f.charAt(0).toUpperCase();
+$('tTotal').textContent=permits.length;$('tApproved').textContent=permits.filter(p=>p.status=='Approved').length;
 $('tPending').textContent=permits.filter(p=>p.status=='Pending').length;
-$('tFees').textContent='₱'+permits.reduce((s,p)=>s+(+p.fee||0),0).toLocaleString();
-}
-function updateProfile(){
-if(!currentUser)return;let n=currentUser.name||currentUser.username;
-let firstName=String(n).trim().split(' ')[0];
-$('profileName2').textContent=firstName;
-if($('profileMeta2'))$('profileMeta2').style.display='none';
-$('profileEmail2').textContent=currentUser.email||'';$('profileInitial2').textContent=firstName.charAt(0).toUpperCase();
-$('profileFullName').textContent=n;$('profileUsername').textContent=currentUser.username;
-$('profileRole').textContent=currentUser.role;$('profileEmail3').textContent=currentUser.email||'Not provided';
-}function setDocFilter(f,btn){docFilter=f;document.querySelectorAll('#docTabs .btn-tab').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');render()}
-async function loadUsers(){USERS=[];return USERS}
-async function doLogin(){
-  let u=$('loginUser').value.trim(),p=$('loginPass').value;
-  if(!u||!p){$('loginError').textContent="Please enter username and password.";return}
-  $('loginError').textContent="Checking...";
-  try{
-    let r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify({type:"login",username:u,password:p})});
-    let d=await r.json();
-    if(!d.ok){$('loginError').textContent="Incorrect username or password";return}
-    currentUser=d.user;
-    try{localStorage.removeItem("candoniUser")}catch(e){}
-    sessionStorage.setItem("candoniUser",JSON.stringify(currentUser));
-    sessionStorage.setItem('candoniPage','dashboard');
-    $('loginScreen').style.display='none';$('app').style.display='block';$('loading').style.display='flex';
-    resetIdleTimer();await syncFromSheet();showPage('dashboard');
-    $('app').style.visibility='visible';$('loading').style.display='none';
-  }catch(e){$('loginError').textContent="Failed to connect. Try again.";$('loading').style.display='none'}
-}
-function logout(){
-  try{sessionStorage.removeItem("candoniUser");sessionStorage.removeItem('candoniPage');sessionStorage.removeItem('candoniDraft');localStorage.removeItem("candoniUser")}catch(e){}
-  currentUser=null;clearTimeout(idleTimer);location.reload();
-}
-function toggleReg(){let b=$('regBox');b.style.display=b.style.display==='none'?'block':'none'}
-async function sendCode(){
-  let n=$('regName').value.trim(),e=$('regEmail').value.trim(),u=$('regUser').value.trim(),p=$('regPass').value;
-  if(!n||!e||!u||!p){$('loginError').textContent="Please complete all fields! Email is required.";return}
-  if(p.length<8){$('loginError').textContent="Password must be at least 8 characters.";return}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){$('loginError').textContent="Please enter a valid email address!";return}
-  $('loginError').textContent="Sending code to "+e+"... Please wait.";
-  try{
-    let r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify({type:"sendCode",email:e,username:u})});
-    let t=await r.text();
-    if(t==="EXISTS"){$('loginError').textContent="Username or Email already exists!";return}
-    if(t==="WAIT"){$('loginError').textContent="Please wait 1 minute before requesting a new code.";return}
-    if(t!=="OK"){$('loginError').textContent="Failed: "+t;return}
-    $('loginError').textContent="Code sent! Check your email / Spam folder.";$('codeBox').style.display='block';
-  }catch(err){$('loginError').textContent="Failed to send code. Try again."}
-}
-async function doRegister(){
-  let n=$('regName').value.trim(),e=$('regEmail').value.trim(),u=$('regUser').value.trim(),p=$('regPass').value,c=$('regCode').value.trim();
-  if(p.length<8){$('loginError').textContent="Password must be at least 8 characters.";return}
-  if(!c||c.length!==6){$('loginError').textContent="Please enter the 6-digit code!";return}
-  let r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify({type:"register",username:u,password:p,name:n,email:e,code:c,role:"staff"})});
-  let t=await r.text();
-  if(t==="WRONG_CODE"){$('loginError').textContent="Wrong or expired code!";return}
-  if(t!=="OK"){$('loginError').textContent="Failed: "+t;return}
-  $('loginError').textContent="Registered successfully! You can now log in.";$('regBox').style.display='none';$('codeBox').style.display='none';
-}
+$('tFees').textContent='₱'+permits.reduce((s,p)=>s+(+p.fee||0),0).toLocaleString()}
+function updateProfile(){if(!currentUser)return;let n=currentUser.name||currentUser.username,f=String(n).trim().split(' ')[0];
+$('profileName2').textContent=f;$('profileMeta2').style.display='none';$('profileEmail2').textContent=currentUser.email||'';
+$('profileInitial2').textContent=f.charAt(0).toUpperCase();$('profileFullName').textContent=n;
+$('profileUsername').textContent=currentUser.username;$('profileRole').textContent=currentUser.role;$('profileEmail3').textContent=currentUser.email||'Not provided'}
+function setDocFilter(f,btn){docFilter=f;document.querySelectorAll('#docTabs .btn-tab').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');render()}
+async function doLogin(){let u=$('loginUser').value.trim(),p=$('loginPass').value;
+if(!u||!p){$('loginError').textContent="Please enter username and password.";return}
+$('loginError').textContent="Checking...";
+try{let r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify({type:"login",username:u,password:p})});let d=await r.json();
+if(!d.ok){$('loginError').textContent="Incorrect username or password";return}
+currentUser=d.user;try{localStorage.removeItem("candoniUser")}catch(e){}
+sessionStorage.setItem("candoniUser",JSON.stringify(currentUser));sessionStorage.setItem('candoniPage','dashboard');
+$('loginScreen').style.display='none';$('app').style.display='block';$('loading').style.display='flex';
+resetIdleTimer();await syncFromSheet();showPage('dashboard');$('app').style.visibility='visible';$('loading').style.display='none';
+}catch(e){$('loginError').textContent="Failed to connect. Try again.";$('loading').style.display='none'}}
+function logout(){try{sessionStorage.clear();localStorage.removeItem("candoniUser")}catch(e){}currentUser=null;clearTimeout(idleTimer);location.reload()}
+function toggleReg(){let b=$('regBox');b.style.display=b.style.display==='none'?'block':'none';if(b.style.display==='block')$('forgotBox').style.display='none'}
+function toggleForgot(){let b=$('forgotBox');b.style.display=b.style.display==='none'?'block':'none';if(b.style.display==='block')$('regBox').style.display='none'}
+async function sendCode(){let n=$('regName').value.trim(),e=$('regEmail').value.trim(),u=$('regUser').value.trim(),p=$('regPass').value;
+if(!n||!e||!u||!p){$('loginError').textContent="Please complete all fields! Email is required.";return}
+if(p.length<8){$('loginError').textContent="Password must be at least 8 characters.";return}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){$('loginError').textContent="Please enter a valid email address!";return}
+$('loginError').textContent="Sending code to "+e+"... Please wait.";
+try{let r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify({type:"sendCode",email:e,username:u})});let t=await r.text();
+if(t==="EXISTS"){$('loginError').textContent="Username or Email already exists!";return}
+if(t==="WAIT"){$('loginError').textContent="Please wait 1 minute before requesting a new code.";return}
+if(t!=="OK"){$('loginError').textContent="Failed: "+t;return}
+$('loginError').textContent="Code sent! Check your email / Spam folder.";$('codeBox').style.display='block';
+}catch(err){$('loginError').textContent="Failed to send code. Try again."}}
+async function doRegister(){let n=$('regName').value.trim(),e=$('regEmail').value.trim(),u=$('regUser').value.trim(),p=$('regPass').value,c=$('regCode').value.trim();
+if(p.length<8){$('loginError').textContent="Password must be at least 8 characters.";return}
+if(!c||c.length!==6){$('loginError').textContent="Please enter the 6-digit code!";return}
+let r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify({type:"register",username:u,password:p,name:n,email:e,code:c,role:"staff"})});let t=await r.text();
+if(t==="WRONG_CODE"){$('loginError').textContent="Wrong or expired code!";return}
+if(t!=="OK"){$('loginError').textContent="Failed: "+t;return}
+$('loginError').textContent="Registered successfully! You can now log in.";$('regBox').style.display='none';$('codeBox').style.display='none'}
+async function sendForgotCode(){let u=$('fpUser').value.trim(),e=$('fpEmail').value.trim(),p=$('fpPass').value;
+if(!u||!e||!p){$('loginError').textContent="Please complete Username, Email and New Password.";return}
+if(p.length<8){$('loginError').textContent="Password must be at least 8 characters.";return}
+$('loginError').textContent="Sending code to "+e+"... Please wait.";
+try{let r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify({type:"sendForgotCode",email:e,username:u})});let t=await r.text();
+if(t==="WAIT"){$('loginError').textContent="Please wait 1 minute before requesting a new code.";return}
+if(t!=="OK"){$('loginError').textContent="Failed: "+t;return}
+$('loginError').textContent="Code sent! Check your email / Spam folder.";$('fpCodeBox').style.display='block';
+}catch(err){$('loginError').textContent="Failed to send code. Try again."}}
+async function doResetPassword(){let u=$('fpUser').value.trim(),e=$('fpEmail').value.trim(),p=$('fpPass').value,c=$('fpCode').value.trim();
+if(p.length<8){$('loginError').textContent="Password must be at least 8 characters.";return}
+if(!c||c.length!==6){$('loginError').textContent="Please enter the 6-digit code!";return}
+try{let r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify({type:"resetPassword",username:u,email:e,password:p,code:c})});let t=await r.text();
+if(t==="WRONG_CODE"){$('loginError').textContent="Wrong or expired code!";return}
+if(t!=="OK"){$('loginError').textContent="Failed: "+t;return}
+$('loginError').textContent="Password reset successfully! You can now log in.";$('forgotBox').style.display='none';$('fpCodeBox').style.display='none';
+}catch(err){$('loginError').textContent="Failed to reset. Try again."}}
 function getPermitNo(){return "BP-"+$('permitYear').value+"-"+$('permitMonth').value+"-"+$('permitSeq').value}
-function autoSeq(){
-  let pre="BP-"+$('permitYear').value+"-"+$('permitMonth').value+"-",max=0;
-  permits.forEach(p=>{if(p.permitNo&&String(p.permitNo).startsWith(pre)){let n=parseInt(String(p.permitNo).split("-")[3]);if(n>max)max=n}});
-  $('permitSeq').value=String(max+1).padStart(3,'0');
-}
+function autoSeq(){let pre="BP-"+$('permitYear').value+"-"+$('permitMonth').value+"-",max=0;
+permits.forEach(p=>{if(p.permitNo&&String(p.permitNo).startsWith(pre)){let n=parseInt(String(p.permitNo).split("-")[3]);if(n>max)max=n}});
+$('permitSeq').value=String(max+1).padStart(3,'0')}
 $('permitYear').onchange=autoSeq;$('permitMonth').onchange=autoSeq;
 function onInspectorChange(){let s=$('inspector'),c=$('inspectorCustom');c.style.display=s.value==="__ADD__"?"block":"none";if(s.value==="__ADD__")c.focus()}
-function confirmNewInspector(){
-  let s=$('inspector'),c=$('inspectorCustom'),n=c.value.trim();if(!n)return;
-  let o=new Option(n,n);s.insertBefore(o,s.options[s.options.length-1]);s.value=n;c.value='';c.style.display='none';
-}
-function getFiltered(){
-  let q=$('search').value.toLowerCase(),fS=$('filterStatus').value,fB=$('filterBarangay').value;
-  return permits.filter(p=>(!fS||p.status===fS)&&(!fB||p.barangay===fB)&&(!docFilter||p.remarks===docFilter||p.status===docFilter)&&(!q||JSON.stringify(p).toLowerCase().includes(q)));
-}
-function render(){
-  let list=getFiltered();
-  if(docFilter==='__records__')list=permits.filter(p=>p.status=='Approved'||p.status=='Released');
-  $('tTotal').textContent=permits.length;
-  $('tApproved').textContent=permits.filter(p=>p.status=='Approved').length;
-  $('tPending').textContent=permits.filter(p=>p.status=='Pending').length;
-  $('tFees').textContent='₱'+permits.reduce((s,p)=>s+(+p.fee||0),0).toLocaleString();
-  $('tbody').innerHTML=list.map(p=>{
-    let i=permits.indexOf(p);
-    return `<tr><td><button onclick="viewPermit(${i})">👁 View</button></td><td>${esc(p.permitNo)}</td><td>${esc(p.date||'')}</td><td>${esc(p.applicant)}</td><td>${esc(p.barangay)}</td><td>${esc(p.type)}</td><td>${esc(p.status)}</td><td>${esc(p.remarks||'')}</td><td>₱${esc(p.fee)}</td><td>${esc(p.inspector||'')}</td><td>${docFilter==='__records__'?'🔒':`<button onclick="delPermit(${i})">❌</button>`}</td></tr>`;
-  }).join('')||'<tr><td colspan=11 style="text-align:center">No records yet</td></tr>';
-  if($('pageDashboard').style.display!=='none')updateDashboard();
-}
-function exportCSV(){
-  let list=getFiltered();if(!list.length)return alert('No records');
-  let csv="Permit No.,Date,Applicant,Barangay,Type,Status,Remarks,Fee,Inspected By,Date Inspected\n";
-  list.forEach(p=>{csv+=[p.permitNo,p.date||'',p.applicant,p.barangay,p.type,p.status,p.remarks||'',p.fee||'',p.inspector||'',p.dateInspected||''].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')+"\n"});
-  let a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:'text/csv'}));
-  a.download="Building-Permits-Candoni.csv";a.click();
-}
-async function syncFromSheet(){
-  try{
-    let r=await fetch(SHEET_URL+"?action=getPermits&token="+encodeURIComponent(currentUser.token||""));
-    let d=await r.json();if(Array.isArray(d))permits=d;
-    $('statusBadge').textContent='ONLINE';$('syncStatus').textContent='● SYNCED';render();autoSeq();
-  }catch(e){$('statusBadge').textContent='OFFLINE';$('statusBadge').style.background="#ef4444";render();autoSeq()}
-}
-async function savePermit(){
-  let ins=$('inspector').value;
-  if(ins==="__ADD__"){confirmNewInspector();ins=$('inspector').value}
-  let p={permitNo:getPermitNo(),date:$('dateApplied').value,applicant:$('applicant').value.trim(),barangay:$('barangay').value,type:$('type').value,address:$('address').value,cost:$('cost').value,status:$('status').value,remarks:$('remarks').value,dateInspected:$('dateInspected').value,fee:$('fee').value,inspector:ins};
-  if(!p.applicant)return alert('Please enter Applicant Name');
-  if(+p.cost<0||+p.fee<0)return alert('Cost and Fee cannot be negative');
-  try{
-    let r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({action:"savePermit",token:currentUser.token,...p})});
-    let t=await r.text();
-    if(t==="DUPLICATE")return alert('Permit No. already exists. Please refresh.');
-    if(t!=="OK")return alert('Failed to save: '+t);
-    permits.unshift(p);render();autoSeq();clearForm();
-    try{sessionStorage.removeItem('candoniDraft')}catch(e){}
-    toast('Saved!');alert('Saved!');showPage('documents');
-  }catch(e){alert('Failed to save. Check your connection.')}
-}
-async function delPermit(i){
-  if(!currentUser||currentUser.role!=="superadmin"){alert("Only Admin can delete!");return}
-  if(!confirm('Delete this record?'))return;
-  try{
-    let r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({action:"deletePermit",token:currentUser.token,permitNo:permits[i].permitNo})});
-    let t=await r.text();if(t!=="OK")return alert('Failed to delete: '+t);
-    permits.splice(i,1);render();autoSeq();
-  }catch(e){alert('Failed to delete. Check your connection.')}
-}
-function clearForm(){
-  ['applicant','address','cost','fee','dateInspected'].forEach(id=>{$(id).value=id==='cost'||id==='fee'?'0':''});
-  $('dateApplied').valueAsDate=new Date();$('status').value='Pending';$('remarks').value='For Inspection';
-  try{sessionStorage.removeItem('candoniDraft')}catch(e){}
-}
-function viewPermit(i){
-  let p=permits[i];if(!p)return;window._viewI=i;
-  $('viewContent').innerHTML='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">'+
-    [["Permit No.","permitNo"],["Applicant","applicant"],["Date","date"],["Barangay","barangay"],["Type","type"],["Address","address"],["Cost","cost"],["Status","status"],["Remarks","remarks"],["Date Inspected","dateInspected"],["Fee","fee"],["Inspected By","inspector"]]
-    .map(a=>`<div><b style="font-size:13px">${a[0]}</b><br><input class="viewInput" data-key="${a[1]}" value="${esc(p[a[1]]||'')}" disabled style="width:100%;padding:8px;border:1px solid #d1d5db;border-radius:8px;background:#f1f5f9;box-sizing:border-box;margin-top:4px;font-size:14px"></div>`).join('')+'</div>';
-  if($('editBtn'))$('editBtn').style.display='inline-block';
-  if($('saveBtn'))$('saveBtn').style.display='none';
-  $('viewModal').style.display='flex';
-}
-function toggleEdit(){
-  document.querySelectorAll('.viewInput').forEach(x=>{x.disabled=false;x.style.background='#fff'});
-  $('editBtn').style.display='none';$('saveBtn').style.display='inline-block';
-}
-function saveEdit(){
-  let p=permits[window._viewI];if(!p)return;
-  document.querySelectorAll('.viewInput').forEach(x=>{p[x.dataset.key]=x.value});
-  try{if(typeof savePermits==='function')savePermits()}catch(e){}
-  try{if(typeof save==='function')save()}catch(e){}
-  try{if(typeof syncToSheet==='function')syncToSheet()}catch(e){}
-  render();viewPermit(window._viewI);toast('Saved!');alert('Saved!');
-}
+function confirmNewInspector(){let s=$('inspector'),c=$('inspectorCustom'),n=c.value.trim();if(!n)return;
+let o=new Option(n,n);s.insertBefore(o,s.options[s.options.length-1]);s.value=n;c.value='';c.style.display='none'}
+function getFiltered(){let q=$('search').value.toLowerCase(),fS=$('filterStatus').value,fB=$('filterBarangay').value;
+return permits.filter(p=>(!fS||p.status===fS)&&(!fB||p.barangay===fB)&&(!docFilter||p.remarks===docFilter||p.status===docFilter)&&(!q||JSON.stringify(p).toLowerCase().includes(q)))}
+function render(){let list=getFiltered();if(docFilter==='__records__')list=permits.filter(p=>p.status=='Approved'||p.status=='Released');
+$('tTotal').textContent=permits.length;$('tApproved').textContent=permits.filter(p=>p.status=='Approved').length;
+$('tPending').textContent=permits.filter(p=>p.status=='Pending').length;
+$('tFees').textContent='₱'+permits.reduce((s,p)=>s+(+p.fee||0),0).toLocaleString();
+$('tbody').innerHTML=list.map(p=>{let i=permits.indexOf(p);
+return `<tr><td><button onclick="viewPermit(${i})">👁 View</button></td><td>${esc(p.permitNo)}</td><td>${esc(p.date||'')}</td><td>${esc(p.applicant)}</td><td>${esc(p.barangay)}</td><td>${esc(p.type)}</td><td>${esc(p.status)}</td><td>${esc(p.remarks||'')}</td><td>₱${esc(p.fee)}</td><td>${esc(p.inspector||'')}</td><td>${docFilter==='__records__'?'🔒':`<button onclick="delPermit(${i})">❌</button>`}</td></tr>`}).join('')||'<tr><td colspan=11 style="text-align:center">No records yet</td></tr>';
+if($('pageDashboard').style.display!=='none')updateDashboard()}
+function exportCSV(){let list=getFiltered();if(!list.length)return alert('No records');
+let csv="Permit No.,Date,Applicant,Barangay,Type,Status,Remarks,Fee,Inspected By,Date Inspected\n";
+list.forEach(p=>{csv+=[p.permitNo,p.date||'',p.applicant,p.barangay,p.type,p.status,p.remarks||'',p.fee||'',p.inspector||'',p.dateInspected||''].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')+"\n"});
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:'text/csv'}));a.download="Building-Permits-Candoni.csv";a.click()}
+async function syncFromSheet(){try{let r=await fetch(SHEET_URL+"?action=getPermits&token="+encodeURIComponent(currentUser.token||""));
+let d=await r.json();if(Array.isArray(d))permits=d;$('statusBadge').textContent='ONLINE';render();autoSeq();
+}catch(e){$('statusBadge').textContent='OFFLINE';$('statusBadge').style.background="#ef4444";render();autoSeq()}}
+async function savePermit(){let ins=$('inspector').value;if(ins==="__ADD__"){confirmNewInspector();ins=$('inspector').value}
+let p={permitNo:getPermitNo(),date:$('dateApplied').value,applicant:$('applicant').value.trim(),barangay:$('barangay').value,type:$('type').value,address:$('address').value,cost:$('cost').value,status:$('status').value,remarks:$('remarks').value,dateInspected:$('dateInspected').value,fee:$('fee').value,inspector:ins};
+if(!p.applicant)return alert('Please enter Applicant Name');if(+p.cost<0||+p.fee<0)return alert('Cost and Fee cannot be negative');
+try{let r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({action:"savePermit",token:currentUser.token,...p})});let t=await r.text();
+if(t==="DUPLICATE")return alert('Permit No. already exists. Please refresh.');if(t!=="OK")return alert('Failed to save: '+t);
+permits.unshift(p);render();autoSeq();clearForm();try{sessionStorage.removeItem('candoniDraft')}catch(e){}
+toast('Saved!');alert('Saved!');showPage('documents');}catch(e){alert('Failed to save. Check your connection.')}}
+async function delPermit(i){if(!currentUser||currentUser.role!=="superadmin"){alert("Only Admin can delete!");return}
+if(!confirm('Delete this record?'))return;
+try{let r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({action:"deletePermit",token:currentUser.token,permitNo:permits[i].permitNo})});
+let t=await r.text();if(t!=="OK")return alert('Failed to delete: '+t);permits.splice(i,1);render();autoSeq();
+}catch(e){alert('Failed to delete. Check your connection.')}}
+function clearForm(){['applicant','address','cost','fee','dateInspected'].forEach(id=>$(id).value=id==='cost'||id==='fee'?'0':'');
+$('dateApplied').valueAsDate=new Date();$('status').value='Pending';$('remarks').value='For Inspection';
+try{sessionStorage.removeItem('candoniDraft')}catch(e){}}
+function viewPermit(i){let p=permits[i];if(!p)return;window._viewI=i;
+$('viewContent').innerHTML='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">'+
+[["Permit No.","permitNo"],["Applicant","applicant"],["Date","date"],["Barangay","barangay"],["Type","type"],["Address","address"],["Cost","cost"],["Status","status"],["Remarks","remarks"],["Date Inspected","dateInspected"],["Fee","fee"],["Inspected By","inspector"]]
+.map(a=>`<div><b style="font-size:13px">${a[0]}</b><br><input class="viewInput" data-key="${a[1]}" value="${esc(p[a[1]]||'')}" disabled style="width:100%;padding:8px;border:1px solid #d1d5db;border-radius:8px;background:#f1f5f9;margin-top:4px"></div>`).join('')+'</div>';
+$('editBtn').style.display='inline-block';$('saveBtn').style.display='none';$('viewModal').style.display='flex'}
+function toggleEdit(){document.querySelectorAll('.viewInput').forEach(x=>{x.disabled=false;x.style.background='#fff'});
+$('editBtn').style.display='none';$('saveBtn').style.display='inline-block'}
+function saveEdit(){let p=permits[window._viewI];if(!p)return;
+document.querySelectorAll('.viewInput').forEach(x=>p[x.dataset.key]=x.value);render();viewPermit(window._viewI);toast('Saved!');alert('Saved!')}
 function closeView(){$('viewModal').style.display='none'}
-
-// Draft autosave: refresh = kept, close tab = cleared (sessionStorage)
 const DRAFT_IDS=['dateApplied','applicant','barangay','type','address','cost','status','remarks','dateInspected','fee','inspector'];
-function saveDraft(){
-  try{let d={};DRAFT_IDS.forEach(id=>{if($(id))d[id]=$(id).value});sessionStorage.setItem('candoniDraft',JSON.stringify(d))}catch(e){}
-}
-function restoreDraft(){
-  try{
-    let d=JSON.parse(sessionStorage.getItem('candoniDraft')||'null');if(!d)return;
-    DRAFT_IDS.forEach(id=>{if($(id)&&d[id]!==undefined&&d[id]!=='')$(id).value=d[id]});
-  }catch(e){}
-}
+function saveDraft(){try{let d={};DRAFT_IDS.forEach(id=>{if($(id))d[id]=$(id).value});sessionStorage.setItem('candoniDraft',JSON.stringify(d))}catch(e){}}
+function restoreDraft(){try{let d=JSON.parse(sessionStorage.getItem('candoniDraft')||'null');if(!d)return;
+DRAFT_IDS.forEach(id=>{if($(id)&&d[id])$(id).value=d[id]})}catch(e){}}
 DRAFT_IDS.forEach(id=>{if($(id))$(id).addEventListener('input',saveDraft)});
-
 let savedUser=sessionStorage.getItem("candoniUser")||localStorage.getItem("candoniUser");
-if(savedUser){
-  try{currentUser=JSON.parse(savedUser)}catch(e){}
-  if(currentUser&&currentUser.token){
-    $('loginScreen').style.display='none';$('app').style.display='block';$('loading').style.display='flex';
-    resetIdleTimer();
-    syncFromSheet().then(()=>{
-      showPage(sessionStorage.getItem('candoniPage')||'dashboard');
-      $('app').style.visibility='visible';$('loading').style.display='none';
-    });
-  }
-}
-autoSeq();
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
-</script>
-</body>
-</html>
+if(savedUser){try{currentUser=JSON.parse(savedUser)}catch(e){}
+if(currentUser&&currentUser.token){$('loginScreen').style.display='none';$('app').style.display='block';$('loading').style.display='flex';
+resetIdleTimer();syncFromSheet().then(()=>{showPage(sessionStorage.getItem('candoniPage')||'dashboard');$('app').style.visibility='visible';$('loading').style.display='none'})}}
+autoSeq();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
