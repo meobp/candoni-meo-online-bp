@@ -507,7 +507,7 @@ else{if(locCodes.city&&!locCache.brgys[locCodes.city]){list=['Loading...'];loadB
 else list=locCodes.city?locCache.brgys[locCodes.city].map(x=>x.name):[]}
 if(window.locQuery){let q=window.locQuery.toLowerCase();list=list.filter(v=>v.toLowerCase().includes(q))}
 $('locList').innerHTML=list.map(v=>'<div class="loc-item" data-step="'+locStep+'" data-val="'+esc(v)+'" style="padding:10px 12px;border-bottom:1px solid #f1f5f9;cursor:pointer;display:flex;justify-content:space-between"><span>'+esc(locStep===3?'Brgy. '+v:v)+'</span><span>›</span></div>').join('')||'<div style="padding:12px">No data</div>';
-let prev=locSel.brgy?'Brgy. '+locSel.brgy+', '+locSel.city+', '+locSel.province+', '+locSel.nation':
+let prev=locSel.brgy?"Brgy. "+locSel.brgy+", "+locSel.city+", "+locSel.province+", "+locSel.nation":
 locSel.city?locSel.city+', '+locSel.province+', '+locSel.nation:
 locSel.province?locSel.province+', '+locSel.nation:locSel.nation;
 $('locPreview').textContent=prev?'Selected: '+prev:''}
