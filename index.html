@@ -329,7 +329,7 @@ async function enterApp(page){$('loginScreen').style.display='none';$('app').sty
 resetIdleTimer();await syncFromSheet();showPage(page||'dashboard');$('app').style.visibility='visible';$('loading').style.display='none'}
 function logout(){try{localStorage.removeItem('candoniUser');localStorage.removeItem('candoniPage')}catch(e){}
 currentUser=null;clearTimeout(idleTimer);location.reload()}
-  async function sendCode(){let n=$('regName').value.trim(),e=$('regEmail').value.trim(),u=$('regUser').value.trim(),p=$('regPass').value;
+async function sendCode(){let n=$('regName').value.trim(),e=$('regEmail').value.trim(),u=$('regUser').value.trim(),p=$('regPass').value;
 if(!n||!e||!u||!p){$('loginError').textContent='Please complete all fields! Email is required.';return}
 if(p.length<8){$('loginError').textContent='Password must be at least 8 characters.';return}
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){$('loginError').textContent='Please enter a valid email address!';return}
