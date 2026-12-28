@@ -350,67 +350,7 @@ document.querySelectorAll('#docTabs .btn-tab').forEach(b=>b.classList.toggle('ac
 function setDocFilter(f,btn){docFilter=normFilter(f);
 if($('search'))$('search').value='';if($('filterStatus'))$('filterStatus').value='';if($('filterBarangay'))$('filterBarangay').value='';
 document.querySelectorAll('#docTabs .btn-tab').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');render()}
-function getFiltered(){let q=$('search')?$('search').value.toLowerCase():'',fS=$('filterStatus').value,fB=$('filterBarangay').value;
-return permits.filter(p=>{
-if(fS&&p.status!==fS)return false;if(fB&&p.barangay!==fB)return false;
-if(docFilter==='__PENDING__'){if(['Approved','Released','Disapproved'].includes(p.status)||p.remarks==='Disapproved')return false}
-else if(docFilter==='__REJECTED__'){if(!(p.remarks==='Disapproved'||p.status==='Disapproved'))return false}
-else if(docFilter.startsWith('__TYPE__')){if(p.type!==docFilter.replace('__TYPE__',''))return false}
-else if(docFilter.startsWith('__MONTH__')){let ym=docFilter.replace('__MONTH__','').split('-'),d=new Date(p.date);
-if(!(d.getFullYear()==ym[0]&&d.getMonth()+1==ym[1]))return false}
-else if(docFilter){if(!(p.remarks===docFilter||p.status===docFilter))return false}
-if(q&&!JSON.stringify(p).toLowerCase().includes(q))return false;return true})}
-function render(){let list=getFiltered();
-$('tbody').innerHTML=list.map(p=>{let i=permits.indexOf(p);
-return '<tr><td><button onclick="viewPermit('+i+')">View</button></td><td>'+esc(p.permitNo)+'</td><td>'+esc(p.date||'')+'</td><td>'+esc(p.applicant)+'</td><td>'+esc(p.barangay)+'</td><td>'+esc(p.type)+'</td><td>'+statusPill(p.status)+'</td><td>'+esc(p.remarks||'')+'</td><td>₱'+esc(p.fee)+'</td><td>'+esc(p.inspector||'')+'</td><td><button onclick="viewPermit('+i+');setTimeout(toggleEdit,100)">Edit</button> <button onclick="delPermit('+i+')">Delete</button></td></tr>'}).join('')||'<tr><td colspan=11 style="text-align:center">No records yet</td></tr>';
-if($('pageDashboard').style.display!=='none')updateDashboard()}
-function exportCSV(){let list=getFiltered();if(!list.length)return alert('No records');
-let csv='Permit No.,Date,Applicant,Barangay,Type,Status,Remarks,Fee,Inspected By,Date Inspected\n';
-list.forEach(p=>{csv+=[p.permitNo,p.date||'',p.applicant,p.barangay,p.type,p.status,p.remarks||'',p.fee||'',p.inspector||'',p.dateInspected||'']
-.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')+'\n'});
-let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv'}));
-a.download='Building-Permits-Candoni.csv';a.click()}
-async function syncFromSheet(){try{let r=await fetch(SHEET_URL+'?action=getPermits&token='+encodeURIComponent((currentUser&&currentUser.token)||''));
-let d=await r.json();if(Array.isArray(d))permits=d;
-$('statusBadge').textContent='ONLINE';$('statusBadge').style.background='#22c55e';
-}catch(e){$('statusBadge').textContent='OFFLINE';$('statusBadge').style.background='#ef4444'}
-render();autoSeq();updateDashboard()}
-function clearForm(){['applicant','address'].forEach(id=>$(id).value='');
-$('cost').value='0';$('fee').value='0';$('dateInspected').value='';$('dateApplied').valueAsDate=new Date();
-$('barangay').selectedIndex=0;$('type').selectedIndex=0;$('status').selectedIndex=0;$('remarks').selectedIndex=0;
-$('inspector').selectedIndex=0;$('inspectorCustom').value='';$('inspectorCustom').style.display='none';
-try{sessionStorage.removeItem('candoniDraft')}catch(e){}
-locSel={nation:'',province:'',city:'',brgy:''};locStep=0;autoSeq();$('applicant').focus()}
-async function savePermit(){if(window.isSaving)return;
-let today=new Date().toISOString().split('T')[0];
-if($('dateInspected').value&&$('dateInspected').value>today)return alert('Date Inspected cannot be in the future.');
-if($('dateApplied').value&&$('dateApplied').value>today)return alert('Date Applied cannot be in the future.');
-let ins=$('inspector').value;
-if(ins==='__ADD__'){if(!$('inspectorCustom').value.trim()){alert('Please enter Inspector Name.');$('inspectorCustom').focus();return}
-confirmNewInspector();ins=$('inspector').value}
-autoSeq();
-let p={permitNo:getPermitNo(),date:$('dateApplied').value,applicant:$('applicant').value.trim(),
-barangay:$('barangay').value,type:$('type').value,address:$('address').value.trim(),cost:$('cost').value,
-status:$('status').value,remarks:$('remarks').value,dateInspected:$('dateInspected').value,fee:$('fee').value,inspector:ins};
-if(!p.date)return alert('Please enter Date Applied.');
-if(!p.applicant||p.applicant.length<3)return alert('Please enter full Applicant Name.');
-if(!p.barangay)return alert('Please select Barangay.');
-if(!p.type)return alert('Please select Project Type.');
-if(!p.status)return alert('Please select Status.');
-if(!p.address||!p.address.includes('Brgy.'))return alert('Please select Location from the picker.');
-if(!p.remarks)return alert('Please select Remarks.');
-if(p.cost===''||isNaN(+p.cost)||+p.cost<0)return alert('Please enter a valid Cost.');
-if(p.fee===''||isNaN(+p.fee)||+p.fee<0)return alert('Please enter a valid Fee.');
-if(permits.some(x=>x.permitNo===p.permitNo)){alert('Permit No. already exists. Please refresh.');autoSeq();return}
-window.isSaving=true;
-try{let r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify(Object.assign({action:'savePermit',token:currentUser.token},p))});
-let t=await r.text();window.isSaving=false;
-if(t==='DUPLICATE')return alert('Permit No. already exists. Please refresh.');
-if(t!=='OK')return alert('Failed to save: '+t);
-permits.unshift(p);render();autoSeq();clearForm();
-try{sessionStorage.removeItem('candoniDraft')}catch(e){}
-toast('Saved!');alert('Saved!');showPage('documents');
-}catch(e){window.isSaving=false;alert('Failed to save. Check your connection.')}}
+function getFiltered(){let q=$('search')?$('search').value.toLowerCase():'',fS=$('filterStatus')?$('filterStatus').value:'',fB=$('filterBarangay')?$('filterBarangay').value:''; return permits.filter(p=>{ if(fS&&p.status!==fS)return false;if(fB&&p.barangay!==fB)return false; if(docFilter==='__PENDING__'){if(['Approved','Released','Disapproved'].includes(p.status)||p.remarks==='Disapproved')return false} else if(docFilter==='__REJECTED__'){if(!(p.remarks==='Disapproved'||p.status==='Disapproved'))return false} else if(docFilter.startsWith('__TYPE__')){if(p.type!==docFilter.replace('__TYPE__',''))return false} else if(docFilter.startsWith('__MONTH__')){let ym=docFilter.replace('__MONTH__','').split('-'),d=new Date(p.date); if(!(d.getFullYear()==ym[0]&&d.getMonth()+1==ym[1]))return false} else if(docFilter){if(!(p.remarks===docFilter||p.status===docFilter))return false} if(q&&!JSON.stringify(p).toLowerCase().includes(q))return false;return true})} function render(){let list=getFiltered(); if(!$('tbody'))return; $('tbody').innerHTML=list.map(p=>{let i=permits.indexOf(p); return '<tr><td><button onclick="viewPermit('+i+')">View</button></td><td>'+esc(p.permitNo)+'</td><td>'+esc(p.date||'')+'</td><td>'+esc(p.applicant)+'</td><td>'+esc(p.barangay)+'</td><td>'+esc(p.type)+'</td><td>'+statusPill(p.status)+'</td><td>'+esc(p.remarks||'')+'</td><td>₱'+esc(p.fee)+'</td><td>'+esc(p.inspector||'')+'</td><td><button onclick="viewPermit('+i+');setTimeout(toggleEdit,100)">Edit</button> <button onclick="delPermit('+i+')">Delete</button></td></tr>'}).join('')||'<tr><td colspan=11 style="text-align:center">No records yet</td></tr>'; if($('pageDashboard')&&$('pageDashboard').style.display!=='none')updateDashboard()} function exportCSV(){let list=getFiltered();if(!list.length)return alert('No records'); let csv='Permit No.,Date,Applicant,Barangay,Type,Status,Remarks,Fee,Inspected By,Date Inspected\n'; list.forEach(p=>{csv+=[p.permitNo,p.date||'',p.applicant,p.barangay,p.type,p.status,p.remarks||'',p.fee||'',p.inspector||'',p.dateInspected||''] .map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')+'\n'}); let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv'})); a.download='Building-Permits-Candoni.csv';a.click()} async function syncFromSheet(){try{let r=await fetch(SHEET_URL+'?action=getPermits&token='+encodeURIComponent((currentUser&&currentUser.token)||'')); let d=await r.json();if(Array.isArray(d))permits=d; $('statusBadge').textContent='ONLINE';$('statusBadge').style.background='#22c55e'; }catch(e){$('statusBadge').textContent='OFFLINE';$('statusBadge').style.background='#ef4444'} render();autoSeq();updateDashboard()} function clearForm(){['applicant','address'].forEach(id=>$(id).value=''); $('cost').value='0';$('fee').value='0';$('dateInspected').value='';$('dateApplied').valueAsDate=new Date(); $('barangay').selectedIndex=0;$('type').selectedIndex=0;$('status').selectedIndex=0;$('remarks').selectedIndex=0; $('inspector').selectedIndex=0;$('inspectorCustom').value='';$('inspectorCustom').style.display='none'; try{sessionStorage.removeItem('candoniDraft')}catch(e){} locSel={nation:'',province:'',city:'',brgy:''};locStep=0;autoSeq();$('applicant').focus()} async function savePermit(){if(window.isSaving)return; let today=new Date().toISOString().split('T')[0]; if($('dateInspected').value&&$('dateInspected').value>today)return alert('Date Inspected cannot be in the future.'); if($('dateApplied').value&&$('dateApplied').value>today)return alert('Date Applied cannot be in the future.'); let ins=$('inspector').value; if(ins==='__ADD__'){if(!$('inspectorCustom').value.trim()){alert('Please enter Inspector Name.');$('inspectorCustom').focus();return} confirmNewInspector();ins=$('inspector').value} autoSeq(); let p={permitNo:getPermitNo(),date:$('dateApplied').value,applicant:$('applicant').value.trim(), barangay:$('barangay').value,type:$('type').value,address:$('address').value.trim(),cost:$('cost').value, status:$('status').value,remarks:$('remarks').value,dateInspected:$('dateInspected').value,fee:$('fee').value,inspector:ins}; if(!p.date)return alert('Please enter Date Applied.'); if(!p.applicant||p.applicant.length<3)return alert('Please enter full Applicant Name.'); if(!p.barangay)return alert('Please select Barangay.'); if(!p.type)return alert('Please select Project Type.'); if(!p.status)return alert('Please select Status.'); if(!p.address||!p.address.includes('Brgy.'))return alert('Please select Location from the picker.'); if(!p.remarks)return alert('Please select Remarks.'); if(p.cost===''||isNaN(+p.cost)||+p.cost<0)return alert('Please enter a valid Cost.'); if(p.fee===''||isNaN(+p.fee)||+p.fee<0)return alert('Please enter a valid Fee.'); if(permits.some(x=>x.permitNo===p.permitNo)){alert('Permit No. already exists. Please refresh.');autoSeq();return} window.isSaving=true; try{let r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify(Object.assign({action:'savePermit',token:currentUser.token},p))}); let t=await r.text();window.isSaving=false; if(t==='DUPLICATE')return alert('Permit No. already exists. Please refresh.'); if(t!=='OK')return alert('Failed to save: '+t); permits.unshift(p);render();autoSeq();clearForm(); try{sessionStorage.removeItem('candoniDraft')}catch(e){} toast('Saved!');alert('Saved!');showPage('documents'); }catch(e){window.isSaving=false;alert('Failed to save. Check your connection.')}}
 async function delPermit(i){if(!currentUser||currentUser.role!=='superadmin')return alert('Only Admin can delete!');
 if(!confirm('Delete this record?'))return;
 try{let r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({action:'deletePermit',token:currentUser.token,permitNo:permits[i].permitNo})});
