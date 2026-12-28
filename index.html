@@ -22,12 +22,11 @@ if(locStep===0){ if(!window.locCountries){list=['Loading...']; loadCountries().t
   else if(locSel.nation)prev=locSel.nation;
   $('locPreview').textContent=prev?('Selected: '+prev):'';
 }
-function pickLocLevel(step,val){
-  if(step===0){ if(val==='Loading...')return; locSel={nation:val,province:'',city:'',brgy:''};locCodes={province:'',city:''};locStep=1;}
+function pickLocLevel(step,val){ window.locQuery=''; if($('locSearch'))$('locSearch').value='';  if(step===0){ if(val==='Loading...')return; locSel={nation:val,province:'',city:'',brgy:''};locCodes={province:'',city:''};locStep=1;}
   else if(step===1){ if(val==='Loading...')return; locSel.province=val;locSel.city='';locSel.brgy='';locCodes.city='';locCodes.province=''; if(locCache.provinces){var fp=locCache.provinces.find(function(x){return x.name===val;}); if(fp)locCodes.province=fp.code;} locStep=2;}
   else if(step===2){ if(val==='Loading...')return; locSel.city=val;locSel.brgy='';locCodes.city=''; if(locCodes.province&&locCache.cities[locCodes.province]){var fc=locCache.cities[locCodes.province].find(function(x){return x.name===val;}); if(fc)locCodes.city=fc.code;} locStep=3;}
   else if(step===3){
-    locSel.brgy=val;
+    if(val==='Loading...')return; if(val==='Loading...')return; locSel.brgy=val;
     $('address').value='Brgy. '+locSel.brgy+', '+locSel.city+', '+locSel.province+', '+locSel.nation;
     closeLocPicker();
     return;
