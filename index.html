@@ -39,4 +39,4 @@ $('locList').addEventListener('click',function(e){ e.stopPropagation(); var item
     pickLocLevel(parseInt(item.getAttribute('data-step'),10),item.getAttribute('data-val'));
   });
 }
-// NO AUTO-CLOSE </script></body></html>
+// NO AUTO-CLOSE </script><script>['barangay','type','status','remarks','inspector'].forEach(function(id){var s=document.getElementById(id);if(!s||s.querySelector('option[value=""]'))return;var o=document.createElement('option');o.value='';o.disabled=true;o.selected=true;o.textContent=id==='barangay'?'Enter your barangay':id==='type'?'Enter your project type':id==='status'?'Select status':id==='remarks'?'Select remarks':'Select inspector';s.insertBefore(o,s.firstChild);s.value='';});</script></body></html>
