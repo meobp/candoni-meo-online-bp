@@ -11,7 +11,7 @@
 if(locStep===0){ if(!window.locCountries){list=['Loading...']; loadCountries().then(function(){renderLocStep();});} else list=window.locCountries; } else if(locStep===1){ if(locSel.nation==='Philippines'){ if(!locCache.provinces){list=['Loading...']; loadProvinces().then(function(){renderLocStep();});} else list=locCache.provinces.map(function(x){return x.name;}); } else list=Object.keys(LOC_DATA[locSel.nation]||{}); }
   else if(locStep===2){ if(locSel.nation==='Philippines'&&locCodes.province){ if(!locCache.cities[locCodes.province]){list=['Loading...']; loadCities(locCodes.province).then(function(){renderLocStep();});} else list=locCache.cities[locCodes.province].map(function(x){return x.name;}); } else list=Object.keys((LOC_DATA[locSel.nation]||{})[locSel.province]||{}); }
   else if(locStep===3){ if(locSel.nation==='Philippines'&&locCodes.city){ if(!locCache.brgys[locCodes.city]){list=['Loading...']; loadBrgys(locCodes.city).then(function(){renderLocStep();});} else list=locCache.brgys[locCodes.city].map(function(x){return x.name;}); } else list=((LOC_DATA[locSel.nation]||{})[locSel.province]||{})[locSel.city]||[]; }
-  $('locList').innerHTML=list.map(function(v){
+  if(window.locQuery){var q=window.locQuery.toLowerCase();list=list.filter(function(v){return v.toLowerCase().indexOf(q)>-1;});} $('locList').innerHTML=list.map(function(v){
     var label=(locStep===3?'Brgy. '+v:v);
     return '<div class="loc-item" data-step="'+locStep+'" data-val="'+v+'" style="padding:10px 12px;border-bottom:1px solid #f1f5f9;cursor:pointer;display:flex;justify-content:space-between"><span>'+label+'</span><span>›</span></div>';
   }).join('')||'<div style="padding:12px">No data</div>';
